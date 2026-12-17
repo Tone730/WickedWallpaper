@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
+
+  <Product Id="*"
+           Name="Wicked Wallpaper"
+           Language="1033"
+           Version="2.2.1.5"
+           Manufacturer="Wicked Wallpaper Team"
+           UpgradeCode="a1b2c3d4-e5f6-7890-abcd-ef1234567890">
+
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perMachine"
+             Description="Wicked Wallpaper - Live wallpapers for Windows"
+             Manufacturer="Wicked Wallpaper Team"
+             Keywords="wallpaper,live,animated,desktop,customization"
+             Comments="Live wallpapers for Windows with video, GIF, WebGL, and interactive wallpapers" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Wicked Wallpaper is already installed."
+                  Schedule="afterInstallInitialize" />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="MainApplication" Title="Wicked Wallpaper" Level="1">
+      <ComponentGroupRef Id="ApplicationFiles" />
+      <ComponentGroupRef Id="StartMenuShortcuts" />
+      <ComponentGroupRef Id="DesktopShortcut" />
+      <ComponentGroupRef Id="RegistryEntries" />
+    </Feature>
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <UIRef Id="WixUI_Minimal" />
+
+    <Icon Id="icon.ico" SourceFile="..\Lively\Lively\appicon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="icon.ico" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Wicked Wallpaper">
+        <Directory Id="PluginsFolder" Name="Plugins" />
+        <Directory Id="BundleFolder" Name="Bundle" />
+        <Directory Id="ResourcesFolder" Name="Resources" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="StartMenuFolder" Name="Wicked Wallpaper" />
+    </StandardDirectory>
+
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="*">
+        <File Id="Lively.exe" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="LivelyDll" Guid="*">
+        <File Id="Lively.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.dll" />
+      </Component>
+      <Component Id="LivelyCommonDll" Guid="*">
+        <File Id="Lively.Common.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.Common.dll" />
+      </Component>
+      <Component Id="LivelyModelsDll" Guid="*">
+        <File Id="Lively.Models.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.Models.dll" />
+      </Component>
+      <Component Id="LivelyGrpcCommonDll" Guid="*">
+        <File Id="Lively.Grpc.Common.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.Grpc.Common.dll" />
+      </Component>
+      <Component Id="LivelyGrpcClientDll" Guid="*">
+        <File Id="Lively.Grpc.Client.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.Grpc.Client.dll" />
+      </Component>
+      <Component Id="LivelyGalleryClientDll" Guid="*">
+        <File Id="Lively.Gallery.Client.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.Gallery.Client.dll" />
+      </Component>
+      <Component Id="LivelyMlDll" Guid="*">
+        <File Id="Lively.ML.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.ML.dll" />
+      </Component>
+      <Component Id="LivelyCommonServicesDll" Guid="*">
+        <File Id="Lively.Common.Services.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Lively.Common.Services.dll" />
+      </Component>
+      <Component Id="CommunityToolkitMvvmDll" Guid="*">
+        <File Id="CommunityToolkit.Mvvm.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\CommunityToolkit.Mvvm.dll" />
+      </Component>
+      <Component Id="MagickNetDll" Guid="*">
+        <File Id="Magick.NET-Q8-AnyCPU.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Magick.NET-Q8-AnyCPU.dll" />
+      </Component>
+      <Component Id="NLogDll" Guid="*">
+        <File Id="NLog.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\NLog.dll" />
+      </Component>
+      <Component Id="WinEventHookDll" Guid="*">
+        <File Id="WinEventHook.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\WinEventHook.dll" />
+      </Component>
+      <Component Id="RawInputSharpDll" Guid="*">
+        <File Id="RawInput.Sharp.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\RawInput.Sharp.dll" />
+      </Component>
+      <Component Id="GrpcDotNetNamedPipesDll" Guid="*">
+        <File Id="GrpcDotNetNamedPipes.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\GrpcDotNetNamedPipes.dll" />
+      </Component>
+      <Component Id="MicrosoftExtensionsDlls" Guid="*">
+        <File Id="Microsoft.Extensions.Configuration.Abstractions.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.Configuration.Abstractions.dll" />
+        <File Id="Microsoft.Extensions.Configuration.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.Configuration.dll" />
+        <File Id="Microsoft.Extensions.DependencyInjection.Abstractions.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+        <File Id="Microsoft.Extensions.DependencyInjection.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.DependencyInjection.dll" />
+        <File Id="Microsoft.Extensions.Hosting.Abstractions.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.Hosting.Abstractions.dll" />
+        <File Id="Microsoft.Extensions.Hosting.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.Hosting.dll" />
+        <File Id="Microsoft.Extensions.Logging.Abstractions.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.Logging.Abstractions.dll" />
+        <File Id="Microsoft.Extensions.Logging.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.Logging.dll" />
+        <File Id="Microsoft.Extensions.Options.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\Microsoft.Extensions.Options.dll" />
+      </Component>
+      <Component Id="SystemDrawingCommonDll" Guid="*">
+        <File Id="System.Drawing.Common.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\System.Drawing.Common.dll" />
+      </Component>
+      <Component Id="SystemMemoryDll" Guid="*">
+        <File Id="System.Memory.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\System.Memory.dll" />
+      </Component>
+      <Component Id="SystemThreadingTasksExtensionsDll" Guid="*">
+        <File Id="System.Threading.Tasks.Extensions.dll" Source="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\System.Threading.Tasks.Extensions.dll" />
+      </Component>
+      <Component Id="AppIcon" Guid="*">
+        <File Id="appicon.ico" Source="..\Lively\Lively\appicon.ico" KeyPath="yes" />
+      </Component>
+      <Component Id="NLogConfig" Guid="*">
+        <File Id="NLog.config" Source="..\Lively\Lively\NLog.config" />
+      </Component>
+      <Component Id="AppConfig" Guid="*">
+        <File Id="app.manifest" Source="..\Lively\Lively\app.manifest" />
+      </Component>
+      <Component Id="AppIcon96" Guid="*">
+        <File Id="appicon_96.png" Source="..\Lively\Lively\Resources\appicon_96.png" />
+      </Component>
+      <Component Id="SplashPng" Guid="*">
+        <File Id="splash.png" Source="..\Lively\Lively\Resources\splash.png" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="PluginsFolder">
+      <Component Id="MpvPlugin" Guid="*">
+        <File Id="MpvLivelyProperties.json" Source="..\Lively\Lively\Assets\Plugins\Mpv\LivelyProperties.json" />
+        <File Id="MpvLivelyPropertiesLoc.json" Source="..\Lively\Lively\Assets\Plugins\Mpv\LivelyProperties.loc.json" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="BundleFolder">
+      <Component Id="BundleWallpapers" Guid="*">
+        <File Id="Wallpaper1" Source="..\Lively\Lively\Bundle\wallpapers\1.zip" />
+        <File Id="Wallpaper2" Source="..\Lively\Lively\Bundle\wallpapers\2.zip" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="ResourcesFolder">
+      <Component Id="ResourcesAppIcon" Guid="*">
+        <File Id="ResourcesAppIcon" Source="..\Lively\Lively\Resources\appicon.ico" />
+      </Component>
+      <Component Id="ResourcesAppIcon96" Guid="*">
+        <File Id="ResourcesAppIcon96" Source="..\Lively\Lively\Resources\appicon_96.png" />
+      </Component>
+      <Component Id="ResourcesSplash" Guid="*">
+        <File Id="ResourcesSplash" Source="..\Lively\Lively\Resources\splash.png" />
+      </Component>
+      <Component Id="ResourcesIcons" Guid="*">
+        <File Id="ResourcesIcons8AppWindow" Source="..\Lively\Lively\Resources\icons8-application-window-96.png" />
+        <File Id="ResourcesIcons8Ai" Source="..\Lively\Lively\Resources\icons8-artificial-intelligence-100.png" />
+        <File Id="ResourcesIcons8Audio" Source="..\Lively\Lively\Resources\icons8-audio-96.png" />
+        <File Id="ResourcesIcons8Cat" Source="..\Lively\Lively\Resources\icons8-cat-back-view-64.png" />
+        <File Id="ResourcesIcons8Depth" Source="..\Lively\Lively\Resources\icons8-depth-effect-96.png" />
+        <File Id="ResourcesIcons8Github" Source="..\Lively\Lively\Resources\icons8-github-96.png" />
+        <File Id="ResourcesIcons8Google" Source="..\Lively\Lively\Resources\icons8-google-96.png" />
+        <File Id="ResourcesIcons8Home" Source="..\Lively\Lively\Resources\icons8-home-screen-96.png" />
+        <File Id="ResourcesIcons8Bug" Source="..\Lively\Lively\Resources\icons8-website-bug-96.png" />
+      </Component>
+    </DirectoryRef>
+
+  </Product>
+
+  <Fragment>
+    <DirectoryRef Id="StartMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="*">
+        <Shortcut Id="StartMenuShortcut"
+                  Name="Wicked Wallpaper"
+                  Description="Live wallpapers for Windows"
+                  Target="[INSTALLFOLDER]Lively.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="icon.ico"
+                  IconIndex="0" />
+        <RemoveFolder Id="StartMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\WickedWallpaper" Name="Installed" Value="1" Type="integer" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="*">
+        <Shortcut Id="DesktopShortcut"
+                  Name="Wicked Wallpaper"
+                  Description="Live wallpapers for Windows"
+                  Target="[INSTALLFOLDER]Lively.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="icon.ico"
+                  IconIndex="0" />
+        <RegistryValue Root="HKCU" Key="Software\WickedWallpaper" Name="DesktopShortcut" Value="1" Type="integer" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <ComponentGroup Id="StartMenuShortcuts">
+      <ComponentRef Id="StartMenuShortcut" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="DesktopShortcut">
+      <ComponentRef Id="DesktopShortcut" />
+    </ComponentGroup>
+  </Fragment>
+
+  <Fragment>
+    <Component Id="RegistryEntries" Guid="*">
+      <RegistryKey Root="HKLM" Key="Software\WickedWallpaper">
+        <RegistryValue Name="InstallPath" Value="[INSTALLFOLDER]" Type="string" />
+        <RegistryValue Name="Version" Value="2.2.1.5" Type="string" />
+        <RegistryValue Name="InstallDate" Value="[!Date]" Type="string" />
+      </RegistryKey>
+      <RegistryKey Root="HKCU" Key="Software\WickedWallpaper">
+        <RegistryValue Name="Installed" Value="1" Type="integer" />
+        <RegistryValue Name="InstallPath" Value="[INSTALLFOLDER]" Type="string" />
+      </RegistryKey>
+    </Component>
+
+    <ComponentGroup Id="RegistryEntries">
+      <ComponentRef Id="RegistryEntries" />
+    </ComponentGroup>
+  </Fragment>
+
+</Wix>

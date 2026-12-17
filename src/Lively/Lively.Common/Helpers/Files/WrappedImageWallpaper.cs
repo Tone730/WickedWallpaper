@@ -16,20 +16,11 @@ namespace Lively.Common.Helpers.Files
     /// <summary>
     /// Turns a picture file the desktop wallpaper API cannot render into a small
     /// self-contained web wallpaper that the WebView2 player displays.
-    /// <br>
-    /// This is what makes animated GIF/APNG/WebP, AVIF, SVG and friends usable:
-    /// the browser engine animates them and the bundled viewer page adds
-    /// fit/motion controls plus a thumbnail for the library.
-    /// </br>
     /// </summary>
     public static class WrappedImageWallpaper
     {
         public const string ThumbnailFileName = "thumbnail.jpg";
 
-        /// <summary>
-        /// Builds the wallpaper package next to the copied image file.
-        /// </summary>
-        /// <returns>Metadata pointing at the generated index.html.</returns>
         public static LivelyInfoModel Create(string imagePath, string destinationDirectory)
         {
             if (!File.Exists(imagePath))
@@ -71,11 +62,6 @@ namespace Lively.Common.Helpers.Files
             return metadata;
         }
 
-        /// <summary>
-        /// Upgrades app-created imported picture packages in place. The original image
-        /// bytes and user metadata stay in the folder; only the viewer and its controls
-        /// are refreshed. Returns true when the package was migrated.
-        /// </summary>
         public static bool UpgradeImportedImagePackage(LivelyInfoModel metadata, string folderPath)
         {
             try
@@ -87,7 +73,7 @@ namespace Lively.Common.Helpers.Files
                 var isOldWrapper = metadata.Type == WallpaperType.web
                     && metadata.Tags != null
                     && metadata.Tags.Contains("imported")
-                    && metadata.Tags.Exists(tag => tag == "image-wrapper" || Array.Exists(FileTypes.WrappedImageFormats, f => f.Equals("." + tag, StringComparison.OrdinalIgnoreCase)));
+                    && metadata.Tags.Exists(tag => tag == "image-wrapper" || FileTypes.IsWrappedImageFormat("." + tag));
                 if (!isNativePicture && !isOldWrapper)
                     return false;
 
@@ -104,7 +90,7 @@ namespace Lively.Common.Helpers.Files
                     {
                         if (Path.GetFileName(candidate).Equals(ThumbnailFileName, StringComparison.OrdinalIgnoreCase))
                             continue;
-                        if (Array.Exists(FileTypes.WrappedImageFormats, f => f.Equals(Path.GetExtension(candidate), StringComparison.OrdinalIgnoreCase)))
+                        if (FileTypes.IsWrappedImageFormat(Path.GetExtension(candidate)))
                         {
                             imagePath = candidate;
                             break;
@@ -117,7 +103,7 @@ namespace Lively.Common.Helpers.Files
 
                 var scriptPath = Path.Combine(folderPath, "app.js");
                 if (isOldWrapper && File.Exists(scriptPath)
-                    && File.ReadAllText(scriptPath).IndexOf("Wicked imported-image-wrapper v7", StringComparison.Ordinal) >= 0)
+                    && File.ReadAllText(scriptPath).IndexOf("Wicked imported-image-wrapper v8", StringComparison.Ordinal) >= 0)
                     return false;
 
                 var imageFile = Path.GetFileName(imagePath);
@@ -149,7 +135,6 @@ namespace Lively.Common.Helpers.Files
             }
             catch
             {
-                // A failed migration must not prevent this wallpaper from loading.
                 return false;
             }
         }
@@ -186,7 +171,6 @@ namespace Lively.Common.Helpers.Files
                 }
                 catch
                 {
-                    // Replace malformed or legacy settings with valid wrapper defaults.
                 }
             }
             File.WriteAllText(propertiesPath, properties.ToString(Formatting.Indented));
@@ -219,271 +203,272 @@ namespace Lively.Common.Helpers.Files
             }
         }
 
-        private static string BuildHtml(string imageFile)
+                        private static string BuildHtml(string imageFile)
         {
             var src = WebUtility.HtmlEncode(imageFile);
             var title = WebUtility.HtmlEncode(Path.GetFileNameWithoutExtension(imageFile));
-            return """
-            <!doctype html>
-            <html lang="en">
-            <head>
-              <meta charset="utf-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-              <meta name="color-scheme" content="dark">
-              <title>{title}</title>
-              <style>
-                * { box-sizing: border-box; }
-                html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
-                body { user-select: none; -webkit-tap-highlight-color: transparent; }
-                #backdrop {
-                  position: fixed; inset: -12%;
-                  background-position: center;
-                  background-size: cover;
-                  background-repeat: no-repeat;
-                  filter: blur(28px) brightness(.4);
-                  transform: scale(1.1);
-                  will-change: filter;
-                }
-                #stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
-                #photo {
-                  position: absolute;
-                  left: 0; top: 0;
-                  width: auto; height: auto;
-                  object-fit: none;
-                  transform-origin: 0 0;
-                  will-change: transform;
-                  display: block;
-                  touch-action: none;
-                }
-                .vignette {
-                  position: fixed; inset: 0; pointer-events: none;
-                  background: radial-gradient(120% 85% at 50% 50%, transparent 55%, rgba(0,0,0,.35) 100%);
-                }
-                #marquee {
-                  position: absolute; display: none; pointer-events: none; z-index: 10;
-                  border: 2px dashed #c8d7ff; background: rgba(200,215,255,.12);
-                  border-radius: 2px;
-                }
-                #controls {
-                  position: fixed; z-index: 100; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px;
-                  width: 320px; max-height: calc(100vh - 28px);
-                  display: flex; flex-direction: column; gap: 8px; padding: 10px;
-                  border: 1px solid rgba(255,255,255,.16); border-radius: 14px;
-                  color: #f3f5fa; background: rgba(8,10,15,.92);
-                  box-shadow: 0 12px 40px rgba(0,0,0,.45); backdrop-filter: blur(20px);
-                  font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
-                  opacity: 1; transform: translateY(0); pointer-events: auto;
-                  transition: opacity .2s ease, transform .2s ease, width .2s ease;
-                  overflow-y: auto;
-                }
-                body.controls-minimized #controls { width: 48px; overflow: hidden; }
-                body.controls-collapsed #controls .panel-body { display: none; }
-                body.controls-collapsed #controls .panel-header::after { transform: rotate(-90deg); }
-                #controls *, #controls *::before, #controls *::after { box-sizing: border-box; }
-                .panel { border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(255,255,255,.03); overflow: hidden; }
-                .panel-header {
-                  display: flex; align-items: center; justify-content: space-between;
-                  padding: 10px 12px; cursor: pointer; user-select: none;
-                  background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.06);
-                }
-                .panel-header:hover { background: rgba(255,255,255,.08); }
-                .panel-title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
-                .panel-icon { font-size: 14px; opacity: .8; }
-                .panel-toggle { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .2s ease; color: #c8d7ff; }
-                .panel-body { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
-                .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-                .row.label-first > label { min-width: 90px; flex-shrink: 0; opacity: .8; font-size: 12px; }
-                .row.grow > *:not(label) { flex: 1; min-width: 0; }
-                label { white-space: nowrap; }
-                input[type="range"] {
-                  flex: 1; height: 6px; border-radius: 3px; border: none; outline: none;
-                  background: rgba(255,255,255,.12); cursor: pointer; -webkit-appearance: none;
-                }
-                input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #c8d7ff; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.3); transition: transform .1s, background .1s; }
-                input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #c8d7ff; cursor: pointer; border: none; }
-                input[type="number"] {
-                  width: 70px; height: 32px; padding: 0 8px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px;
-                  background: rgba(255,255,255,.1); color: inherit; font: inherit; text-align: right;
-                }
-                input[type="number"]:focus { outline: 2px solid #c8d7ff; outline-offset: 2px; }
-                .num-stepper { display: inline-flex; flex-direction: column; gap: 0; width: 24px; }
-                .num-stepper button { height: 16px; width: 24px; border: none; background: rgba(255,255,255,.1); color: inherit; font-size: 10px; line-height: 1; cursor: pointer; border-radius: 0; }
-                .num-stepper button:first-child { border-radius: 0 4px 0 0; }
-                .num-stepper button:last-child { border-radius: 0 0 4px 0; }
-                .num-stepper button:hover { background: rgba(255,255,255,.2); }
-                select {
-                  flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px;
-                  background: rgba(255,255,255,.1); color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none;
-                }
-                select:focus { outline: 2px solid #c8d7ff; outline-offset: 2px; }
-                button {
-                  min-height: 32px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px;
-                  padding: 0 12px; color: inherit; background: rgba(255,255,255,.1);
-                  font: inherit; cursor: pointer; white-space: nowrap;
-                }
-                button:hover { background: rgba(255,255,255,.2); }
-                button:focus-visible { outline: 2px solid #c8d7ff; outline-offset: 2px; }
-                button.primary { background: linear-gradient(135deg, #3b82f6, #2563eb); border-color: #3b82f6; color: #fff; }
-                button.primary:hover { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-                button.danger { background: linear-gradient(135deg, #ef4444, #dc2626); border-color: #ef4444; color: #fff; }
-                button.danger:hover { background: linear-gradient(135deg, #dc2626, #b91c1c); }
-                button.icon-only { padding: 0; width: 32px; display: flex; align-items: center; justify-content: center; }
-                .btn-group { display: inline-flex; gap: 4px; }
-                .btn-group button { border-radius: 6px; }
-                .btn-group button:first-child { border-radius: 6px 0 0 6px; }
-                .btn-group button:last-child { border-radius: 0 6px 6px 0; }
-                .btn-group button:only-child { border-radius: 6px; }
-                .toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
-                .toggle input { display: none; }
-                .toggle .slider { position: absolute; inset: 0; background: rgba(255,255,255,.15); border-radius: 12px; transition: .2s; border: 1px solid rgba(255,255,255,.12); }
-                .toggle .slider::before { content: ''; position: absolute; left: 2px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; background: #fff; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: .2s; }
-                .toggle input:checked + .slider { background: #3b82f6; border-color: #3b82f6; }
-                .toggle input:checked + .slider::before { transform: translate(20px, -50%); }
-                .value-display { min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; opacity: .9; font-size: 12px; }
-                .section-divider { height: 1px; background: rgba(255,255,255,.08); margin: 4px 0; }
-                .preset-bar { display: flex; gap: 4px; flex-wrap: wrap; }
-                .preset-btn { flex: 1; min-width: 0; padding: 6px 8px; font-size: 11px; background: rgba(255,255,255,.08); }
-                .preset-btn:hover { background: rgba(255,255,255,.15); }
-                .preset-btn.active { background: #3b82f6; color: #fff; }
-                .anchor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-                .anchor-btn { aspect-ratio: 1; border: 1px solid rgba(255,255,255,.16); border-radius: 6px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
-                .anchor-btn:hover { background: rgba(255,255,255,.15); }
-                .anchor-btn.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
-                #dragHandle { cursor: move !important; touch-action: none; letter-spacing: -2px; padding: 0 10px !important; opacity: .7; }
-                #minimizeBtn { width: 32px; font-size: 16px; }
-                #collapseBtn { width: 32px; font-size: 14px; }
-                #restoreControls {
-                  position: fixed; z-index: 101; display: none; align-items: center; justify-content: center;
-                  top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px;
-                  width: 44px; height: 44px; padding: 0; border-radius: 50%;
-                  color: #f3f5fa; background: rgba(8,10,15,.92); box-shadow: 0 8px 28px rgba(0,0,0,.35);
-                  border: 1px solid rgba(255,255,255,.16); cursor: pointer;
-                }
-                body.controls-minimized #restoreControls { display: flex; }
-                #imageError {
-                  position: fixed; z-index: 50; top: calc(env(safe-area-inset-top, 0px) + 70px); left: 16px; right: 16px; display: none;
-                  margin: auto; width: max-content; max-width: calc(100vw - 32px); padding: 12px 16px;
-                  border-radius: 12px; color: #fff; background: rgba(180,0,0,.9);
-                  font: 14px/1.4 "Segoe UI", sans-serif;
-                }
-                body.image-load-error #imageError { display: block; }
-                @media (max-width: 560px) {
-                  #controls { left: 10px; right: 10px; width: auto; top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: none; }
-                  #restoreControls { top: calc(env(safe-area-inset-top, 0px) + 10px); right: 10px; }
-                  .row.label-first > label { min-width: 70px; }
-                  .anchor-grid { gap: 3px; }
-                }
-                @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-                @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
-                .highlight { animation: pulse 1s ease-in-out 2; }
-              </style>
-            </head>
-            <body>
-              <div id="backdrop" aria-hidden="true"></div>
-              <div id="stage"><img id="photo" src="{src}" alt="" decoding="async"></div>
-              <div id="marquee" aria-hidden="true"></div>
-              <div class="vignette" aria-hidden="true"></div>
-              <div id="imageError" role="alert">This picture could not be decoded. Try re-importing the original file.</div>
-              <div id="controls" role="toolbar" aria-label="Wallpaper controls">
-                <button id="dragHandle" type="button" aria-label="Move controls" title="Drag to move">⋮⋮</button>
-                <button id="collapseBtn" type="button" class="icon-only" aria-label="Collapse panels" title="Collapse/Expand">▼</button>
-                <button id="minimizeBtn" type="button" class="icon-only" aria-label="Minimize controls" title="Minimize">—</button>
-            
-                <div class="panel">
-                  <div class="panel-header" data-panel="transform">
-                    <span class="panel-title"><span class="panel-icon">⤢</span>Transform</span>
-                    <span class="panel-toggle">▼</span>
-                  </div>
-                  <div class="panel-body">
-                    <div class="row label-first grow">
-                      <label>Scale X</label>
-                      <input type="range" id="scaleX" min="1" max="2000" step="1" value="100" aria-label="Scale X">
-                      <div class="row" style="gap:4px;">
+            var html = """
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>{TITLE}</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+    body { user-select: none; -webkit-tap-highlight-color: transparent; }
+    #backdrop {
+      position: fixed; inset: -12%;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: blur(28px) brightness(.4);
+      transform: scale(1.1);
+      will-change: filter;
+    }
+    #stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+    #photo {
+      position: absolute;
+      left: 0; top: 0;
+      width: auto; height: auto;
+      object-fit: none;
+      transform-origin: 0 0;
+      will-change: transform;
+      display: block;
+      touch-action: none;
+    }
+    .vignette {
+      position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(120% 85% at 50% 50%, transparent 55%, rgba(0,0,0,.35) 100%);
+    }
+    #marquee {
+      position: absolute; display: none; pointer-events: none; z-index: 10;
+      border: 2px dashed #c8d7ff; background: rgba(200,215,255,.12);
+      border-radius: 2px;
+    }
+    #controls {
+      position: fixed; z-index: 100; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px;
+      width: 340px; max-height: calc(100vh - 28px);
+      display: flex; flex-direction: column; gap: 8px; padding: 10px;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 14px;
+      color: #f3f5fa; background: rgba(8,10,15,.92);
+      box-shadow: 0 12px 40px rgba(0,0,0,.45); backdrop-filter: blur(20px);
+      font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+      opacity: 1; transform: translateY(0); pointer-events: auto;
+      transition: opacity .2s ease, transform .2s ease, width .2s ease;
+      overflow-y: auto;
+    }
+    body.controls-minimized #controls { width: 48px; overflow: hidden; }
+    body.controls-collapsed #controls .panel-body { display: none; }
+    body.controls-collapsed #controls .panel-header::after { transform: rotate(-90deg); }
+    #controls *, #controls *::before, #controls *::after { box-sizing: border-box; }
+    .panel { border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(255,255,255,.03); overflow: hidden; }
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; cursor: pointer; user-select: none;
+      background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .panel-header:hover { background: rgba(255,255,255,.08); }
+    .panel-title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
+    .panel-icon { font-size: 14px; opacity: .8; }
+    .panel-toggle { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .2s ease; color: #c8d7ff; }
+    .panel-body { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row.label-first > label { min-width: 90px; flex-shrink: 0; opacity: .8; font-size: 12px; }
+    .row.grow > *:not(label) { flex: 1; min-width: 0; }
+    label { white-space: nowrap; }
+    input[type="range"] {
+      flex: 1; height: 6px; border-radius: 3px; border: none; outline: none;
+      background: rgba(255,255,255,.12); cursor: pointer; -webkit-appearance: none;
+    }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #c8d7ff; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.3); transition: transform .1s, background .1s; }
+    input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #c8d7ff; cursor: pointer; border: none; }
+    input[type="number"] {
+      width: 70px; height: 32px; padding: 0 8px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px;
+      background: rgba(255,255,255,.1); color: inherit; font: inherit; text-align: right;
+    }
+    input[type="number"]:focus { outline: 2px solid #c8d7ff; outline-offset: 2px; }
+    .num-stepper { display: inline-flex; flex-direction: column; gap: 0; width: 24px; }
+    .num-stepper button { height: 16px; width: 24px; border: none; background: rgba(255,255,255,.1); color: inherit; font-size: 10px; line-height: 1; cursor: pointer; border-radius: 0; }
+    .num-stepper button:first-child { border-radius: 0 4px 0 0; }
+    .num-stepper button:last-child { border-radius: 0 0 4px 0; }
+    .num-stepper button:hover { background: rgba(255,255,255,.2); }
+    select {
+      flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px;
+      background: rgba(255,255,255,.1); color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none;
+    }
+    select:focus { outline: 2px solid #c8d7ff; outline-offset: 2px; }
+    button {
+      min-height: 32px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px;
+      padding: 0 12px; color: inherit; background: rgba(255,255,255,.1);
+      font: inherit; cursor: pointer; white-space: nowrap;
+    }
+    button:hover { background: rgba(255,255,255,.2); }
+    button:focus-visible { outline: 2px solid #c8d7ff; outline-offset: 2px; }
+    button.primary { background: linear-gradient(135deg, #3b82f6, #2563eb); border-color: #3b82f6; color: #fff; }
+    button.primary:hover { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    button.danger { background: linear-gradient(135deg, #ef4444, #dc2626); border-color: #ef4444; color: #fff; }
+    button.danger:hover { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+    button.icon-only { padding: 0; width: 32px; display: flex; align-items: center; justify-content: center; }
+    .btn-group { display: inline-flex; gap: 4px; }
+    .btn-group button { border-radius: 6px; }
+    .btn-group button:first-child { border-radius: 6px 0 0 6px; }
+    .btn-group button:last-child { border-radius: 0 6px 6px 0; }
+    .btn-group button:only-child { border-radius: 6px; }
+    .toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .toggle input { display: none; }
+    .toggle .slider { position: absolute; inset: 0; background: rgba(255,255,255,.15); border-radius: 12px; transition: .2s; border: 1px solid rgba(255,255,255,.12); }
+    .toggle .slider::before { content: ''; position: absolute; left: 2px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; background: #fff; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: .2s; }
+    .toggle input:checked + .slider { background: #3b82f6; border-color: #3b82f6; }
+    .toggle input:checked + .slider::before { transform: translate(20px, -50%); }
+    .value-display { min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; opacity: .9; font-size: 12px; }
+    .section-divider { height: 1px; background: rgba(255,255,255,.08); margin: 4px 0; }
+    .preset-bar { display: flex; gap: 4px; flex-wrap: wrap; }
+    .preset-btn { flex: 1; min-width: 0; padding: 6px 8px; font-size: 11px; background: rgba(255,255,255,.08); }
+    .preset-btn:hover { background: rgba(255,255,255,.15); }
+    .preset-btn.active { background: #3b82f6; color: #fff; }
+    .anchor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .anchor-btn { aspect-ratio: 1; border: 1px solid rgba(255,255,255,.16); border-radius: 6px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+    .anchor-btn:hover { background: rgba(255,255,255,.15); }
+    .anchor-btn.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    #dragHandle { cursor: move !important; touch-action: none; letter-spacing: -2px; padding: 0 10px !important; opacity: .7; }
+    #minimizeBtn { width: 32px; font-size: 16px; }
+    #collapseBtn { width: 32px; font-size: 14px; }
+    #restoreControls {
+      position: fixed; z-index: 101; display: none; align-items: center; justify-content: center;
+      top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px;
+      width: 44px; height: 44px; padding: 0; border-radius: 50%;
+      color: #f3f5fa; background: rgba(8,10,15,.92); box-shadow: 0 8px 28px rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.16); cursor: pointer;
+    }
+    body.controls-minimized #restoreControls { display: flex; }
+    #imageError {
+      position: fixed; z-index: 50; top: calc(env(safe-area-inset-top, 0px) + 70px); left: 16px; right: 16px; display: none;
+      margin: auto; width: max-content; max-width: calc(100vw - 32px); padding: 12px 16px;
+      border-radius: 12px; color: #fff; background: rgba(180,0,0,.9);
+      font: 14px/1.4 "Segoe UI", sans-serif;
+    }
+    body.image-load-error #imageError { display: block; }
+    @media (max-width: 560px) {
+      #controls { left: 10px; right: 10px; width: auto; top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: none; }
+      #restoreControls { top: calc(env(safe-area-inset-top, 0px) + 10px); right: 10px; }
+      .row.label-first > label { min-width: 70px; }
+      .anchor-grid { gap: 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+    .highlight { animation: pulse 1s ease-in-out 2; }
+  </style>
+</head>
+<body>
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="stage"><img id="photo" src="{SRC}" alt="" decoding="async"></div>
+  <div id="marquee" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="imageError" role="alert">This picture could not be decoded. Try re-importing the original file.</div>
+  <div id="controls" role="toolbar" aria-label="Wallpaper controls">
+    <button id="dragHandle" type="button" aria-label="Move controls" title="Drag to move">⋮⋮</button>
+    <button id="collapseBtn" type="button" class="icon-only" aria-label="Collapse panels" title="Collapse/Expand">▼</button>
+    <button id="minimizeBtn" type="button" class="icon-only" aria-label="Minimize controls" title="Minimize">—</button>
+
+    <div class="panel">
+      <div class="panel-header" data-panel="transform">
+        <span class="panel-title"><span class="panel-icon">⤢</span>Transform</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body">
+        <div class="row label-first grow">
+          <label>Scale X</label>
+          <input type="range" id="scaleX" min="1" max="2000" step="1" value="100" aria-label="Scale X">
+          <div class="row" style="gap:4px;">
             <input type="number" id="scaleXNum" min="1" max="2000" step="1" value="100" aria-label="Scale X value">
             <div class="num-stepper"><button type="button" data-step="1" data-target="scaleXNum">▲</button><button type="button" data-step="-1" data-target="scaleXNum">▼</button></div>
-                      </div>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Scale Y</label>
-                      <input type="range" id="scaleY" min="1" max="2000" step="1" value="100" aria-label="Scale Y">
-                      <div class="row" style="gap:4px;">
+          </div>
+        </div>
+        <div class="row label-first grow">
+          <label>Scale Y</label>
+          <input type="range" id="scaleY" min="1" max="2000" step="1" value="100" aria-label="Scale Y">
+          <div class="row" style="gap:4px;">
             <input type="number" id="scaleYNum" min="1" max="2000" step="1" value="100" aria-label="Scale Y value">
             <div class="num-stepper"><button type="button" data-step="1" data-target="scaleYNum">▲</button><button type="button" data-step="-1" data-target="scaleYNum">▼</button></div>
-                      </div>
-                    </div>
-                    <div class="row">
-                      <label class="toggle" title="Lock aspect ratio"><input type="checkbox" id="lockAspect" checked><span class="slider"></span></label>
-                      <span style="flex:1;"></span>
-                      <button type="button" id="resetScale" class="icon-only" title="Reset scale" aria-label="Reset scale">⟲</button>
-                    </div>
-                    <div class="section-divider"></div>
-                    <div class="row label-first grow">
-                      <label>Pan X</label>
-                      <input type="range" id="panX" min="-5000" max="5000" step="1" value="0" aria-label="Pan X">
-                      <div class="row" style="gap:4px;">
+          </div>
+        </div>
+        <div class="row">
+          <label class="toggle" title="Lock aspect ratio"><input type="checkbox" id="lockAspect" checked><span class="slider"></span></label>
+          <span style="flex:1;"></span>
+          <button type="button" id="resetScale" class="icon-only" title="Reset scale" aria-label="Reset scale">⟲</button>
+        </div>
+        <div class="section-divider"></div>
+        <div class="row label-first grow">
+          <label>Pan X</label>
+          <input type="range" id="panX" min="-5000" max="5000" step="1" value="0" aria-label="Pan X">
+          <div class="row" style="gap:4px;">
             <input type="number" id="panXNum" min="-5000" max="5000" step="1" value="0" aria-label="Pan X value">
             <div class="num-stepper"><button type="button" data-step="10" data-target="panXNum">▲</button><button type="button" data-step="-10" data-target="panXNum">▼</button></div>
-                      </div>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Pan Y</label>
-                      <input type="range" id="panY" min="-5000" max="5000" step="1" value="0" aria-label="Pan Y">
-                      <div class="row" style="gap:4px;">
+          </div>
+        </div>
+        <div class="row label-first grow">
+          <label>Pan Y</label>
+          <input type="range" id="panY" min="-5000" max="5000" step="1" value="0" aria-label="Pan Y">
+          <div class="row" style="gap:4px;">
             <input type="number" id="panYNum" min="-5000" max="5000" step="1" value="0" aria-label="Pan Y value">
             <div class="num-stepper"><button type="button" data-step="10" data-target="panYNum">▲</button><button type="button" data-step="-10" data-target="panYNum">▼</button></div>
-                      </div>
-                    </div>
-                    <div class="row">
-                      <label></label>
-                      <button type="button" id="resetPan" class="icon-only" title="Reset position" aria-label="Reset position">⌖</button>
-                      <span style="flex:1;"></span>
-                      <button type="button" id="resetAll" class="primary" title="Reset all transforms" aria-label="Reset all">⟲ Reset All</button>
-                    </div>
-                    <div class="section-divider"></div>
-                    <div class="row label-first grow">
-                      <label>Rotation</label>
-                      <input type="range" id="rotation" min="0" max="360" step="1" value="0" aria-label="Rotation">
-                      <input type="number" id="rotationNum" min="0" max="360" step="1" value="0" style="width:60px;" aria-label="Rotation value">
-                    </div>
-                    <div class="row">
-                      <label></label>
-                      <div class="btn-group" style="flex:1; justify-content:center;">
+          </div>
+        </div>
+        <div class="row">
+          <label></label>
+          <button type="button" id="resetPan" class="icon-only" title="Reset position" aria-label="Reset position">⌖</button>
+          <span style="flex:1;"></span>
+          <button type="button" id="resetAll" class="primary" title="Reset all transforms" aria-label="Reset all">⟲ Reset All</button>
+        </div>
+        <div class="section-divider"></div>
+        <div class="row label-first grow">
+          <label>Rotation</label>
+          <input type="range" id="rotation" min="0" max="360" step="1" value="0" aria-label="Rotation">
+          <input type="number" id="rotationNum" min="0" max="360" step="1" value="0" style="width:60px;" aria-label="Rotation value">
+        </div>
+        <div class="row">
+          <label></label>
+          <div class="btn-group" style="flex:1; justify-content:center;">
             <button type="button" data-rotate="-90" title="Rotate -90°" aria-label="Rotate -90°">↶ −90°</button>
             <button type="button" id="resetRotation" title="Reset rotation" aria-label="Reset rotation">⟲</button>
             <button type="button" data-rotate="90" title="Rotate +90°" aria-label="Rotate +90°">+90° ↷</button>
-                      </div>
-                    </div>
-                    <div class="section-divider"></div>
-                    <div class="row">
-                      <label>Flip H</label>
-                      <label class="toggle" title="Flip horizontally"><input type="checkbox" id="flipH"><span class="slider"></span></label>
-                      <label style="margin-left:auto;">Flip V</label>
-                      <label class="toggle" title="Flip vertically"><input type="checkbox" id="flipV"><span class="slider"></span></label>
-                    </div>
-                  </div>
-                </div>
-            
-                <div class="panel">
-                  <div class="panel-header" data-panel="fit">
-                    <span class="panel-title"><span class="panel-icon">□</span>Fit Mode</span>
-                    <span class="panel-toggle">▼</span>
-                  </div>
-                  <div class="panel-body">
-                    <div class="row label-first grow">
-                      <label>Mode</label>
-                      <select id="fitMode" aria-label="Fit mode">
-            <option value="0">Cover</option>
-            <option value="1">Contain</option>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+        <div class="row">
+          <label>Flip H</label>
+          <label class="toggle" title="Flip horizontally"><input type="checkbox" id="flipH"><span class="slider"></span></label>
+          <label style="margin-left:auto;">Flip V</label>
+          <label class="toggle" title="Flip vertically"><input type="checkbox" id="flipV"><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" data-panel="fit">
+        <span class="panel-title"><span class="panel-icon">□</span>Fit &amp; Sizing</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body">
+        <div class="row label-first grow">
+          <label>Fit Mode</label>
+          <select id="fitMode" aria-label="Fit mode">
+            <option value="0">Cover (Crop to Fill)</option>
+            <option value="1">Contain (Fit Entire Image)</option>
             <option value="2">Fill (Stretch)</option>
-            <option value="3">Center</option>
-            <option value="4">Tile</option>
+            <option value="3">Center (No Scale)</option>
+            <option value="4">Tile (Repeat)</option>
             <option value="5">Fit Width</option>
             <option value="6">Fit Height</option>
-                      </select>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Anchor</label>
-                      <div class="anchor-grid" id="anchorGrid" role="radiogroup" aria-label="Anchor point">
+            <option value="7">Smart Fit (Auto)</option>
+          </select>
+        </div>
+        <div class="row label-first grow">
+          <label>Anchor</label>
+          <div class="anchor-grid" id="anchorGrid" role="radiogroup" aria-label="Anchor point">
             <button type="button" class="anchor-btn" data-anchor="tl" title="Top-Left">↖</button>
             <button type="button" class="anchor-btn" data-anchor="tc" title="Top-Center">↑</button>
             <button type="button" class="anchor-btn" data-anchor="tr" title="Top-Right">↗</button>
@@ -493,86 +478,103 @@ namespace Lively.Common.Helpers.Files
             <button type="button" class="anchor-btn" data-anchor="bl" title="Bottom-Left">↙</button>
             <button type="button" class="anchor-btn" data-anchor="bc" title="Bottom-Center">↓</button>
             <button type="button" class="anchor-btn" data-anchor="br" title="Bottom-Right">↘</button>
-                      </div>
-                    </div>
-                    <div class="row">
-                      <label></label>
-                      <span style="flex:1;"></span>
-                      <button type="button" id="autoFit" class="primary" title="Auto-fit to screen" aria-label="Auto-fit">⛶ Auto-Fit</button>
-                    </div>
-                  </div>
-                </div>
-            
-                <div class="panel">
-                  <div class="panel-header" data-panel="effects">
-                    <span class="panel-title"><span class="panel-icon">✨</span>Effects</span>
-                    <span class="panel-toggle">▼</span>
-                  </div>
-                  <div class="panel-body">
-                    <div class="row label-first grow">
-                      <label>Brightness</label>
-                      <input type="range" id="brightness" min="10" max="200" step="1" value="100" aria-label="Brightness">
-                      <span class="value-display" id="brightnessVal">100%</span>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Contrast</label>
-                      <input type="range" id="contrast" min="0" max="200" step="1" value="100" aria-label="Contrast">
-                      <span class="value-display" id="contrastVal">100%</span>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Saturation</label>
-                      <input type="range" id="saturation" min="0" max="200" step="1" value="100" aria-label="Saturation">
-                      <span class="value-display" id="saturationVal">100%</span>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Blur</label>
-                      <input type="range" id="blur" min="0" max="100" step="1" value="28" aria-label="Backdrop blur">
-                      <span class="value-display" id="blurVal">28px</span>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Opacity</label>
-                      <input type="range" id="opacity" min="0" max="100" step="1" value="100" aria-label="Image opacity">
-                      <span class="value-display" id="opacityVal">100%</span>
-                    </div>
-                    <div class="row">
-                      <label></label>
-                      <button type="button" id="resetEffects" title="Reset effects" aria-label="Reset effects">⟲ Reset Effects</button>
-                    </div>
-                  </div>
-                </div>
-            
-                <div class="panel">
-                  <div class="panel-header" data-panel="motion">
-                    <span class="panel-title"><span class="panel-icon">⟳</span>Motion</span>
-                    <span class="panel-toggle">▼</span>
-                  </div>
-                  <div class="panel-body">
-                    <div class="row label-first grow">
-                      <label>Ken Burns</label>
-                      <input type="range" id="motion" min="0" max="100" step="1" value="35" aria-label="Motion intensity">
-                      <span class="value-display" id="motionVal">35%</span>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Speed</label>
-                      <input type="range" id="motionSpeed" min="10" max="300" step="1" value="100" aria-label="Motion speed">
-                      <span class="value-display" id="motionSpeedVal">100%</span>
-                    </div>
-                    <div class="row">
-                      <label></label>
-                      <button type="button" id="resetMotion" title="Reset motion" aria-label="Reset motion">⟲ Reset Motion</button>
-                    </div>
-                  </div>
-                </div>
-            
-                <div class="panel">
-                  <div class="panel-header" data-panel="sound">
-                    <span class="panel-title"><span class="panel-icon">♪</span>Sound</span>
-                    <span class="panel-toggle">▼</span>
-                  </div>
-                  <div class="panel-body">
-                    <div class="row label-first grow">
-                      <label>Soundscape</label>
-                      <select id="soundMode" aria-label="Ambient soundscape">
+          </div>
+        </div>
+        <div class="row">
+          <label></label>
+          <span style="flex:1;"></span>
+          <button type="button" id="fitScreen" class="primary" title="Fit entire image to screen (Contain)" aria-label="Fit to Screen">⛶ Fit to Screen</button>
+          <button type="button" id="fillScreen" title="Fill screen (Cover)" aria-label="Fill Screen">⛶ Fill Screen</button>
+          <button type="button" id="actualSize" title="Actual size (1:1)" aria-label="Actual Size">1:1</button>
+        </div>
+        <div class="section-divider"></div>
+        <div class="row label-first grow">
+          <label>Min Zoom</label>
+          <input type="range" id="minZoom" min="1" max="100" step="1" value="5" aria-label="Minimum zoom %">
+          <span class="value-display" id="minZoomVal">5%</span>
+        </div>
+        <div class="row label-first grow">
+          <label>Max Zoom</label>
+          <input type="range" id="maxZoom" min="100" max="2000" step="1" value="2000" aria-label="Maximum zoom %">
+          <span class="value-display" id="maxZoomVal">2000%</span>
+        </div>
+        <div class="row">
+          <label></label>
+          <button type="button" id="resetZoomLimits" title="Reset zoom limits" aria-label="Reset zoom limits">⟲ Reset Limits</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" data-panel="effects">
+        <span class="panel-title"><span class="panel-icon">✨</span>Effects</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body">
+        <div class="row label-first grow">
+          <label>Brightness</label>
+          <input type="range" id="brightness" min="10" max="200" step="1" value="100" aria-label="Brightness">
+          <span class="value-display" id="brightnessVal">100%</span>
+        </div>
+        <div class="row label-first grow">
+          <label>Contrast</label>
+          <input type="range" id="contrast" min="0" max="200" step="1" value="100" aria-label="Contrast">
+          <span class="value-display" id="contrastVal">100%</span>
+        </div>
+        <div class="row label-first grow">
+          <label>Saturation</label>
+          <input type="range" id="saturation" min="0" max="200" step="1" value="100" aria-label="Saturation">
+          <span class="value-display" id="saturationVal">100%</span>
+        </div>
+        <div class="row label-first grow">
+          <label>Blur</label>
+          <input type="range" id="blur" min="0" max="100" step="1" value="28" aria-label="Backdrop blur">
+          <span class="value-display" id="blurVal">28px</span>
+        </div>
+        <div class="row label-first grow">
+          <label>Opacity</label>
+          <input type="range" id="opacity" min="0" max="100" step="1" value="100" aria-label="Image opacity">
+          <span class="value-display" id="opacityVal">100%</span>
+        </div>
+        <div class="row">
+          <label></label>
+          <button type="button" id="resetEffects" title="Reset effects" aria-label="Reset effects">⟲ Reset Effects</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" data-panel="motion">
+        <span class="panel-title"><span class="panel-icon">⟳</span>Motion</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body">
+        <div class="row label-first grow">
+          <label>Ken Burns</label>
+          <input type="range" id="motion" min="0" max="100" step="1" value="35" aria-label="Motion intensity">
+          <span class="value-display" id="motionVal">35%</span>
+        </div>
+        <div class="row label-first grow">
+          <label>Speed</label>
+          <input type="range" id="motionSpeed" min="10" max="300" step="1" value="100" aria-label="Motion speed">
+          <span class="value-display" id="motionSpeedVal">100%</span>
+        </div>
+        <div class="row">
+          <label></label>
+          <button type="button" id="resetMotion" title="Reset motion" aria-label="Reset motion">⟲ Reset Motion</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" data-panel="sound">
+        <span class="panel-title"><span class="panel-icon">♪</span>Sound</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body">
+        <div class="row label-first grow">
+          <label>Soundscape</label>
+          <select id="soundMode" aria-label="Ambient soundscape">
             <option value="0">Off</option>
             <option value="1">Rain</option>
             <option value="2">Wind</option>
@@ -584,64 +586,69 @@ namespace Lively.Common.Helpers.Files
             <option value="8">White Noise</option>
             <option value="9">Pink Noise</option>
             <option value="10">Brown Noise</option>
-                      </select>
-                    </div>
-                    <div class="row label-first grow">
-                      <label>Volume</label>
-                      <input type="range" id="volume" min="0" max="100" step="1" value="30" aria-label="Volume">
-                      <span class="value-display" id="volumeVal">30%</span>
-                    </div>
-                    <div class="row">
-                      <button type="button" id="soundToggle" class="primary" aria-pressed="false">Play Sound</button>
-                    </div>
-                  </div>
-                </div>
-            
-                <div class="panel">
-                  <div class="panel-header" data-panel="presets">
-                    <span class="panel-title"><span class="panel-icon">★</span>Presets</span>
-                    <span class="panel-toggle">▼</span>
-                  </div>
-                  <div class="panel-body">
-                    <div class="preset-bar" id="presetBar" role="group" aria-label="Zoom presets">
-                      <button type="button" class="preset-btn" data-preset="fit">Fit</button>
-                      <button type="button" class="preset-btn" data-preset="fill">Fill</button>
-                      <button type="button" class="preset-btn" data-preset="100">100%</button>
-                      <button type="button" class="preset-btn" data-preset="200">200%</button>
-                      <button type="button" class="preset-btn" data-preset="custom">Save</button>
-                    </div>
-                    <div class="row" style="margin-top:4px;">
-                      <label></label>
-                      <button type="button" id="savePreset" title="Save current as custom preset" aria-label="Save preset">★ Save Current</button>
-                      <button type="button" id="deletePreset" class="danger" title="Delete custom preset" aria-label="Delete preset">🗑 Delete</button>
-                    </div>
-                  </div>
-                </div>
-            
-                <div class="panel">
-                  <div class="panel-header" data-panel="shortcuts">
-                    <span class="panel-title"><span class="panel-icon">⌨</span>Shortcuts</span>
-                    <span class="panel-toggle">▼</span>
-                  </div>
-                  <div class="panel-body" style="font-size:11px; opacity:.7; line-height:1.8;">
-                    <div>Double-click: Reset view</div>
-                    <div>Drag image: Pan</div>
-                    <div>Wheel: Zoom at cursor</div>
-                    <div>Shift+Wheel: Pan horizontal</div>
-                    <div>Ctrl+Wheel: Pan vertical</div>
-                    <div>R: Reset all</div>
-                    <div>F: Toggle fit mode</div>
-                    <div>Space: Play/Pause sound</div>
-                    <div>M: Minimize/Expand</div>
-                    <div>C: Collapse/Expand panels</div>
-                  </div>
-                </div>
-              </div>
-              <button id="restoreControls" type="button" aria-label="Show wallpaper controls" title="Show controls">☰</button>
-              <script src="app.js"></script>
-            </body>
-            </html>
-            """;
+          </select>
+        </div>
+        <div class="row label-first grow">
+          <label>Volume</label>
+          <input type="range" id="volume" min="0" max="100" step="1" value="30" aria-label="Volume">
+          <span class="value-display" id="volumeVal">30%</span>
+        </div>
+        <div class="row">
+          <button type="button" id="soundToggle" class="primary" aria-pressed="false">Play Sound</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" data-panel="presets">
+        <span class="panel-title"><span class="panel-icon">★</span>Presets</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body">
+        <div class="preset-bar" id="presetBar" role="group" aria-label="Zoom presets">
+          <button type="button" class="preset-btn" data-preset="fit">Fit</button>
+          <button type="button" class="preset-btn" data-preset="fill">Fill</button>
+          <button type="button" class="preset-btn" data-preset="100">100%</button>
+          <button type="button" class="preset-btn" data-preset="200">200%</button>
+          <button type="button" class="preset-btn" data-preset="custom">Save</button>
+        </div>
+        <div class="row" style="margin-top:4px;">
+          <label></label>
+          <button type="button" id="savePreset" title="Save current as custom preset" aria-label="Save preset">★ Save Current</button>
+          <button type="button" id="deletePreset" class="danger" title="Delete custom preset" aria-label="Delete preset">🗑 Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" data-panel="shortcuts">
+        <span class="panel-title"><span class="panel-icon">⌨</span>Shortcuts</span>
+        <span class="panel-toggle">▼</span>
+      </div>
+      <div class="panel-body" style="font-size:11px; opacity:.7; line-height:1.8;">
+        <div>Double-click: Reset view</div>
+        <div>Drag image: Pan</div>
+        <div>Wheel: Zoom at cursor</div>
+        <div>Shift+Wheel: Pan horizontal</div>
+        <div>Ctrl+Wheel: Pan vertical</div>
+        <div>R: Reset all</div>
+        <div>F: Cycle fit modes</div>
+        <div>Space: Play/Pause sound</div>
+        <div>M: Minimize/Expand</div>
+        <div>C: Collapse/Expand panels</div>
+        <div>0: Actual size (1:1)</div>
+        <div>+/-: Zoom in/out</div>
+        <div>Arrows: Pan</div>
+      </div>
+    </div>
+  </div>
+  <button id="restoreControls" type="button" aria-label="Show wallpaper controls" title="Show controls">☰</button>
+  <script src="app.js"></script>
+</body>
+</html>
+""";
+
+            return html.Replace("{TITLE}", title).Replace("{SRC}", src);
         }
 
         private const string ViewerProperties = """
@@ -661,21 +668,23 @@ namespace Lively.Common.Helpers.Files
     }
   },
   "fit": {
-    "text": "Fit Mode",
+    "text": "Fit & Sizing",
     "type": "group",
     "children": {
       "fitMode": {
         "text": "Fit mode",
         "type": "dropdown",
         "value": 0,
-        "items": ["Cover", "Contain", "Fill", "Center", "Tile", "Fit Width", "Fit Height"]
+        "items": ["Cover", "Contain", "Fill", "Center", "Tile", "Fit Width", "Fit Height", "Smart Fit"]
       },
       "anchor": {
         "text": "Anchor",
         "type": "dropdown",
         "value": 4,
         "items": ["Top-Left", "Top-Center", "Top-Right", "Middle-Left", "Center", "Middle-Right", "Bottom-Left", "Bottom-Center", "Bottom-Right"]
-      }
+      },
+      "minZoom": { "text": "Min Zoom", "type": "slider", "value": 5, "min": 1, "max": 100, "step": 1 },
+      "maxZoom": { "text": "Max Zoom", "type": "slider", "value": 2000, "min": 100, "max": 2000, "step": 1 }
     }
   },
   "effects": {
@@ -721,7 +730,7 @@ namespace Lively.Common.Helpers.Files
 """;
 
         private const string ViewerScript = """
-/* Wicked imported-image-wrapper v7 */
+/* Wicked imported-image-wrapper v8 - Fixed sizing & zoom */
 (function () {
   'use strict';
   var img = document.getElementById('photo');
@@ -732,7 +741,7 @@ namespace Lively.Common.Helpers.Files
   var collapseBtn = document.getElementById('collapseBtn');
   var restoreControls = document.getElementById('restoreControls');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fits = ['cover', 'contain', 'fill', 'center', 'tile', 'fit-width', 'fit-height'];
+  var fits = ['cover', 'contain', 'fill', 'center', 'tile', 'fit-width', 'fit-height', 'smart'];
   var anchors = ['tl','tc','tr','ml','cc','mr','bl','bc','br'];
   var soundNames = ['Off', 'Rain', 'Wind', 'Thunder', 'Fire', 'Ocean', 'Forest', 'Cafe', 'White Noise', 'Pink Noise', 'Brown Noise'];
   
@@ -745,6 +754,7 @@ namespace Lively.Common.Helpers.Files
     brightness: 100, contrast: 100, saturation: 100, blur: 28, opacity: 100,
     motion: 35, motionSpeed: 100,
     soundscape: 0, volume: 30,
+    minZoom: 5, maxZoom: 2000,
     customPreset: '{}'
   };
   
@@ -783,7 +793,9 @@ namespace Lively.Common.Helpers.Files
       'saturation','saturationVal','blur','blurVal','opacity','opacityVal','resetEffects',
       'motion','motionVal','motionSpeed','motionSpeedVal','resetMotion',
       'soundMode','volume','volumeVal','soundToggle',
-      'presetBar','savePreset','deletePreset','customPreset'
+      'presetBar','savePreset','deletePreset','customPreset',
+      'minZoom','minZoomVal','maxZoom','maxZoomVal','resetZoomLimits',
+      'fitScreen','fillScreen','actualSize'
     ];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
@@ -813,6 +825,9 @@ namespace Lively.Common.Helpers.Files
     if (els.flipV) els.flipV.checked = settings.flipV;
     // Fit mode
     if (els.fitMode) els.fitMode.value = settings.fitMode;
+    // Zoom limits
+    if (els.minZoom) { els.minZoom.value = settings.minZoom; if (els.minZoomVal) els.minZoomVal.textContent = settings.minZoom + '%'; }
+    if (els.maxZoom) { els.maxZoom.value = settings.maxZoom; if (els.maxZoomVal) els.maxZoomVal.textContent = settings.maxZoom + '%'; }
     // Effects
     if (els.brightness) { els.brightness.value = settings.brightness; if (els.brightnessVal) els.brightnessVal.textContent = settings.brightness + '%'; }
     if (els.contrast) { els.contrast.value = settings.contrast; if (els.contrastVal) els.contrastVal.textContent = settings.contrast + '%'; }
@@ -904,21 +919,91 @@ namespace Lively.Common.Helpers.Files
     settings.panY = clamp(settings.panY, -maxPanY, maxPanY);
   }
   
+  function computeMinMaxScale() {
+    if (naturalW <= 0 || naturalH <= 0) return { min: 1, max: 2000 };
+    var W = window.innerWidth, H = window.innerHeight;
+    var fit = fits[settings.fitMode] || 'cover';
+    
+    // Calculate the scale needed to fit the image entirely (contain)
+    var containScale = Math.min(W / naturalW, H / naturalH) * 100;
+    // Calculate the scale needed to fill the screen (cover)
+    var coverScale = Math.max(W / naturalW, H / naturalH) * 100;
+    
+    // Min zoom: at least 1%, but not less than what makes the image smaller than 50px
+    var minScale = Math.max(1, Math.min(settings.minZoom, containScale * 0.5));
+    // Max zoom: at most 2000%, but not more than what makes 1 pixel = 10px on screen
+    var maxScale = Math.min(2000, Math.max(settings.maxZoom, Math.max(coverScale * 2, 100)));
+    
+    return { min: minScale, max: maxScale };
+  }
+  
   function computeLayout() {
     var W = window.innerWidth, H = window.innerHeight;
     if (naturalW <= 0 || naturalH <= 0) return;
     var fit = fits[settings.fitMode] || 'cover';
     var scaleX = settings.scaleX / 100;
     var scaleY = settings.scaleY / 100;
-    var base = fit === 'fill' ? 1 : (fit === 'cover' ? Math.max(W / naturalW, H / naturalH) :
-        fit === 'contain' ? Math.min(W / naturalW, H / naturalH) :
-        fit === 'center' ? 1 :
-        fit === 'fit-width' ? W / naturalW :
-        fit === 'fit-height' ? H / naturalH : 1);
+    
+    var limits = computeMinMaxScale();
+    var base = 1;
+    switch (fit) {
+      case 'fill':
+        base = 1;
+        break;
+      case 'cover':
+        base = Math.max(W / naturalW, H / naturalH);
+        break;
+      case 'contain':
+        base = Math.min(W / naturalW, H / naturalH);
+        break;
+      case 'center':
+        base = 1;
+        break;
+      case 'tile':
+        base = 1;
+        break;
+      case 'fit-width':
+        base = W / naturalW;
+        break;
+      case 'fit-height':
+        base = H / naturalH;
+        break;
+      case 'smart':
+        // Smart fit: use contain if image is larger than screen, cover if smaller
+        var imgAR = naturalW / naturalH;
+        var scrAR = W / H;
+        base = imgAR > scrAR ? Math.min(W / naturalW, H / naturalH) : Math.max(W / naturalW, H / naturalH);
+        break;
+      default:
+        base = 1;
+    }
     var sX = base * scaleX;
     var sY = base * scaleY;
     dispW = fit === 'fill' ? W : naturalW * sX;
     dispH = fit === 'fill' ? H : naturalH * sY;
+    
+    // Apply zoom limits
+    var limits = computeMinMaxScale();
+    var effectiveScaleX = settings.scaleX / 100;
+    var effectiveScaleY = settings.scaleY / 100;
+    var minScale = limits.min / 100;
+    var maxScale = limits.max / 100;
+    
+    if (effectiveScaleX < minScale) { settings.scaleX = limits.min; settings.scaleY = settings.lockAspect ? limits.min : settings.scaleY; }
+    if (effectiveScaleX > maxScale) { settings.scaleX = limits.max; settings.scaleY = settings.lockAspect ? limits.max : settings.scaleY; }
+    if (!settings.lockAspect) {
+      if (effectiveScaleY < minScale) settings.scaleY = limits.min;
+      if (effectiveScaleY > maxScale) settings.scaleY = limits.max;
+    }
+    
+    // Recalculate with clamped values
+    scaleX = settings.scaleX / 100;
+    scaleY = settings.scaleY / 100;
+    sX = base * scaleX;
+    sY = base * scaleY;
+    dispW = fit === 'fill' ? W : naturalW * sX;
+    dispH = fit === 'fill' ? H : naturalH * sY;
+    
     clampView();
     var anchor = anchors[settings.anchor] || 'cc';
     var ax = anchor[1] === 'l' ? 0 : anchor[1] === 'c' ? 0.5 : 1;
@@ -962,8 +1047,11 @@ namespace Lively.Common.Helpers.Files
     var newTop = centerY - fy * dispH;
     var maxPanX = Math.max(0, dispW - W) / 2;
     var maxPanY = Math.max(0, dispH - H) / 2;
-    settings.panX = clamp(newLeft - (W - dispW) * (anchors[settings.anchor]?.[1] === 'l' ? 0 : anchors[settings.anchor]?.[1] === 'c' ? 0.5 : 1), -maxPanX, maxPanX);
-    settings.panY = clamp(newTop - (H - dispH) * (anchors[settings.anchor]?.[0] === 't' ? 0 : anchors[settings.anchor]?.[0] === 'c' ? 0.5 : 1), -maxPanY, maxPanY);
+    var anchor = anchors[settings.anchor] || 'cc';
+    var ax = anchor[1] === 'l' ? 0 : anchor[1] === 'c' ? 0.5 : 1;
+    var ay = anchor[0] === 't' ? 0 : anchor[0] === 'c' ? 0.5 : 1;
+    settings.panX = clamp(newLeft - (W - dispW) * ax, -maxPanX, maxPanX);
+    settings.panY = clamp(newTop - (H - dispH) * ay, -maxPanY, maxPanY);
     clampView();
     computeLayout();
     render(0, 0, 1);
@@ -1008,11 +1096,45 @@ namespace Lively.Common.Helpers.Files
     settings.rotation = 0; settings.flipH = false; settings.flipV = false;
     settings.brightness = 100; settings.contrast = 100; settings.saturation = 100; settings.blur = 28; settings.opacity = 100;
     settings.motion = 35; settings.motionSpeed = 100;
+    settings.minZoom = 5; settings.maxZoom = 2000;
     computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
   }
   
   function applyFitMode() {
     computeLayout(); render(0, 0, 1); updateDisplay(); saveViewStateDebounced();
+  }
+  
+  function fitToScreen() {
+    var W = window.innerWidth, H = window.innerHeight;
+    if (naturalW <= 0 || naturalH <= 0) return;
+    settings.fitMode = 1; // Contain
+    settings.anchor = 4; // Center
+    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
+    settings.panX = 0; settings.panY = 0;
+    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+  }
+  
+  function fillScreen() {
+    var W = window.innerWidth, H = window.innerHeight;
+    if (naturalW <= 0 || naturalH <= 0) return;
+    settings.fitMode = 0; // Cover
+    settings.anchor = 4; // Center
+    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
+    settings.panX = 0; settings.panY = 0;
+    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+  }
+  
+  function actualSize() {
+    settings.fitMode = 3; // Center
+    settings.anchor = 4; // Center
+    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
+    settings.panX = 0; settings.panY = 0;
+    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+  }
+  
+  function resetZoomLimits() {
+    settings.minZoom = 5; settings.maxZoom = 2000;
+    updateDisplay(); saveViewState();
   }
   
   function autoFit() {
@@ -1049,6 +1171,8 @@ namespace Lively.Common.Helpers.Files
         settings.motionSpeed = clamp(isFinite(saved.motionSpeed) ? saved.motionSpeed : 100, 10, 300);
         settings.soundscape = isFinite(saved.soundscape) ? saved.soundscape : 0;
         settings.volume = clamp(isFinite(saved.volume) ? saved.volume : 30, 0, 100);
+        settings.minZoom = isFinite(saved.minZoom) ? clamp(saved.minZoom, 1, 100) : 5;
+        settings.maxZoom = isFinite(saved.maxZoom) ? clamp(saved.maxZoom, 100, 2000) : 2000;
         settings.customPreset = saved.customPreset || '{}';
       }
     } catch (_) { }
@@ -1065,6 +1189,7 @@ namespace Lively.Common.Helpers.Files
         blur: settings.blur, opacity: settings.opacity,
         motion: settings.motion, motionSpeed: settings.motionSpeed,
         soundscape: settings.soundscape, volume: settings.volume,
+        minZoom: settings.minZoom, maxZoom: settings.maxZoom,
         customPreset: settings.customPreset
       }));
     } catch (_) { }
@@ -1248,7 +1373,7 @@ namespace Lively.Common.Helpers.Files
     });
   }
   
-  // Lively property listener - FIXED for v7
+  // Lively property listener - FIXED for v8
   window.livelyPropertyListener = function(name, value) {
     if (name in settings) {
       var num = Number(value);
@@ -1308,8 +1433,14 @@ namespace Lively.Common.Helpers.Files
   // Fit mode
   var fitMode = document.getElementById('fitMode');
   if (fitMode) fitMode.addEventListener('change', function() { settings.fitMode = +this.value; applyFitMode(); });
-  var autoFit = document.getElementById('autoFit');
-  if (autoFit) autoFit.addEventListener('click', autoFit);
+  
+  // Smart fit buttons
+  var fitScreen = document.getElementById('fitScreen');
+  if (fitScreen) fitScreen.addEventListener('click', fitToScreen);
+  var fillScreen = document.getElementById('fillScreen');
+  if (fillScreen) fillScreen.addEventListener('click', fillScreen);
+  var actualSize = document.getElementById('actualSize');
+  if (actualSize) actualSize.addEventListener('click', actualSize);
   
   // Anchor buttons
   document.querySelectorAll('.anchor-btn').forEach(function(btn) {
@@ -1318,6 +1449,14 @@ namespace Lively.Common.Helpers.Files
       applyFitMode();
     });
   });
+  
+  // Zoom limits
+  var minZoom = document.getElementById('minZoom');
+  if (minZoom) minZoom.addEventListener('input', function() { settings.minZoom = +this.value; if (els.minZoomVal) els.minZoomVal.textContent = this.value + '%'; apply(); });
+  var maxZoom = document.getElementById('maxZoom');
+  if (maxZoom) maxZoom.addEventListener('input', function() { settings.maxZoom = +this.value; if (els.maxZoomVal) els.maxZoomVal.textContent = this.value + '%'; apply(); });
+  var resetZoomLimits = document.getElementById('resetZoomLimits');
+  if (resetZoomLimits) resetZoomLimits.addEventListener('click', resetZoomLimits);
   
   // Effects
   ['brightness','contrast','saturation','blur','opacity'].forEach(function(key) {
@@ -1376,10 +1515,12 @@ namespace Lively.Common.Helpers.Files
   if (resetScale) resetScale.addEventListener('click', function() { settings.scaleX = 100; settings.scaleY = 100; var sx = document.getElementById('scaleX'); var sy = document.getElementById('scaleY'); var sxn = document.getElementById('scaleXNum'); var syn = document.getElementById('scaleYNum'); if (sx) sx.value = 100; if (sy) sy.value = 100; if (sxn) sxn.value = 100; if (syn) syn.value = 100; apply(); });
   var resetPan = document.getElementById('resetPan');
   if (resetPan) resetPan.addEventListener('click', resetPanOnly);
-  var resetAllBtn = document.getElementById('resetAll');
-  if (resetAllBtn) resetAllBtn.addEventListener('click', resetAll);
+  var resetAll = document.getElementById('resetAll');
+  if (resetAll) resetAll.addEventListener('click', resetAll);
   var resetRotation = document.getElementById('resetRotation');
   if (resetRotation) resetRotation.addEventListener('click', function() { settings.rotation = 0; var r = document.getElementById('rotation'); var rn = document.getElementById('rotationNum'); if (r) r.value = 0; if (rn) rn.value = 0; apply(); });
+  var resetZoomLimitsBtn = document.getElementById('resetZoomLimits');
+  if (resetZoomLimitsBtn) resetZoomLimitsBtn.addEventListener('click', resetZoomLimits);
   
   // UI control
   var collapseBtn = document.getElementById('collapseBtn');
@@ -1508,7 +1649,7 @@ namespace Lively.Common.Helpers.Files
     else if (e.key === 'ArrowDown') { e.preventDefault(); settings.panY = clamp(settings.panY + 10, -5000, 5000); apply(); }
     else if (e.key === '+' || e.key === '=') { e.preventDefault(); var scaleType = settings.lockAspect ? 'scaleX' : 'scaleY'; settings[scaleType] = clamp(settings[scaleType] * 1.1, 1, 2000); if (settings.lockAspect) { settings.scaleX = settings.scaleY = settings.scaleX; } apply(); }
     else if (e.key === '-' || e.key === '_') { e.preventDefault(); var scaleType = settings.lockAspect ? 'scaleX' : 'scaleY'; settings[scaleType] = clamp(settings[scaleType] * 0.9, 1, 2000); if (settings.lockAspect) { settings.scaleX = settings.scaleY = settings.scaleX; } apply(); }
-    else if (e.key === '0') { e.preventDefault(); settings.scaleX = 100; settings.scaleY = 100; settings.panX = 0; settings.panY = 0; apply(); }
+    else if (e.key === '0') { e.preventDefault(); actualSize(); }
   });
   
   function revealControls() {
@@ -1550,6 +1691,19 @@ namespace Lively.Common.Helpers.Files
       revealControls();
     }
   });
+  
+  // Lively property listener - FIXED for v8
+  window.livelyPropertyListener = function(name, value) {
+    if (name in settings) {
+      var num = Number(value);
+      if (!isNaN(num)) settings[name] = clamp(num, 0, 10000);
+      else settings[name] = value;
+      apply(); return;
+    }
+    if (name === 'lockAspect') { settings.lockAspect = value === true || value === 'true'; apply(); return; }
+    if (name === 'flipH') { settings.flipH = value === true || value === 'true'; apply(); return; }
+    if (name === 'flipV') { settings.flipV = value === true || value === 'true'; apply(); return; }
+  };
   
   // Initialize
   loadControlLayout();

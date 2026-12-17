@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Fragment>
+    <ComponentGroup Id="ApplicationFiles">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="LivelyDll" />
+      <ComponentRef Id="LivelyCommonDll" />
+      <ComponentRef Id="LivelyModelsDll" />
+      <ComponentRef Id="LivelyGrpcCommonDll" />
+      <ComponentRef Id="LivelyGrpcClientDll" />
+      <ComponentRef Id="LivelyGalleryClientDll" />
+      <ComponentRef Id="LivelyMlDll" />
+      <ComponentRef Id="LivelyCommonServicesDll" />
+      <ComponentRef Id="CommunityToolkitMvvmDll" />
+      <ComponentRef Id="MagickNetDll" />
+      <ComponentRef Id="NLogDll" />
+      <ComponentRef Id="WinEventHookDll" />
+      <ComponentRef Id="RawInputSharpDll" />
+      <ComponentRef Id="GrpcDotNetNamedPipesDll" />
+      <ComponentRef Id="MicrosoftExtensionsDlls" />
+      <ComponentRef Id="SystemDrawingCommonDll" />
+      <ComponentRef Id="SystemMemoryDll" />
+      <ComponentRef Id="SystemThreadingTasksExtensionsDll" />
+      <ComponentRef Id="AppIcon" />
+      <ComponentRef Id="NLogConfig" />
+      <ComponentRef Id="AppConfig" />
+      <ComponentRef Id="AppIcon96" />
+      <ComponentRef Id="SplashPng" />
+      <ComponentRef Id="MpvPlugin" />
+      <ComponentRef Id="BundleWallpapers" />
+      <ComponentRef Id="ResourcesAppIcon" />
+      <ComponentRef Id="ResourcesAppIcon96" />
+      <ComponentRef Id="ResourcesSplash" />
+      <ComponentRef Id="ResourcesIcons" />
+    </ComponentGroup>
+  </Fragment>
+
+</Wix>

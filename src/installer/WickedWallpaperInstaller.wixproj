@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <TargetFramework>net9.0-windows10.0.18362.0</TargetFramework>
+    <EnablePreviewFeatures>true</EnablePreviewFeatures>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.MSBuild" Version="4.0.5" />
+    <PackageReference Include="WixToolset.UI.WixUIExtension" Version="4.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Product.wxs" />
+    <Compile Include="Components.wxs" />
+    <Compile Include="UI.wxs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Lively\Lively\bin\Release\net9.0-windows10.0.18362.0\**" TargetDir="BIN" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <DefineConstants>Configuration=Release;Platform=x64</DefineConstants>
+  </PropertyGroup>
+</Project>

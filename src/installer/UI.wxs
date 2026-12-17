@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+
+  <Fragment>
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="LicenseAgreementDlg">1</Publish>
+      <Publish Dialog="LicenseAgreementDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg">1</Publish>
+      <Publish Dialog="LicenseAgreementDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg">LicenseAccepted = "1"</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="LicenseAgreementDlg">1</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg">1</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="InstallDirDlg">1</Publish>
+
+      <Dialog Id="CustomWelcomeDlg" Width="370" Height="270" Title="Wicked Wallpaper Setup">
+        <Control Id="Title" Type="Text" X="150" Y="10" Width="200" Height="30"
+                 Text="Wicked Wallpaper Setup"
+                 TextAlignment="Center"
+                 Font="WixUI_Font_Title" />
+        <Control Id="Description" Type="Text" X="50" Y="50" Width="270" Height="80"
+                 Text="Welcome to the Wicked Wallpaper Setup Wizard. This will install Wicked Wallpaper, the ultimate live wallpaper application for Windows with video, GIF, WebGL, and interactive wallpapers."
+                 TextAlignment="Left" />
+        <Control Id="Image" Type="Bitmap" X="50" Y="150" Width="270" Height="80"
+                 Text="WixUI_Bmp_Banner" />
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17"
+                 Text="[WixUINext]" Default="yes" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17"
+                 Text="[WixUICancel]" Cancel="yes" />
+      </Dialog>
+
+      <Dialog Id="CustomInstallDirDlg" Width="370" Height="270" Title="Installation Directory">
+        <Control Id="Title" Type="Text" X="150" Y="10" Width="200" Height="30"
+                 Text="Installation Directory"
+                 TextAlignment="Center"
+                 Font="WixUI_Font_Title" />
+        <Control Id="Description" Type="Text" X="50" Y="50" Width="270" Height="30"
+                 Text="Choose the folder where Wicked Wallpaper will be installed." />
+        <Control Id="FolderLabel" Type="Text" X="50" Y="90" Width="100" Height="17"
+                 Text="Folder:" />
+        <Control Id="PathEdit" Type="PathEdit" X="150" Y="88" Width="220" Height="21"
+                 Property="INSTALLFOLDER"
+                 Indirect="yes" />
+        <Control Id="BrowseButton" Type="PushButton" X="380" Y="86" Width="56" Height="17"
+                 Text="[WixUIBrowse]" />
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17"
+                 Text="[WixUINext]" Default="yes" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17"
+                 Text="[WixUIBack]" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17"
+                 Text="[WixUICancel]" Cancel="yes" />
+      </Dialog>
+
+      <Dialog Id="CustomVerifyReadyDlg" Width="370" Height="270" Title="Ready to Install">
+        <Control Id="Title" Type="Text" X="150" Y="10" Width="200" Height="30"
+                 Text="Ready to Install"
+                 TextAlignment="Center"
+                 Font="WixUI_Font_Title" />
+        <Control Id="Description" Type="Text" X="50" Y="50" Width="270" Height="30"
+                 Text="Click Install to begin the installation." />
+        <Control Id="Install" Type="PushButton" X="236" Y="243" Width="56" Height="17"
+                 Text="[WixUIInstall]" Default="yes" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17"
+                 Text="[WixUIBack]" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17"
+                 Text="[WixUICancel]" Cancel="yes" />
+      </Dialog>
+
+      <InstallUISequence>
+        <Show Dialog="CustomWelcomeDlg" Before="ProgressDlg">NOT Installed</Show>
+        <Show Dialog="CustomInstallDirDlg" After="CustomWelcomeDlg">NOT Installed</Show>
+        <Show Dialog="CustomVerifyReadyDlg" After="CustomInstallDirDlg">NOT Installed</Show>
+      </InstallUISequence>
+
+    <UIRef Id="WixUI_ErrorProgressText" />
+    <UIRef Id="WixUI_Fonts" />
+    <UIRef Id="WixUI_Common" />
+  </UI>
+</Fragment>
+
+</Wix>

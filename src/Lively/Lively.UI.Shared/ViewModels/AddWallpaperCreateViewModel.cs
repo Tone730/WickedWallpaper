@@ -136,6 +136,22 @@ namespace Lively.UI.Shared.ViewModels
                 TypeSupported = WallpaperType.video,
                 Icon = "ms-appx:///Assets/icons8-timetag-96.png"
             });
+            WallpaperCategories.Add(new AddWallpaperCreateModel()
+            {
+                Title = i18n.GetString("TitleTaskbarCustomizationItem/Content"),
+                Description = i18n.GetString("DescriptionTaskbarCustomizationItem/Content"),
+                CreateType = WallpaperCreateType.taskbarcustom,
+                TypeSupported = WallpaperType.picture | WallpaperType.video | WallpaperType.gif | WallpaperType.web,
+                Icon = "ms-appx:///Assets/icons8-taskbar-96.png"
+            });
+            WallpaperCategories.Add(new AddWallpaperCreateModel()
+            {
+                Title = i18n.GetString("TitleFileSystem3DItem/Content"),
+                Description = i18n.GetString("DescriptionFileSystem3DItem/Content"),
+                CreateType = WallpaperCreateType.filesystem3d,
+                TypeSupported = WallpaperType.picture | WallpaperType.video | WallpaperType.gif | WallpaperType.web,
+                Icon = "ms-appx:///Assets/icons8-filesystem-96.png"
+            });
 
             SelectedItem = WallpaperCategories.FirstOrDefault();
         }

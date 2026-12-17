@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Library</OutputType>
@@ -14,6 +14,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Lively.Common\Lively.Common.csproj" />
+    <ProjectReference Include="..\Lively.Models\Lively.Models.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\Lively\Services\*.cs" />
+  </ItemGroup>
 </Project>

@@ -1,0 +1,113 @@
+<Page
+    x:Class="Lively.UI.WinUI.Views.Pages.KeyboardShortcutsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Lively.UI.WinUI.Views.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    MinWidth="500"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <StackPanel Orientation="Vertical" Spacing="16" Padding="16">
+                <TextBlock
+                    Text="Keyboard Shortcuts"
+                    Style="{ThemeResource TitleTextBlockStyle}"
+                    FontWeight="SemiBold" />
+                
+                <TextBlock
+                    Text="Global shortcuts available in the library view:"
+                    Style="{ThemeResource BodyTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+
+                <controls:SettingsExpander
+                    Header="Library Navigation"
+                    IsExpanded="True">
+                    <StackPanel Orientation="Vertical" Spacing="8">
+                        <controls:SettingsCard Header="F1" Description="Show this keyboard shortcuts help" IsClickEnabled="False">
+                            <controls:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE897;" />
+                            </controls:SettingsCard.HeaderIcon>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard Header="F" Description="Cycle fit mode (Cover, Contain, Fill, Center, Tile, Fit Width, Fit Height)" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="R" Description="Reset all transforms (scale, pan, rotation, effects)" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Space" Description="Play/Pause ambient sound" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="M" Description="Minimize/Expand controls toolbar" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="C" Description="Collapse/Expand control panels" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Arrow Keys" Description="Pan image (10px steps)" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="+ / -" Description="Zoom in / out (10% steps)" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="0" Description="Reset zoom to 100% and center" IsClickEnabled="False" />
+                    </StackPanel>
+                </controls:SettingsExpander>
+
+                <controls:SettingsExpander
+                    Header="Image Transform"
+                    IsExpanded="True">
+                    <StackPanel Orientation="Vertical" Spacing="8">
+                        <controls:SettingsCard Header="Mouse Wheel" Description="Zoom at cursor position" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Drag Image" Description="Pan image freely" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Shift + Wheel" Description="Pan horizontally" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Ctrl + Wheel" Description="Pan vertically" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Double-click" Description="Reset all transforms" IsClickEnabled="False" />
+                    </StackPanel>
+                </controls:SettingsExpander>
+
+                <controls:SettingsExpander
+                    Header="UI Controls"
+                    IsExpanded="True">
+                    <StackPanel Orientation="Vertical" Spacing="8">
+                        <controls:SettingsCard Header="M" Description="Minimize/Expand controls toolbar" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="C" Description="Collapse/Expand control panels" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Drag toolbar" Description="Move controls toolbar anywhere on screen" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Panel headers" Description="Click to collapse/expand each control panel" IsClickEnabled="False" />
+                    </StackPanel>
+                </controls:SettingsExpander>
+
+                <controls:SettingsExpander
+                    Header="Audio"
+                    IsExpanded="True">
+                    <StackPanel Orientation="Vertical" Spacing="8">
+                        <controls:SettingsCard Header="Space" Description="Play/Pause ambient sound" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Sound dropdown" Description="Select soundscape (Off, Rain, Wind, Thunder, Fire, Ocean)" IsClickEnabled="False" />
+                    </StackPanel>
+                </controls:SettingsExpander>
+
+                <controls:SettingsExpander
+                    Header="Slideshow/Playlist"
+                    IsExpanded="True">
+                    <StackPanel Orientation="Vertical" Spacing="8">
+                        <controls:SettingsCard Header="Right Arrow" Description="Next wallpaper in playlist" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Left Arrow" Description="Previous wallpaper in playlist" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="S" Description="Start slideshow with selected playlist" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="X" Description="Stop slideshow" IsClickEnabled="False" />
+                    </StackPanel>
+                </controls:SettingsExpander>
+
+                <controls:SettingsExpander
+                    Header="Multi-Select Mode"
+                    IsExpanded="True">
+                    <StackPanel Orientation="Vertical" Spacing="8">
+                        <controls:SettingsCard Header="Multi-select button" Description="Toggle multi-select mode (toolbar button)" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Click items" Description="Select multiple wallpapers" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Delete Selected" Description="Delete all selected wallpapers" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Add to Playlist" Description="Add selected to current playlist" IsClickEnabled="False" />
+                    </StackPanel>
+                </controls:SettingsExpander>
+
+                <controls:SettingsExpander
+                    Header="Wallpaper Management"
+                    IsExpanded="True">
+                    <StackPanel Orientation="Vertical" Spacing="8">
+                        <controls:SettingsCard Header="Drag &amp; Drop" Description="Drop image/video files to import" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Right-click" Description="Context menu (Set, Preview, Customize, Favorite, Delete)" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Favorite (Heart)" Description="Add/remove from favorites collection" IsClickEnabled="False" />
+                        <controls:SettingsCard Header="Delete" Description="Remove wallpaper from library and disk" IsClickEnabled="False" />
+                    </StackPanel>
+                </controls:SettingsExpander>
+            </StackPanel>
+        </controls:SettingsExpander>
+    </Grid>
+</Page>
