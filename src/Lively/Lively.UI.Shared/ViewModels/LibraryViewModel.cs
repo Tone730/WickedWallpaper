@@ -1033,6 +1033,105 @@ namespace Lively.UI.Shared.ViewModels
             // Load playlists from file if needed
         }
         
+        /// <summary>
+        /// Create a wallpaper from an image file and add it to the library.
+        /// </summary>
+        public LibraryModel CreateWallpaperFromImage(string imagePath, string title)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(imagePath) || !File.Exists(imagePath))
+                    return null;
+
+                var wallpaperDir = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir);
+                var destDir = Path.Combine(wallpaperDir, Guid.NewGuid().ToString());
+                Directory.CreateDirectory(destDir);
+
+                var fileName = Path.GetFileName(imagePath);
+                var destPath = Path.Combine(destDir, fileName);
+                File.Copy(imagePath, destPath, true);
+
+                // Use WrappedImageWallpaper to create the wallpaper package
+                var metadata = WrappedImageWallpaper.Create(destPath, destDir);
+                metadata.Title = title;
+
+                var libraryModel = new LibraryModel(metadata, destDir);
+                LibraryItems.Add(libraryModel);
+
+                return libraryModel;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "Failed to create wallpaper from image");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Create a parallax wallpaper from an image and depth map.
+        /// </summary>
+        public LibraryModel CreateParallaxWallpaper(string imagePath, string depthMapPath)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(imagePath) || !File.Exists(imagePath))
+                    return null;
+                if (string.IsNullOrEmpty(depthMapPath) || !File.Exists(depthMapPath))
+                    return null;
+
+                var wallpaperDir = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir);
+                var destDir = Path.Combine(wallpaperDir, Guid.NewGuid().ToString());
+                Directory.CreateDirectory(destDir);
+
+                var imageName = Path.GetFileName(imagePath);
+                var destImagePath = Path.Combine(destDir, imageName);
+                File.Copy(imagePath, destImagePath, true);
+
+                var depthName = Path.GetFileName(depthMapPath);
+                var destDepthPath = Path.Combine(destDir, "depth.png");
+                File.Copy(depthMapPath, destDepthPath, true);
+
+                // Create a web wallpaper with parallax effect
+                var metadata = new LivelyInfoModel
+                {
+                    Title = Path.GetFileNameWithoutExtension(imagePath),
+                    Type = WallpaperType.web,
+                    FileName = "index.html",
+                    Thumbnail = imageName,
+                    Preview = imageName,
+                    IsAbsolutePath = false,
+                    Arguments = string.Empty,
+                    Tags = new List<string> { "parallax", "depth", "ai-generated" },
+                };
+
+                // Create the web wallpaper package with parallax effect
+                var webDir = Path.Combine(destDir, "web");
+                Directory.CreateDirectory(webDir);
+                
+                // Copy the parallax viewer template
+                var templateDir = Path.Combine(AppContext.BaseDirectory, "Templates", "ParallaxWallpaper");
+                if (Directory.Exists(templateDir))
+                {
+                    foreach (var file in Directory.GetFiles(templateDir))
+                    {
+                        File.Copy(file, Path.Combine(webDir, Path.GetFileName(file)), true);
+                    }
+                }
+
+                JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(destDir, "LivelyInfo.json"), metadata);
+
+                var libraryModel = new LibraryModel(metadata, destDir);
+                LibraryItems.Add(libraryModel);
+
+                return libraryModel;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "Failed to create parallax wallpaper");
+                return null;
+            }
+        }
+        
         #endregion
     }
 }

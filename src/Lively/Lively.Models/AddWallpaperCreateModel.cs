@@ -25,6 +25,17 @@ namespace Lively.Models
     {
         none,
         depthmap,
-        //videotranscode,
+        videotranscode,
+        colorcorrection,
+        gradientgen,
+        patterngen,
+        batchimport,
+        batchexport,
+        ai_upscale,
+        ai_depthmap,
+        colormap,
+        videotrim,
+        videoloop,
+        timetag,
     }
 }
