@@ -61,5 +61,10 @@ namespace Lively.Common
 
         public static bool IsWallpaperPackageExtension(string filePath) 
             => Path.GetExtension(filePath).Equals(".zip", StringComparison.OrdinalIgnoreCase);
+
+        public static bool IsWrappedImageFormat(string extension)
+        {
+            return WrappedImageFormats.Any(ext => ext.Equals(extension, StringComparison.OrdinalIgnoreCase));
+        }
     }
 }

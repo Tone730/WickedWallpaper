@@ -37,5 +37,7 @@ namespace Lively.Models
         videotrim,
         videoloop,
         timetag,
+        taskbarcustom,
+        filesystem3d,
     }
 }
