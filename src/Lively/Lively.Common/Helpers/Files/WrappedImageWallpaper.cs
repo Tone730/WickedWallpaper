@@ -203,7 +203,7 @@ namespace Lively.Common.Helpers.Files
             }
         }
 
-                        private static string BuildHtml(string imageFile)
+        private static string BuildHtml(string imageFile)
         {
             var src = WebUtility.HtmlEncode(imageFile);
             var title = WebUtility.HtmlEncode(Path.GetFileNameWithoutExtension(imageFile));
@@ -380,19 +380,11 @@ namespace Lively.Common.Helpers.Files
       </div>
       <div class="panel-body">
         <div class="row label-first grow">
-          <label>Scale X</label>
-          <input type="range" id="scaleX" min="1" max="2000" step="1" value="100" aria-label="Scale X">
+          <label>Zoom</label>
+          <input type="range" id="scale" min="1" max="2000" step="1" value="100" aria-label="Zoom">
           <div class="row" style="gap:4px;">
-            <input type="number" id="scaleXNum" min="1" max="2000" step="1" value="100" aria-label="Scale X value">
-            <div class="num-stepper"><button type="button" data-step="1" data-target="scaleXNum">▲</button><button type="button" data-step="-1" data-target="scaleXNum">▼</button></div>
-          </div>
-        </div>
-        <div class="row label-first grow">
-          <label>Scale Y</label>
-          <input type="range" id="scaleY" min="1" max="2000" step="1" value="100" aria-label="Scale Y">
-          <div class="row" style="gap:4px;">
-            <input type="number" id="scaleYNum" min="1" max="2000" step="1" value="100" aria-label="Scale Y value">
-            <div class="num-stepper"><button type="button" data-step="1" data-target="scaleYNum">▲</button><button type="button" data-step="-1" data-target="scaleYNum">▼</button></div>
+            <input type="number" id="scaleNum" min="1" max="2000" step="1" value="100" aria-label="Zoom value">
+            <div class="num-stepper"><button type="button" data-step="1" data-target="scaleNum">▲</button><button type="button" data-step="-1" data-target="scaleNum">▼</button></div>
           </div>
         </div>
         <div class="row">
@@ -403,18 +395,18 @@ namespace Lively.Common.Helpers.Files
         <div class="section-divider"></div>
         <div class="row label-first grow">
           <label>Pan X</label>
-          <input type="range" id="panX" min="-5000" max="5000" step="1" value="0" aria-label="Pan X">
+          <input type="range" id="posX" min="-5000" max="5000" step="1" value="0" aria-label="Pan X">
           <div class="row" style="gap:4px;">
-            <input type="number" id="panXNum" min="-5000" max="5000" step="1" value="0" aria-label="Pan X value">
-            <div class="num-stepper"><button type="button" data-step="10" data-target="panXNum">▲</button><button type="button" data-step="-10" data-target="panXNum">▼</button></div>
+            <input type="number" id="posXNum" min="-5000" max="5000" step="1" value="0" aria-label="Pan X value">
+            <div class="num-stepper"><button type="button" data-step="10" data-target="posXNum">▲</button><button type="button" data-step="-10" data-target="posXNum">▼</button></div>
           </div>
         </div>
         <div class="row label-first grow">
           <label>Pan Y</label>
-          <input type="range" id="panY" min="-5000" max="5000" step="1" value="0" aria-label="Pan Y">
+          <input type="range" id="posY" min="-5000" max="5000" step="1" value="0" aria-label="Pan Y">
           <div class="row" style="gap:4px;">
-            <input type="number" id="panYNum" min="-5000" max="5000" step="1" value="0" aria-label="Pan Y value">
-            <div class="num-stepper"><button type="button" data-step="10" data-target="panYNum">▲</button><button type="button" data-step="-10" data-target="panYNum">▼</button></div>
+            <input type="number" id="posYNum" min="-5000" max="5000" step="1" value="0" aria-label="Pan Y value">
+            <div class="num-stepper"><button type="button" data-step="10" data-target="posYNum">▲</button><button type="button" data-step="-10" data-target="posYNum">▼</button></div>
           </div>
         </div>
         <div class="row">
@@ -657,11 +649,10 @@ namespace Lively.Common.Helpers.Files
     "text": "Transform",
     "type": "group",
     "children": {
-      "scaleX": { "text": "Scale X", "type": "slider", "value": 100, "min": 1, "max": 2000, "step": 1 },
-      "scaleY": { "text": "Scale Y", "type": "slider", "value": 100, "min": 1, "max": 2000, "step": 1 },
+      "scale": { "text": "Zoom", "type": "slider", "value": 100, "min": 1, "max": 2000, "step": 1 },
       "lockAspect": { "text": "Lock aspect", "type": "checkbox", "value": true },
-      "panX": { "text": "Pan X", "type": "slider", "value": 0, "min": -5000, "max": 5000, "step": 1 },
-      "panY": { "text": "Pan Y", "type": "slider", "value": 0, "min": -5000, "max": 5000, "step": 1 },
+      "posX": { "text": "Pan X", "type": "slider", "value": 0, "min": -5000, "max": 5000, "step": 1 },
+      "posY": { "text": "Pan Y", "type": "slider", "value": 0, "min": -5000, "max": 5000, "step": 1 },
       "rotation": { "text": "Rotation", "type": "slider", "value": 0, "min": 0, "max": 360, "step": 1 },
       "flipH": { "text": "Flip H", "type": "checkbox", "value": false },
       "flipV": { "text": "Flip V", "type": "checkbox", "value": false }
@@ -730,7 +721,7 @@ namespace Lively.Common.Helpers.Files
 """;
 
         private const string ViewerScript = """
-/* Wicked imported-image-wrapper v8 - Fixed sizing & zoom */
+/* Wicked imported-image-wrapper v9 - Proper zoom & pan */
 (function () {
   'use strict';
   var img = document.getElementById('photo');
@@ -745,11 +736,11 @@ namespace Lively.Common.Helpers.Files
   var anchors = ['tl','tc','tr','ml','cc','mr','bl','bc','br'];
   var soundNames = ['Off', 'Rain', 'Wind', 'Thunder', 'Fire', 'Ocean', 'Forest', 'Cafe', 'White Noise', 'Pink Noise', 'Brown Noise'];
   
-  // Settings with all new controls
+  // Settings
   var settings = {
     fitMode: 0, anchor: 4,
-    scaleX: 100, scaleY: 100, lockAspect: true,
-    panX: 0, panY: 0,
+    scale: 100, lockAspect: true,
+    posX: 0, posY: 0,
     rotation: 0, flipH: false, flipV: false,
     brightness: 100, contrast: 100, saturation: 100, blur: 28, opacity: 100,
     motion: 35, motionSpeed: 100,
@@ -767,27 +758,23 @@ namespace Lively.Common.Helpers.Files
   var collapsed = false;
   var layoutKey = 'wicked.image.controls.' + (window.location ? window.location.pathname : 'default');
   
-  // Image transform state
+  // Image state
   var viewKey = 'wicked.image.view.' + (window.location ? window.location.pathname : 'default');
   var naturalW = 0, naturalH = 0;
   var dispW = 0, dispH = 0;
-  var userLeft = 0, userTop = 0;
   var saveViewTimer = 0;
   var imgDragging = false, imgDragPointerId = null, imgDragStart = null;
   var panStartX = 0, panStartY = 0;
-  var marquee = document.getElementById('marquee');
-  var marqueeStart = null;
   
   function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
-  function round1(v) { return Math.round(v * 10) / 10; }
   
   // DOM elements cache
   var els = {};
   function cacheEls() {
     var ids = [
-      'fitMode','anchorGrid','anchor','autoFit',
-      'scaleX','scaleXNum','scaleY','scaleYNum','lockAspect','resetScale',
-      'panX','panXNum','panY','panYNum','resetPan','resetAll',
+      'fitMode','anchorGrid','anchor',
+      'scale','scaleNum','lockAspect','resetScale',
+      'posX','posXNum','posY','posYNum','resetPan','resetAll',
       'rotation','rotationNum','resetRotation',
       'flipH','flipV','brightness','brightnessVal','contrast','contrastVal',
       'saturation','saturationVal','blur','blurVal','opacity','opacityVal','resetEffects',
@@ -801,56 +788,41 @@ namespace Lively.Common.Helpers.Files
       var el = document.getElementById(ids[i]);
       if (el) els[ids[i]] = el;
     }
-    // Anchor buttons
     els.anchorBtns = document.querySelectorAll('.anchor-btn');
-    // Preset buttons
     els.presetBtns = document.querySelectorAll('.preset-btn');
-    // Panel headers
     els.panelHeaders = document.querySelectorAll('.panel-header');
   }
   cacheEls();
   
   function updateDisplay() {
-    // Scale
-    if (els.scaleX) { els.scaleX.value = settings.scaleX; if (els.scaleXNum) els.scaleXNum.value = settings.scaleX; }
-    if (els.scaleY) { els.scaleY.value = settings.scaleY; if (els.scaleYNum) els.scaleYNum.value = settings.scaleY; }
+    if (els.scale) { els.scale.value = settings.scale; if (els.scaleNum) els.scaleNum.value = settings.scale; }
     if (els.lockAspect) els.lockAspect.checked = settings.lockAspect;
-    // Pan
-    if (els.panX) { els.panX.value = settings.panX; if (els.panXNum) els.panXNum.value = settings.panX; }
-    if (els.panY) { els.panY.value = settings.panY; if (els.panYNum) els.panYNum.value = settings.panY; }
-    // Rotation
+    if (els.posX) { els.posX.value = settings.posX; if (els.posXNum) els.posXNum.value = settings.posX; }
+    if (els.posY) { els.posY.value = settings.posY; if (els.posYNum) els.posYNum.value = settings.posY; }
     if (els.rotation) { els.rotation.value = settings.rotation; if (els.rotationNum) els.rotationNum.value = settings.rotation; }
-    // Flip
     if (els.flipH) els.flipH.checked = settings.flipH;
     if (els.flipV) els.flipV.checked = settings.flipV;
-    // Fit mode
     if (els.fitMode) els.fitMode.value = settings.fitMode;
-    // Zoom limits
     if (els.minZoom) { els.minZoom.value = settings.minZoom; if (els.minZoomVal) els.minZoomVal.textContent = settings.minZoom + '%'; }
     if (els.maxZoom) { els.maxZoom.value = settings.maxZoom; if (els.maxZoomVal) els.maxZoomVal.textContent = settings.maxZoom + '%'; }
-    // Effects
     if (els.brightness) { els.brightness.value = settings.brightness; if (els.brightnessVal) els.brightnessVal.textContent = settings.brightness + '%'; }
     if (els.contrast) { els.contrast.value = settings.contrast; if (els.contrastVal) els.contrastVal.textContent = settings.contrast + '%'; }
     if (els.saturation) { els.saturation.value = settings.saturation; if (els.saturationVal) els.saturationVal.textContent = settings.saturation + '%'; }
     if (els.blur) { els.blur.value = settings.blur; if (els.blurVal) els.blurVal.textContent = settings.blur + 'px'; }
     if (els.opacity) { els.opacity.value = settings.opacity; if (els.opacityVal) els.opacityVal.textContent = settings.opacity + '%'; }
-    // Motion
     if (els.motion) { els.motion.value = settings.motion; if (els.motionVal) els.motionVal.textContent = settings.motion + '%'; }
     if (els.motionSpeed) { els.motionSpeed.value = settings.motionSpeed; if (els.motionSpeedVal) els.motionSpeedVal.textContent = settings.motionSpeed + '%'; }
-    // Sound
     if (els.soundMode) els.soundMode.value = String(settings.soundscape);
     if (els.volume) { els.volume.value = settings.volume; if (els.volumeVal) els.volumeVal.textContent = settings.volume + '%'; }
     if (els.soundToggle) {
       els.soundToggle.textContent = audioOn ? 'Mute Sound' : 'Play Sound';
       els.soundToggle.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
     }
-    // Anchor grid
     if (els.anchorBtns) {
       els.anchorBtns.forEach(function(btn) {
         btn.classList.toggle('active', btn.dataset.anchor === anchors[settings.anchor]);
       });
     }
-    // Preset buttons
     if (els.presetBtns) {
       els.presetBtns.forEach(function(btn) { btn.classList.remove('active'); });
     }
@@ -904,34 +876,22 @@ namespace Lively.Common.Helpers.Files
     syncBackdrop();
     loadViewState();
     computeLayout();
-    render(0, 0, 1);
+    render();
     updateDisplay();
     document.body.classList.remove('image-load-error');
   }
   
   function imageFailed() { document.body.classList.add('image-load-error'); }
   
-  function clampView() {
-    var W = window.innerWidth, H = window.innerHeight;
-    var maxPanX = Math.max(0, dispW - W) / 2;
-    var maxPanY = Math.max(0, dispH - H) / 2;
-    settings.panX = clamp(settings.panX, -maxPanX, maxPanX);
-    settings.panY = clamp(settings.panY, -maxPanY, maxPanY);
-  }
-  
   function computeMinMaxScale() {
     if (naturalW <= 0 || naturalH <= 0) return { min: 1, max: 2000 };
     var W = window.innerWidth, H = window.innerHeight;
     var fit = fits[settings.fitMode] || 'cover';
     
-    // Calculate the scale needed to fit the image entirely (contain)
     var containScale = Math.min(W / naturalW, H / naturalH) * 100;
-    // Calculate the scale needed to fill the screen (cover)
     var coverScale = Math.max(W / naturalW, H / naturalH) * 100;
     
-    // Min zoom: at least 1%, but not less than what makes the image smaller than 50px
     var minScale = Math.max(1, Math.min(settings.minZoom, containScale * 0.5));
-    // Max zoom: at most 2000%, but not more than what makes 1 pixel = 10px on screen
     var maxScale = Math.min(2000, Math.max(settings.maxZoom, Math.max(coverScale * 2, 100)));
     
     return { min: minScale, max: maxScale };
@@ -941,14 +901,16 @@ namespace Lively.Common.Helpers.Files
     var W = window.innerWidth, H = window.innerHeight;
     if (naturalW <= 0 || naturalH <= 0) return;
     var fit = fits[settings.fitMode] || 'cover';
-    var scaleX = settings.scaleX / 100;
-    var scaleY = settings.scaleY / 100;
+    var s = settings.scale / 100;
     
     var limits = computeMinMaxScale();
+    var minScale = limits.min / 100;
+    var maxScale = limits.max / 100;
     var base = 1;
+    
     switch (fit) {
       case 'fill':
-        base = 1;
+        dispW = W; dispH = H;
         break;
       case 'cover':
         base = Math.max(W / naturalW, H / naturalH);
@@ -969,7 +931,6 @@ namespace Lively.Common.Helpers.Files
         base = H / naturalH;
         break;
       case 'smart':
-        // Smart fit: use contain if image is larger than screen, cover if smaller
         var imgAR = naturalW / naturalH;
         var scrAR = W / H;
         base = imgAR > scrAR ? Math.min(W / naturalW, H / naturalH) : Math.max(W / naturalW, H / naturalH);
@@ -977,55 +938,47 @@ namespace Lively.Common.Helpers.Files
       default:
         base = 1;
     }
-    var sX = base * scaleX;
-    var sY = base * scaleY;
-    dispW = fit === 'fill' ? W : naturalW * sX;
-    dispH = fit === 'fill' ? H : naturalH * sY;
     
-    // Apply zoom limits
-    var limits = computeMinMaxScale();
-    var effectiveScaleX = settings.scaleX / 100;
-    var effectiveScaleY = settings.scaleY / 100;
-    var minScale = limits.min / 100;
-    var maxScale = limits.max / 100;
-    
-    if (effectiveScaleX < minScale) { settings.scaleX = limits.min; settings.scaleY = settings.lockAspect ? limits.min : settings.scaleY; }
-    if (effectiveScaleX > maxScale) { settings.scaleX = limits.max; settings.scaleY = settings.lockAspect ? limits.max : settings.scaleY; }
-    if (!settings.lockAspect) {
-      if (effectiveScaleY < minScale) settings.scaleY = limits.min;
-      if (effectiveScaleY > maxScale) settings.scaleY = limits.max;
+    if (fit !== 'fill') {
+      var effectiveScale = base * s;
+      if (effectiveScale < minScale) { settings.scale = Math.round(limits.min / base); s = minScale / base; }
+      if (effectiveScale > maxScale) { settings.scale = Math.round(limits.max / base); s = maxScale / base; }
+      dispW = naturalW * base * s;
+      dispH = naturalH * base * s;
     }
     
-    // Recalculate with clamped values
-    scaleX = settings.scaleX / 100;
-    scaleY = settings.scaleY / 100;
-    sX = base * scaleX;
-    sY = base * scaleY;
-    dispW = fit === 'fill' ? W : naturalW * sX;
-    dispH = fit === 'fill' ? H : naturalH * sY;
-    
-    clampView();
-    var anchor = anchors[settings.anchor] || 'cc';
-    var ax = anchor[1] === 'l' ? 0 : anchor[1] === 'c' ? 0.5 : 1;
-    var ay = anchor[0] === 't' ? 0 : anchor[0] === 'c' ? 0.5 : 1;
-    userLeft = (W - dispW) * ax + settings.panX;
-    userTop = (H - dispH) * ay + settings.panY;
+    clampPosition();
   }
   
-  function render(motionX, motionY, motionScale) {
+  function clampPosition() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var maxX = Math.max(0, (dispW - W) / 2);
+    var maxY = Math.max(0, (dispH - H) / 2);
+    settings.posX = clamp(settings.posX, -maxX, maxX);
+    settings.posY = clamp(settings.posY, -maxY, maxY);
+  }
+  
+  function render() {
     if (naturalW <= 0 || naturalH <= 0) return;
+    
     img.style.width = dispW + 'px';
     img.style.height = dispH + 'px';
     img.style.objectFit = 'none';
     
-    var transform = 'translate(' + userLeft + 'px,' + userTop + 'px)';
+    var anchor = anchors[settings.anchor] || 'cc';
+    var ax = anchor[1] === 'l' ? 0 : anchor[1] === 'c' ? 0.5 : 1;
+    var ay = anchor[0] === 't' ? 0 : anchor[0] === 'c' ? 0.5 : 1;
+    var W = window.innerWidth, H = window.innerHeight;
+    var left = (W - dispW) * ax + settings.posX;
+    var top = (H - dispH) * ay + settings.posY;
+    
+    var transform = 'translate(' + left + 'px,' + top + 'px)';
     if (settings.rotation !== 0) transform += ' rotate(' + settings.rotation + 'deg)';
     var scaleX = settings.flipH ? -1 : 1;
     var scaleY = settings.flipV ? -1 : 1;
-    transform += ' scale(' + (scaleX * motionScale) + ',' + (scaleY * motionScale) + ')';
+    transform += ' scale(' + scaleX + ',' + scaleY + ')';
     img.style.transform = transform;
     
-    // Effects
     img.style.filter = 'brightness(' + (settings.brightness / 100) + ') contrast(' + (settings.contrast / 100) + ') saturate(' + (settings.saturation / 100) + ') opacity(' + (settings.opacity / 100) + ')';
     backdrop.style.filter = 'blur(' + settings.blur + 'px) brightness(' + (0.38 * settings.brightness / 100) + ')';
     img.style.opacity = settings.opacity / 100;
@@ -1033,55 +986,53 @@ namespace Lively.Common.Helpers.Files
   
   function zoomTo(value, centerX, centerY) {
     var oldDispW = dispW, oldDispH = dispH;
-    var oldLeft = userLeft, oldTop = userTop;
-    var scaleType = settings.lockAspect ? 'scaleX' : 'scaleY';
-    var oldScale = settings[scaleType];
-    settings[scaleType] = clamp(value, 1, 2000);
-    if (settings.lockAspect) { settings.scaleX = settings[scaleType]; settings.scaleY = settings[scaleType]; }
-    if (settings[scaleType] === oldScale) return;
+    var oldLeft = (window.innerWidth - dispW) / 2 + settings.posX;
+    var oldTop = (window.innerHeight - dispH) / 2 + settings.posY;
+    
+    settings.scale = clamp(value, 1, 2000);
     computeLayout();
+    
     var W = window.innerWidth, H = window.innerHeight;
     var fx = oldDispW > 0 ? (centerX - oldLeft) / oldDispW : 0.5;
     var fy = oldDispH > 0 ? (centerY - oldTop) / oldDispH : 0.5;
     var newLeft = centerX - fx * dispW;
     var newTop = centerY - fy * dispH;
-    var maxPanX = Math.max(0, dispW - W) / 2;
-    var maxPanY = Math.max(0, dispH - H) / 2;
+    
     var anchor = anchors[settings.anchor] || 'cc';
     var ax = anchor[1] === 'l' ? 0 : anchor[1] === 'c' ? 0.5 : 1;
     var ay = anchor[0] === 't' ? 0 : anchor[0] === 'c' ? 0.5 : 1;
-    settings.panX = clamp(newLeft - (W - dispW) * ax, -maxPanX, maxPanX);
-    settings.panY = clamp(newTop - (H - dispH) * ay, -maxPanY, maxPanY);
-    clampView();
-    computeLayout();
-    render(0, 0, 1);
+    settings.posX = newLeft - (W - dispW) * ax;
+    settings.posY = newTop - (H - dispH) * ay;
+    
+    clampPosition();
+    render();
     updateDisplay();
     saveViewStateDebounced();
   }
   
   function resetView() {
-    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
-    settings.panX = 0; settings.panY = 0;
+    settings.scale = 100; settings.lockAspect = true;
+    settings.posX = 0; settings.posY = 0;
     settings.rotation = 0; settings.flipH = false; settings.flipV = false;
     settings.fitMode = 0; settings.anchor = 4;
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+    computeLayout(); render(); updateDisplay(); saveViewState();
   }
   
   function resetTransform() {
-    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
-    settings.panX = 0; settings.panY = 0;
+    settings.scale = 100; settings.lockAspect = true;
+    settings.posX = 0; settings.posY = 0;
     settings.rotation = 0; settings.flipH = false; settings.flipV = false;
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+    computeLayout(); render(); updateDisplay(); saveViewState();
   }
   
   function resetPanOnly() {
-    settings.panX = 0; settings.panY = 0;
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+    settings.posX = 0; settings.posY = 0;
+    computeLayout(); render(); updateDisplay(); saveViewState();
   }
   
   function resetEffectsOnly() {
     settings.brightness = 100; settings.contrast = 100; settings.saturation = 100; settings.blur = 28; settings.opacity = 100;
-    render(0, 0, 1); updateDisplay(); saveViewState();
+    render(); updateDisplay(); saveViewState();
   }
   
   function resetMotionOnly() {
@@ -1091,45 +1042,43 @@ namespace Lively.Common.Helpers.Files
   
   function resetAll() {
     settings.fitMode = 0; settings.anchor = 4;
-    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
-    settings.panX = 0; settings.panY = 0;
+    settings.scale = 100; settings.lockAspect = true;
+    settings.posX = 0; settings.posY = 0;
     settings.rotation = 0; settings.flipH = false; settings.flipV = false;
     settings.brightness = 100; settings.contrast = 100; settings.saturation = 100; settings.blur = 28; settings.opacity = 100;
     settings.motion = 35; settings.motionSpeed = 100;
     settings.minZoom = 5; settings.maxZoom = 2000;
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+    computeLayout(); render(); updateDisplay(); saveViewState();
   }
   
   function applyFitMode() {
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewStateDebounced();
+    settings.scale = 100; settings.posX = 0; settings.posY = 0;
+    computeLayout(); render(); updateDisplay(); saveViewStateDebounced();
   }
   
   function fitToScreen() {
     var W = window.innerWidth, H = window.innerHeight;
     if (naturalW <= 0 || naturalH <= 0) return;
-    settings.fitMode = 1; // Contain
-    settings.anchor = 4; // Center
-    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
-    settings.panX = 0; settings.panY = 0;
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+    settings.fitMode = 1; settings.anchor = 4;
+    settings.scale = 100; settings.lockAspect = true;
+    settings.posX = 0; settings.posY = 0;
+    computeLayout(); render(); updateDisplay(); saveViewState();
   }
   
   function fillScreen() {
     var W = window.innerWidth, H = window.innerHeight;
     if (naturalW <= 0 || naturalH <= 0) return;
-    settings.fitMode = 0; // Cover
-    settings.anchor = 4; // Center
-    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
-    settings.panX = 0; settings.panY = 0;
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+    settings.fitMode = 0; settings.anchor = 4;
+    settings.scale = 100; settings.lockAspect = true;
+    settings.posX = 0; settings.posY = 0;
+    computeLayout(); render(); updateDisplay(); saveViewState();
   }
   
   function actualSize() {
-    settings.fitMode = 3; // Center
-    settings.anchor = 4; // Center
-    settings.scaleX = 100; settings.scaleY = 100; settings.lockAspect = true;
-    settings.panX = 0; settings.panY = 0;
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+    settings.fitMode = 3; settings.anchor = 4;
+    settings.scale = 100; settings.lockAspect = true;
+    settings.posX = 0; settings.posY = 0;
+    computeLayout(); render(); updateDisplay(); saveViewState();
   }
   
   function resetZoomLimits() {
@@ -1143,19 +1092,17 @@ namespace Lively.Common.Helpers.Files
     var scaleX = W / naturalW;
     var scaleY = H / naturalH;
     settings.fitMode = 0; settings.anchor = 4;
-    settings.scaleX = Math.round(Math.max(scaleX, scaleY) * 100);
-    settings.scaleY = settings.scaleX;
-    computeLayout(); render(0, 0, 1); updateDisplay(); saveViewState();
+    settings.scale = Math.round(Math.max(scaleX, scaleY) * 100);
+    computeLayout(); render(); updateDisplay(); saveViewState();
   }
   
   function loadViewState() {
     try {
       var saved = JSON.parse(window.localStorage.getItem(viewKey) || 'null');
       if (saved) {
-        settings.panX = isFinite(saved.panX) ? saved.panX : 0;
-        settings.panY = isFinite(saved.panY) ? saved.panY : 0;
-        settings.scaleX = clamp(isFinite(saved.scaleX) ? saved.scaleX : 100, 1, 2000);
-        settings.scaleY = clamp(isFinite(saved.scaleY) ? saved.scaleY : 100, 1, 2000);
+        settings.posX = isFinite(saved.posX) ? saved.posX : 0;
+        settings.posY = isFinite(saved.posY) ? saved.posY : 0;
+        settings.scale = clamp(isFinite(saved.scale) ? saved.scale : 100, 1, 2000);
         settings.lockAspect = saved.lockAspect !== undefined ? saved.lockAspect : true;
         settings.rotation = isFinite(saved.rotation) ? saved.rotation : 0;
         settings.flipH = saved.flipH === true;
@@ -1181,8 +1128,8 @@ namespace Lively.Common.Helpers.Files
   function saveViewState() {
     try {
       window.localStorage.setItem(viewKey, JSON.stringify({
-        panX: settings.panX, panY: settings.panY,
-        scaleX: settings.scaleX, scaleY: settings.scaleY, lockAspect: settings.lockAspect,
+        posX: settings.posX, posY: settings.posY,
+        scale: settings.scale, lockAspect: settings.lockAspect,
         rotation: settings.rotation, flipH: settings.flipH, flipV: settings.flipV,
         fitMode: settings.fitMode, anchor: settings.anchor,
         brightness: settings.brightness, contrast: settings.contrast, saturation: settings.saturation,
@@ -1201,11 +1148,11 @@ namespace Lively.Common.Helpers.Files
   
   function apply() {
     computeLayout();
-    render(0, 0, 1);
+    render();
     updateDisplay();
   }
   
-  // Audio (unchanged from v6)
+  // Audio
   function createNoiseBuffer(color) {
     var length = audioContext.sampleRate * 2;
     var buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
@@ -1243,7 +1190,7 @@ namespace Lively.Common.Helpers.Files
     for (var i = 0; i < audioNodes.length; i++) {
       var node = audioNodes[i];
       try { if (typeof node.stop === 'function') node.stop(); } catch (_) { }
-      try { node.disconnect(); } catch (_) { }
+      try { node.disconnect(); } catch (_') { }
     }
     audioNodes = [];
   }
@@ -1292,7 +1239,7 @@ namespace Lively.Common.Helpers.Files
       filter.connect(envelope);
       envelope.connect(masterGain);
       source.onended = function () { try { filter.disconnect(); envelope.disconnect(); } catch (_) { } };
-      rumble.onended = function () { try { rumble.disconnect(); } catch (_) { } };
+      rumble.onended = function () { try { rumble.disconnect(); } catch (_') { } };
       source.start();
       rumble.start();
       source.stop(now + 4.65);
@@ -1319,7 +1266,7 @@ namespace Lively.Common.Helpers.Files
       source.connect(filter);
       filter.connect(envelope);
       envelope.connect(masterGain);
-      source.onended = function () { try { filter.disconnect(); envelope.disconnect(); } catch (_) { } };
+      source.onended = function () { try { filter.disconnect(); envelope.disconnect(); } catch (_') { } };
       source.start();
       source.stop(now + 0.38);
       scheduleCrackle();
@@ -1373,7 +1320,7 @@ namespace Lively.Common.Helpers.Files
     });
   }
   
-  // Lively property listener - FIXED for v8
+  // Lively property listener
   window.livelyPropertyListener = function(name, value) {
     if (name in settings) {
       var num = Number(value);
@@ -1386,34 +1333,27 @@ namespace Lively.Common.Helpers.Files
     if (name === 'flipV') { settings.flipV = value === true || value === 'true'; apply(); return; }
   };
   
-  // Event handlers
-  // Scale X
-  var scaleX = document.getElementById('scaleX');
-  var scaleXNum = document.getElementById('scaleXNum');
-  if (scaleX) scaleX.addEventListener('input', function() { settings.scaleX = +this.value; if (scaleXNum) scaleXNum.value = this.value; if (settings.lockAspect) { settings.scaleY = settings.scaleX; var sy = document.getElementById('scaleY'); var syn = document.getElementById('scaleYNum'); if (sy) sy.value = settings.scaleX; if (syn) syn.value = settings.scaleX; } apply(); });
-  if (scaleXNum) scaleXNum.addEventListener('change', function() { settings.scaleX = clamp(+this.value, 1, 2000); if (scaleX) scaleX.value = settings.scaleX; if (settings.lockAspect) { settings.scaleY = settings.scaleX; var sy = document.getElementById('scaleY'); var syn = document.getElementById('scaleYNum'); if (sy) sy.value = settings.scaleX; if (syn) syn.value = settings.scaleX; } apply(); });
-  
-  // Scale Y
-  var scaleY = document.getElementById('scaleY');
-  var scaleYNum = document.getElementById('scaleYNum');
-  if (scaleY) scaleY.addEventListener('input', function() { settings.scaleY = +this.value; if (scaleYNum) scaleYNum.value = this.value; apply(); });
-  if (scaleYNum) scaleYNum.addEventListener('change', function() { settings.scaleY = clamp(+this.value, 1, 2000); var sy = document.getElementById('scaleY'); if (sy) sy.value = settings.scaleY; apply(); });
+  // Event handlers - Scale
+  var scale = document.getElementById('scale');
+  var scaleNum = document.getElementById('scaleNum');
+  if (scale) scale.addEventListener('input', function() { settings.scale = +this.value; if (scaleNum) scaleNum.value = this.value; apply(); });
+  if (scaleNum) scaleNum.addEventListener('change', function() { settings.scale = clamp(+this.value, 1, 2000); if (scale) scale.value = settings.scale; apply(); });
   
   // Lock aspect
   var lockAspect = document.getElementById('lockAspect');
-  if (lockAspect) lockAspect.addEventListener('change', function() { settings.lockAspect = this.checked; if (this.checked) { settings.scaleY = settings.scaleX; var sy = document.getElementById('scaleY'); var syn = document.getElementById('scaleYNum'); if (sy) sy.value = settings.scaleX; if (syn) syn.value = settings.scaleX; } apply(); });
+  if (lockAspect) lockAspect.addEventListener('change', function() { settings.lockAspect = this.checked; apply(); });
   
   // Pan X
-  var panX = document.getElementById('panX');
-  var panXNum = document.getElementById('panXNum');
-  if (panX) panX.addEventListener('input', function() { settings.panX = +this.value; if (panXNum) panXNum.value = this.value; apply(); });
-  if (panXNum) panXNum.addEventListener('change', function() { settings.panX = clamp(+this.value, -5000, 5000); var px = document.getElementById('panX'); if (px) px.value = settings.panX; apply(); });
+  var posX = document.getElementById('posX');
+  var posXNum = document.getElementById('posXNum');
+  if (posX) posX.addEventListener('input', function() { settings.posX = +this.value; if (posXNum) posXNum.value = this.value; apply(); });
+  if (posXNum) posXNum.addEventListener('change', function() { settings.posX = clamp(+this.value, -5000, 5000); var px = document.getElementById('posX'); if (px) px.value = settings.posX; apply(); });
   
   // Pan Y
-  var panY = document.getElementById('panY');
-  var panYNum = document.getElementById('panYNum');
-  if (panY) panY.addEventListener('input', function() { settings.panY = +this.value; if (panYNum) panYNum.value = this.value; apply(); });
-  if (panYNum) panYNum.addEventListener('change', function() { settings.panY = clamp(+this.value, -5000, 5000); var py = document.getElementById('panY'); if (py) py.value = settings.panY; apply(); });
+  var posY = document.getElementById('posY');
+  var posYNum = document.getElementById('posYNum');
+  if (posY) posY.addEventListener('input', function() { settings.posY = +this.value; if (posYNum) posYNum.value = this.value; apply(); });
+  if (posYNum) posYNum.addEventListener('change', function() { settings.posY = clamp(+this.value, -5000, 5000); var py = document.getElementById('posY'); if (py) py.value = settings.posY; apply(); });
   
   // Rotation
   var rotation = document.getElementById('rotation');
@@ -1486,10 +1426,10 @@ namespace Lively.Common.Helpers.Files
   document.querySelectorAll('.preset-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var p = this.dataset.preset;
-      if (p === 'fit') { settings.fitMode = 0; settings.scaleX = 100; settings.scaleY = 100; settings.panX = 0; settings.panY = 0; }
-      else if (p === 'fill') { settings.fitMode = 2; settings.scaleX = 100; settings.scaleY = 100; }
-      else if (p === '100') { settings.scaleX = 100; settings.scaleY = 100; settings.panX = 0; settings.panY = 0; }
-      else if (p === '200') { settings.scaleX = 200; settings.scaleY = 200; }
+      if (p === 'fit') { settings.fitMode = 0; settings.scale = 100; settings.posX = 0; settings.posY = 0; }
+      else if (p === 'fill') { settings.fitMode = 2; settings.scale = 100; }
+      else if (p === '100') { settings.scale = 100; settings.posX = 0; settings.posY = 0; }
+      else if (p === '200') { settings.scale = 200; }
       else if (p === 'custom') { try { var cp = JSON.parse(settings.customPreset); Object.assign(settings, cp); } catch(_) {} }
       document.querySelectorAll('.preset-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.preset === this.dataset.preset); });
       apply();
@@ -1497,7 +1437,7 @@ namespace Lively.Common.Helpers.Files
   });
   var savePreset = document.getElementById('savePreset');
   if (savePreset) savePreset.addEventListener('click', function() {
-    var preset = { scaleX: settings.scaleX, scaleY: settings.scaleY, panX: settings.panX, panY: settings.panY, fitMode: settings.fitMode, anchor: settings.anchor, rotation: settings.rotation, flipH: settings.flipH, flipV: settings.flipV };
+    var preset = { scale: settings.scale, posX: settings.posX, posY: settings.posY, fitMode: settings.fitMode, anchor: settings.anchor, rotation: settings.rotation, flipH: settings.flipH, flipV: settings.flipV };
     settings.customPreset = JSON.stringify(preset);
     if (els.customPreset) els.customPreset.value = settings.customPreset;
     saveViewState();
@@ -1512,7 +1452,7 @@ namespace Lively.Common.Helpers.Files
   
   // Reset buttons
   var resetScale = document.getElementById('resetScale');
-  if (resetScale) resetScale.addEventListener('click', function() { settings.scaleX = 100; settings.scaleY = 100; var sx = document.getElementById('scaleX'); var sy = document.getElementById('scaleY'); var sxn = document.getElementById('scaleXNum'); var syn = document.getElementById('scaleYNum'); if (sx) sx.value = 100; if (sy) sy.value = 100; if (sxn) sxn.value = 100; if (syn) syn.value = 100; apply(); });
+  if (resetScale) resetScale.addEventListener('click', function() { settings.scale = 100; var s = document.getElementById('scale'); var sn = document.getElementById('scaleNum'); if (s) s.value = 100; if (sn) sn.value = 100; apply(); });
   var resetPan = document.getElementById('resetPan');
   if (resetPan) resetPan.addEventListener('click', resetPanOnly);
   var resetAll = document.getElementById('resetAll');
@@ -1560,8 +1500,8 @@ namespace Lively.Common.Helpers.Files
     imgDragging = true;
     imgDragPointerId = e.pointerId;
     imgDragStart = { x: e.clientX, y: e.clientY };
-    panStartX = settings.panX;
-    panStartY = settings.panY;
+    panStartX = settings.posX;
+    panStartY = settings.posY;
     document.body.classList.add('controls-visible');
     if (img.setPointerCapture) img.setPointerCapture(e.pointerId);
   });
@@ -1569,29 +1509,9 @@ namespace Lively.Common.Helpers.Files
   img.addEventListener('wheel', function(e) {
     e.preventDefault();
     var factor = e.deltaY > 0 ? 0.9 : 1.1;
-    var scaleType = settings.lockAspect ? 'scaleX' : 'scaleY';
-    var newVal = clamp(settings[scaleType] * factor, 1, 2000);
-    if (settings.lockAspect) { settings.scaleX = newVal; settings.scaleY = newVal; }
-    else { settings[scaleType] = newVal; }
-    // Zoom at cursor
-    var oldDispW = dispW, oldDispH = dispH;
-    var oldLeft = userLeft, oldTop = userTop;
-    computeLayout();
-    var W = window.innerWidth, H = window.innerHeight;
-    var fx = oldDispW > 0 ? (e.clientX - userLeft) / oldDispW : 0.5;
-    var fy = oldDispH > 0 ? (e.clientY - userTop) / oldDispH : 0.5;
-    var newLeft = e.clientX - fx * dispW;
-    var newTop = e.clientY - fy * dispH;
-    var maxPanX = Math.max(0, dispW - W) / 2;
-    var maxPanY = Math.max(0, dispH - H) / 2;
-    settings.panX = clamp(newLeft - (W - dispW) / 2, -maxPanX, maxPanX);
-    settings.panY = clamp(newTop - (H - dispH) / 2, -maxPanY, maxPanY);
-    clampView();
-    userLeft = (W - dispW) / 2 + settings.panX;
-    userTop = (H - dispH) / 2 + settings.panY;
-    render(0, 0, 1);
-    updateDisplay();
-    saveViewStateDebounced();
+    var newScale = clamp(settings.scale * factor, 1, 2000);
+    if (newScale === settings.scale) return;
+    zoomTo(newScale, e.clientX, e.clientY);
   }, { passive: false });
   
   img.addEventListener('dblclick', resetAll);
@@ -1605,13 +1525,10 @@ namespace Lively.Common.Helpers.Files
     if (imgDragging && e.pointerId === imgDragPointerId && imgDragStart) {
       var dx = e.clientX - imgDragStart.x;
       var dy = e.clientY - imgDragStart.y;
-      var maxPanX = Math.max(0, dispW - window.innerWidth) / 2;
-      var maxPanY = Math.max(0, dispH - window.innerHeight) / 2;
-      settings.panX = clamp(panStartX + dx, -maxPanX, maxPanX);
-      settings.panY = clamp(panStartY + dy, -maxPanY, maxPanY);
-      clampView();
-      computeLayout();
-      render(0, 0, 1);
+      settings.posX = panStartX + dx;
+      settings.posY = panStartY + dy;
+      clampPosition();
+      render();
       updateDisplay();
       document.body.classList.add('controls-visible');
       return;
@@ -1643,12 +1560,12 @@ namespace Lively.Common.Helpers.Files
     else if (e.key === ' ') { e.preventDefault(); if (audioOn) stopSound(); else turnSoundOn(); }
     else if (e.key === 'm' || e.key === 'M') { document.body.classList.toggle('controls-minimized'); saveControlLayout(); }
     else if (e.key === 'c' || e.key === 'C') { collapsed = !collapsed; document.body.classList.toggle('controls-collapsed', collapsed); var cb = document.getElementById('collapseBtn'); if (cb) cb.textContent = collapsed ? '▲' : '▼'; saveControlLayout(); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); settings.panX = clamp(settings.panX - 10, -5000, 5000); apply(); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); settings.panX = clamp(settings.panX + 10, -5000, 5000); apply(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); settings.panY = clamp(settings.panY - 10, -5000, 5000); apply(); }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); settings.panY = clamp(settings.panY + 10, -5000, 5000); apply(); }
-    else if (e.key === '+' || e.key === '=') { e.preventDefault(); var scaleType = settings.lockAspect ? 'scaleX' : 'scaleY'; settings[scaleType] = clamp(settings[scaleType] * 1.1, 1, 2000); if (settings.lockAspect) { settings.scaleX = settings.scaleY = settings.scaleX; } apply(); }
-    else if (e.key === '-' || e.key === '_') { e.preventDefault(); var scaleType = settings.lockAspect ? 'scaleX' : 'scaleY'; settings[scaleType] = clamp(settings[scaleType] * 0.9, 1, 2000); if (settings.lockAspect) { settings.scaleX = settings.scaleY = settings.scaleX; } apply(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); settings.posX = clamp(settings.posX - 10, -5000, 5000); apply(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); settings.posX = clamp(settings.posX + 10, -5000, 5000); apply(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); settings.posY = clamp(settings.posY - 10, -5000, 5000); apply(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); settings.posY = clamp(settings.posY + 10, -5000, 5000); apply(); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); settings.scale = clamp(settings.scale * 1.1, 1, 2000); apply(); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); settings.scale = clamp(settings.scale * 0.9, 1, 2000); apply(); }
     else if (e.key === '0') { e.preventDefault(); actualSize(); }
   });
   
@@ -1692,7 +1609,7 @@ namespace Lively.Common.Helpers.Files
     }
   });
   
-  // Lively property listener - FIXED for v8
+  // Lively property listener
   window.livelyPropertyListener = function(name, value) {
     if (name in settings) {
       var num = Number(value);
