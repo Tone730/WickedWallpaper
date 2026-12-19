@@ -106,6 +106,10 @@
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -OutDir &quot;$(OutDir)&quot;"
           ContinueOnError="true" />
   </Target>
+  <Target Name="BuildDesktopSuitePack7" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -Number 7 -SrcDir desktop-suite-src -OutDir &quot;$(OutDir)&quot;"
+          ContinueOnError="true" />
+  </Target>
   <Target Name="BuildWallpaperPack6" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -Number 6 -SrcDir wallpapers6-src -OutDir &quot;$(OutDir)&quot;"
           ContinueOnError="true" />

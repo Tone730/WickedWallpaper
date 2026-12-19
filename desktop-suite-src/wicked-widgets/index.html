@@ -58,6 +58,19 @@
   #battery-shell::after { content: ""; position: absolute; right: -7px; top: 5px; width: 4px; height: 10px; border-radius: 2px; background: var(--glass-border); }
   #battery-fill { height: 100%; width: 0%; border-radius: 5px; background: linear-gradient(90deg, #34d399, #a3e635); transition: width .8s; }
   #battery-pct { font-size: 24px; font-weight: 300; min-width: 74px; text-align: right; }
+  .big-num { font-size: 42px; font-weight: 300; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .w-btn { padding: 8px 15px; border-radius: 11px; border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,.09); color: inherit; cursor: pointer; font: inherit;
+    font-size: 13px; font-weight: 650; margin: 8px 6px 0 0; }
+  .w-btn:hover { background: rgba(255,255,255,.18); }
+  .w-input { width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--glass-border);
+    background: rgba(0,0,0,.3); color: inherit; font: inherit; font-size: 13.5px; outline: 0; margin-top: 8px; }
+  .habit { display: flex; justify-content: space-between; align-items: center; padding: 7px 2px; font-size: 14px; }
+  .habit button { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,.08); color: inherit; cursor: pointer; font-weight: 800; }
+  .habit.done span { opacity: .55; text-decoration: line-through; }
+  .world-row { display: flex; justify-content: space-between; padding: 5px 2px; font-size: 14.5px;
+    font-variant-numeric: tabular-nums; }
   #hint { position: fixed; right: 18px; bottom: 14px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .45; }
 </style>
 </head>
@@ -108,6 +121,29 @@
   <section class="widget" id="w-battery" data-x="38" data-y="74">
     <h3>Battery</h3>
     <div id="battery-row"><div id="battery-shell"><div id="battery-fill"></div></div><div id="battery-pct">–</div></div>
+  </section>
+  <section class="widget" id="w-pomodoro" data-x="55" data-y="6">
+    <h3>Pomodoro</h3>
+    <div class="big-num" id="pomo-time">25:00</div>
+    <div id="pomo-state">Focus session</div>
+    <button class="w-btn" id="pomo-toggle">Start</button>
+    <button class="w-btn" id="pomo-reset">Reset</button>
+  </section>
+  <section class="widget" id="w-countdown" data-x="55" data-y="38">
+    <h3>Countdown</h3>
+    <div class="big-num" id="count-days">–</div>
+    <div id="count-label">Pick a date below</div>
+    <input class="w-input" id="count-date" type="date">
+    <input class="w-input" id="count-name" placeholder="Event name (e.g. Launch day)">
+  </section>
+  <section class="widget" id="w-habits" data-x="20" data-y="55">
+    <h3>Habits Today</h3>
+    <div id="habit-list"></div>
+    <input class="w-input" id="habit-add" placeholder="Add a habit and press Enter">
+  </section>
+  <section class="widget" id="w-world" data-x="55" data-y="70">
+    <h3>World Clock</h3>
+    <div id="world-list"></div>
   </section>
 </div>
 <div id="hint">Drag widgets to arrange · Wicked Widgets</div>
