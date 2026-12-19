@@ -3,6 +3,8 @@ name: Build Wicked Wallpaper (no Visual Studio needed)
 # Builds the Windows app on GitHub's machines and uploads a ready-to-run
 # zip. Users just download, unzip and run — no Visual Studio, no SDK.
 # Push a tag like v1.0.0 to also publish it as a GitHub Release download.
+# On failure, error lines are echoed as annotations so they are visible
+# on the run page without sign-in.
 
 on:
   push:
@@ -15,23 +17,37 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up .NET 9
+      - name: Set up .NET 8 and 9
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "9.0.x"
+          dotnet-version: |
+            8.0.x
+            9.0.x
 
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@v2
 
       - name: Restore
-        run: msbuild src/Lively/Lively.sln -t:Restore -p:Configuration=Release -p:Platform=x64
+        shell: pwsh
+        run: |
+          msbuild src/Lively/Lively.sln -t:Restore -p:Configuration=Release -p:Platform=x64 2>&1 | Tee-Object restore.log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content restore.log | Select-String -Pattern 'error|Error|NU[0-9]{4}|NETSDK[0-9]+|MSB[0-9]+' | Select-Object -First 30 | ForEach-Object { Write-Host "::error::$($_.Line.Trim())" }
+            exit $LASTEXITCODE
+          }
 
       - name: Build
-        run: msbuild src/Lively/Lively.sln -p:Configuration=Release -p:Platform=x64 -m
+        shell: pwsh
+        run: |
+          msbuild src/Lively/Lively.sln -p:Configuration=Release -p:Platform=x64 -m 2>&1 | Tee-Object build.log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content build.log | Select-String -Pattern 'error|Error|CS[0-9]{4}|MSB[0-9]+' | Select-Object -First 30 | ForEach-Object { Write-Host "::error::$($_.Line.Trim())" }
+            exit $LASTEXITCODE
+          }
 
       - name: Package ready-to-run zip
         shell: pwsh
