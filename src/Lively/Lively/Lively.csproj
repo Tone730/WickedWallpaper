@@ -98,4 +98,12 @@
     </EmbeddedResource>
   </ItemGroup>
 
+
+  <!-- Wicked Essentials pack 3 is built from wallpapers-src/ (text sources)
+       into Bundle/wallpapers/3.zip. Non-fatal: if PowerShell is unavailable
+       the app still builds, just without the newest pack. -->
+  <Target Name="BuildWallpaperPack3" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -OutDir &quot;$(OutDir)&quot;"
+          ContinueOnError="true" />
+  </Target>
 </Project>

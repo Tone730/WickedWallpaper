@@ -1,0 +1,46 @@
+{
+  "rain": {
+    "text": "Rain intensity",
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "neon": {
+    "text": "Neon glow",
+    "type": "slider",
+    "value": 70,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Cyan Magenta",
+      "Violet Amber",
+      "Emerald Rose"
+    ]
+  },
+  "train": {
+    "text": "Passing train",
+    "type": "checkbox",
+    "value": true
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

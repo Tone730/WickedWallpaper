@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+- Wicked Essentials pack 3 (sources in `wallpapers-src/`, built into
+  `Bundle/wallpapers/3.zip` at app build time): 12 new original wallpapers — Sakura Shrine, Neon City
+  Rain, Galaxy Express, Lo-Fi Room (original anime-style scenes), Neon
+  Horizon, Pulse Ring (audio visualizer), System Pulse (CPU/GPU/RAM/network),
+  Daybreak Clock, Code Rain, Moonlit Tide, Constellation, Warp Field.
+  Seven include optional synthesized ambient sound (off by default).
+  Expanded with 12 more, all with sound: Sky Islands, Sunset Rooftop,
+  Spirit Forest, Mecha Hangar (anime-style), Hacker Terminal, Hacker
+  Globe, Circuit Pulse, Glitch Wave (hacker), Fireplace, Thunderstorm,
+  Aquarium, Snowfall Cabin — including new fire-crackle, thunderstorm,
+  birdsong, bubble and keyboard-click ambience. Pack 3 is 24 wallpapers;
+  30 bundled in total.
+- Added `tools/build_bundle.py` (+ tests) to package `wallpapers-src/` into
+  the next numbered bundle, and `docs/WALLPAPER_AUTHORING.md` documenting
+  the property/audio/system-information wallpaper APIs.
 - README: fixed bundled-pack path, replaced upstream Lively download/support
   section (it sent users to the wrong app's installer and broken images).
 - PRIVACY.md: issue link now points at WickedWallpaper.

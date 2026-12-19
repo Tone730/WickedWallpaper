@@ -1,0 +1,46 @@
+{
+  "speed": {
+    "text": "Fall speed",
+    "type": "slider",
+    "value": 1,
+    "min": 0.2,
+    "max": 3,
+    "step": 0.05
+  },
+  "density": {
+    "text": "Stream density",
+    "type": "slider",
+    "value": 70,
+    "min": 20,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Terminal Green",
+      "Wicked Violet",
+      "Ice Blue"
+    ]
+  },
+  "trails": {
+    "text": "Long trails",
+    "type": "checkbox",
+    "value": true
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

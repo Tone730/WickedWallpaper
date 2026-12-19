@@ -1,0 +1,41 @@
+{
+  "density": {
+    "text": "Star density",
+    "type": "slider",
+    "value": 90,
+    "min": 20,
+    "max": 220,
+    "step": 1
+  },
+  "linkDistance": {
+    "text": "Link distance",
+    "type": "slider",
+    "value": 130,
+    "min": 60,
+    "max": 260,
+    "step": 1
+  },
+  "speed": {
+    "text": "Drift speed",
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Deep Space",
+      "Emerald",
+      "Amber"
+    ]
+  },
+  "mouseLinks": {
+    "text": "Cursor links",
+    "type": "checkbox",
+    "value": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "petals": {
+    "text": "Petal density",
+    "type": "slider",
+    "value": 90,
+    "min": 0,
+    "max": 220,
+    "step": 1
+  },
+  "wind": {
+    "text": "Wind",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Sky",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Dusk Pink",
+      "Golden Hour",
+      "Twilight Blue"
+    ]
+  },
+  "parallax": {
+    "text": "Cursor parallax",
+    "type": "checkbox",
+    "value": true
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}
