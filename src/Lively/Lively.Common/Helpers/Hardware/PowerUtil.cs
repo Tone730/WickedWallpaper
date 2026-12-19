@@ -29,6 +29,17 @@ namespace Lively.Helpers.Hardware
 
         public static bool IsBatterySavingMode => GetBatterySaverStatus() == SystemStatusFlag.On;
 
+        /// <summary>Battery charge 0-100, or null when unknown/no battery.</summary>
+        public static int? GetBatteryLifePercent()
+        {
+            if (!GetSystemPowerStatus(sps))
+                return null;
+            return sps._BatteryLifePercent == 255 ? (int?)null : sps._BatteryLifePercent;
+        }
+
+        public static bool IsCharging =>
+            GetACPowerStatus() == ACLineStatus.Online;
+
         #region pinvoke
 
         [DllImport("Kernel32")]

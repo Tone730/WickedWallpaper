@@ -1,6 +1,23 @@
 # Changelog
 
 ## Unreleased
+
+### Added
+- Desktop Suite pack 5: taskbar magnification/auto-hide/icon size, quick
+  settings, notification center, calendar popover, tray battery,
+  pin/unpin + context menus, recent apps; 3D Files tools (largest,
+  duplicates, bookmarks, type breakdown, report export, screenshot),
+  minimap, type chips, age colors, ext:/newer:/older: search, fly-to.
+- Wallpaper safety scanner (tools/wallpaper_safety.py): permission badges
+  and risk verdicts for downloaded wallpapers.
+- Scheduler toggle in the tray menu and CLI (--scheduler, --profile);
+  off by default, never automatic.
+- Scheduler + profiles: time-of-day rules (weekday Work, evening Chill,
+  overnight Night Hacker, weekend Day), six built-in profiles pairing a
+  wallpaper with volume/scaling/pause settings, and a low-battery
+  override to Battery Saver. Off by default; evaluated every 30 seconds;
+  only switches when the winning profile changes. See
+  docs/SCHEDULER_PROFILES.md.
 - Wicked Desktop Suite (pack 4, sources in `desktop-suite-src/`):
   Wicked Widgets (draggable glass clock/calendar/system/weather/notes/
   to-do/battery/visualizer), Wicked Desktop (custom icons + floating

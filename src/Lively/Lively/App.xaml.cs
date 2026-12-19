@@ -185,6 +185,9 @@ namespace Lively
             if (userSettings.Settings.SystemTaskbarTheme != TaskbarTheme.none)
                 Services.GetRequiredService<ITransparentTbService>().Start(userSettings.Settings.SystemTaskbarTheme);
 
+            // Wicked scheduler + profiles (no-op until enabled in settings).
+            Services.GetRequiredService<IWickedSchedulerService>().Start();
+
             _ = WindowsStartup.TrySetStartup(userSettings.Settings.Startup);
 
             // Need to load theme later stage of startup to update.
@@ -232,6 +235,7 @@ namespace Lively
                 .AddSingleton<ISystray, Systray>()
                 .AddSingleton<IAppUpdaterService, GithubUpdaterService>()
                 .AddSingleton<ITransparentTbService, TranslucentTBService>()
+                .AddSingleton<IWickedSchedulerService, WickedSchedulerService>()
                 .AddSingleton<RawInputMsgWindow>()
                 .AddSingleton<WndProcMsgWindow>()
                 .AddSingleton<WinDesktopCoreServer>()

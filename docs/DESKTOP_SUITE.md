@@ -91,3 +91,44 @@ Suite choices that came from this: districts/buildings metaphor, hover
 raise + inspector, search operators, log vs true-size heights, read-only
 folder loading, reduce-motion support, widget layout persistence, and
 dynamic-state planning for the native taskbar.
+
+
+## Pack 5 enhancements (v2)
+
+Existing installs update in place: pack 5 extracts over the pack 4 folders.
+
+**Taskbar (Wicked Desktop)**
+- Dock magnification (neighbors grow as you sweep), auto-hide toggle,
+  taskbar icon-size slider — all in Customize, all optional.
+- Quick settings panel: Wi-Fi/Bluetooth/airplane/night-light/focus/
+  battery-saver tiles, brightness slider that really dims the desktop
+  layer, volume slider.
+- Notification center with badge count and dismiss/clear.
+- Calendar popover from the clock (month navigation, today highlighted).
+- Battery percentage + charging state in the tray.
+- Right-click any icon, dock app or Start app: Open, Pin/Unpin to
+  taskbar (persisted), Hide/show desktop icons (persisted).
+- Start menu: recent apps row, Enter opens the first search match.
+
+**3D file system (Wicked 3D Files)**
+- Tools panel: largest files, duplicate finder (same name + size),
+  bookmarks, type breakdown with percentages, export a text report,
+  screenshot the city as PNG. Clicking a result flies you to that tower.
+- Minimap (top-down dots, click to pan), type filter chips.
+- Modified dates: age color mode (bright = new), sort by recently
+  modified, search operators `ext:png`, `newer:7d`, `older:30d`.
+- Keys: arrows cycle towers with fly-to, B bookmark, F fullscreen,
+  R reset camera. Still read-only: names, sizes and dates only.
+
+## Wallpaper safety scanner
+
+`tools/wallpaper_safety.py` statically scans wallpaper folders and reports
+permission badges (NETWORK / AUDIO / FILES / EVAL / MINER / TRACKING) with
+a CLEAN / REVIEW / HIGH RISK verdict — check a downloaded wallpaper before
+running it:
+
+    python tools/wallpaper_safety.py path/to/wallpaper
+    python tools/wallpaper_safety.py --library <library wallpapers dir>
+
+It never executes wallpaper code. All bundled Wicked wallpapers scan with
+no high-risk findings.
