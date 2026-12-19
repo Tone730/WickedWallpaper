@@ -38,6 +38,7 @@ namespace Lively.Commandline
         private readonly IRunnerService runner;
         private readonly ISystray systray;
         private readonly IWickedSchedulerService scheduler;
+        private readonly IWickedPlaylistService playlist;
 
         private readonly Random rng = new Random();
 
@@ -49,7 +50,8 @@ namespace Lively.Commandline
             IPlayback playbackMonitor,
             IRunnerService runner,
             ISystray systray,
-            IWickedSchedulerService scheduler)
+            IWickedSchedulerService scheduler,
+            IWickedPlaylistService playlist)
         {
             this.wallpaperLibraryFactory = wallpaperLibraryFactory;
             this.userSettings = userSettings;
@@ -60,6 +62,7 @@ namespace Lively.Commandline
             this.systray = systray;
             this.runner = runner;
             this.scheduler = scheduler;
+            this.playlist = playlist;
         }
 
         public void ParseArgs(string[] args)
@@ -170,6 +173,24 @@ namespace Lively.Commandline
                     userSettings.Settings.Performance.FpsCap = Clamp(fps, 10, 120);
                 }
                 userSettings.Save<SettingsModel>();
+            }
+
+            if (opts.Playlist != null && userSettings.Settings.Playlist != null)
+            {
+                userSettings.Settings.Playlist.Enabled = (bool)opts.Playlist;
+                userSettings.Save<SettingsModel>();
+            }
+
+            if (opts.PlaylistInterval != null && userSettings.Settings.Playlist != null)
+            {
+                userSettings.Settings.Playlist.IntervalMinutes =
+                    Clamp((int)opts.PlaylistInterval, 1, 1440);
+                userSettings.Save<SettingsModel>();
+            }
+
+            if (opts.PlaylistNext)
+            {
+                await playlist.NextAsync();
             }
         }
 

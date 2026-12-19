@@ -68,6 +68,18 @@ namespace Lively.Common
             Required = false,
             HelpText = "Performance governor FPS cap (10-120), or 'off' to disable the governor.")]
             public string Fps { get; set; }
+            [Option("playlist",
+            Required = false,
+            HelpText = "Wicked playlist rotation toggle (true/false). Off by default.")]
+            public bool? Playlist { get; set; }
+            [Option("playlist-next",
+            Required = false,
+            HelpText = "Advance the Wicked playlist to the next wallpaper now.")]
+            public bool PlaylistNext { get; set; }
+            [Option("playlist-interval",
+            Required = false,
+            HelpText = "Wicked playlist rotation interval in minutes (1-1440).")]
+            public int? PlaylistInterval { get; set; }
         }
 
         [Verb("setwp", HelpText = "Apply wallpaper.")]

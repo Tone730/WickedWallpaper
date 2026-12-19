@@ -187,6 +187,8 @@ namespace Lively
 
             // Wicked scheduler + profiles (no-op until enabled in settings).
             Services.GetRequiredService<IWickedSchedulerService>().Start();
+            // Wicked playlist rotation (no-op until enabled in settings).
+            Services.GetRequiredService<IWickedPlaylistService>().Start();
 
             _ = WindowsStartup.TrySetStartup(userSettings.Settings.Startup);
 
@@ -236,6 +238,7 @@ namespace Lively
                 .AddSingleton<IAppUpdaterService, GithubUpdaterService>()
                 .AddSingleton<ITransparentTbService, TranslucentTBService>()
                 .AddSingleton<IWickedSchedulerService, WickedSchedulerService>()
+                .AddSingleton<IWickedPlaylistService, WickedPlaylistService>()
                 .AddSingleton<RawInputMsgWindow>()
                 .AddSingleton<WndProcMsgWindow>()
                 .AddSingleton<WinDesktopCoreServer>()

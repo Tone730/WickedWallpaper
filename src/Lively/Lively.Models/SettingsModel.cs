@@ -149,6 +149,8 @@ namespace Lively.Models
         public WickedSchedulerSettingsModel Scheduler { get; set; }
         /// <summary>Performance governor preferences (toggle, off by default).</summary>
         public WickedPerformanceSettingsModel Performance { get; set; }
+        /// <summary>Playlist rotation preferences (toggle, off by default).</summary>
+        public WickedPlaylistSettingsModel Playlist { get; set; }
 
         public SettingsModel()
         {
@@ -242,6 +244,7 @@ namespace Lively.Models
             IsWorkerWParent = false;
             Scheduler = new WickedSchedulerSettingsModel();
             Performance = new WickedPerformanceSettingsModel();
+            Playlist = new WickedPlaylistSettingsModel();
         }
     }
 }
