@@ -75,7 +75,7 @@ class GalleryTests(unittest.TestCase):
         for title in ("Sakura Shrine", "Wicked Widgets", "Wicked 3D Files",
                       "Weather Live", "Now Playing", "Hacker War Room"):
             self.assertIn(title, gallery)
-        self.assertIn("41 total", gallery)
+        self.assertIn("47 total", gallery)
 
 
 if __name__ == "__main__":

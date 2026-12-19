@@ -1,0 +1,23 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Desert Dunes",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original scene: golden dunes under a huge sun, heat shimmer and a lone caravan crossing, with optional ocean ambience. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "desert",
+    "dunes",
+    "sunset",
+    "sound"
+  ],
+  "Version": 1
+}

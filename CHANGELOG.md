@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Added
+- Wallpaper pack 8 (6 new, 47 bundled total): Winter Village, Neon Rain
+  City, Sakura River, Space Station, Desert Dunes, Code Waterfall —
+  original scenes with synthesized ambience off by default and the
+  performance governor in each.
+- Setup sharing (tools/share_setup.py): export/import scheduler
+  profiles, playlist picks/loop mode and governor settings as one small
+  JSON file; paths and personal settings never included.
 - Playlist multi-pick + loop modes: pick multiple wallpapers to rotate
   (`--playlist-add "Sakura Shrine,Neon Arcade"`, `--playlist-remove`,
   `--playlist-clear`) and loop forever, play once then stop, or ping-pong
