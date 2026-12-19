@@ -46,4 +46,13 @@ Every bundled wallpaper, generated from the shipped sources by `tools/gallery_in
 - **Train Window** (`train-window`) · ambient sound — Original anime-style scene: riding a coastal train at golden hour, sea and poles rushing past the window, with optional lo-fi ambience. Built for Wicked Wallpaper. Tags: wicked, anime, train, coast, sound, animated.
 - **Weather Live** (`weather-live`) · ambient sound — A living sky that reacts to real weather (opt-in): rain, snow, clouds and sun over Wicked hills, with temperature and conditions. Weather from Open-Meteo, off until you enable it. Built for Wicked Wallpaper. Tags: wicked, weather, live, animated, sound.
 
-**35 bundled wallpapers/layers** plus packs 1-2 (6 originals) = 41 total.
+## Pack 8 (6)
+
+- **Code Waterfall** (`code-waterfall`) · ambient sound — Hacker scene: streams of glowing code cascading like a waterfall into a pool of light, with optional lo-fi ambience. Built for Wicked Wallpaper. Tags: wicked, hacker, code, waterfall, sound.
+- **Desert Dunes** (`desert-dunes`) · ambient sound — Original scene: golden dunes under a huge sun, heat shimmer and a lone caravan crossing, with optional ocean ambience. Built for Wicked Wallpaper. Tags: wicked, desert, dunes, sunset, sound.
+- **Neon Rain City** (`neon-rain-city`) · ambient sound — Original anime-style scene: a neon skyline in the rain with wet-street reflections and passing light trails, with optional rain ambience. Built for Wicked Wallpaper. Tags: wicked, anime, city, neon, rain, sound.
+- **Sakura River** (`sakura-river`) · ambient sound — Original anime-style scene: cherry blossoms drifting over a slow river at pink dusk, with optional ocean ambience. Built for Wicked Wallpaper. Tags: wicked, anime, sakura, river, sound.
+- **Space Station** (`space-station`) · ambient sound — Original scene: a ring station orbiting a blue planet, shuttles docking and stars beyond, with optional synthwave ambience. Built for Wicked Wallpaper. Tags: wicked, space, station, planet, sound.
+- **Winter Village** (`winter-village`) · ambient sound — Original scene: a cozy snow-covered village at dusk, warm windows, falling snow and a frozen pond, with optional chime ambience. Built for Wicked Wallpaper. Tags: wicked, winter, village, snow, sound.
+
+**41 bundled wallpapers/layers** plus packs 1-2 (6 originals) = 47 total.
