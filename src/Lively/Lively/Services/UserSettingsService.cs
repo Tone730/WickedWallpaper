@@ -67,6 +67,8 @@ namespace Lively.Services
 
             if (Settings.Performance == null)
                 Settings.Performance = new WickedPerformanceSettingsModel();
+            if (Settings.Playlist == null)
+                Settings.Playlist = new WickedPlaylistSettingsModel();
 
             // Reject unsupported language.
             Settings.Language = Languages.SupportedLanguages.FirstOrDefault(x => x.Code == Settings.Language)?.Code ?? string.Empty;

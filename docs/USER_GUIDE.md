@@ -74,3 +74,11 @@ PC. App-level: `--fps 30` or `--fps off` on the command line.
 Back up everything (settings, profiles, rules, layout) with
 `python tools/settings_backup.py export`, restore with `import <file>`.
 Tokens are never included.
+
+## Playlist rotation
+
+Tray menu **Playlist Rotation**: flip **Rotate wallpapers** on (off by
+default), pick every 5/15/30/60 minutes, shuffle on/off, or **Next
+wallpaper now**. CLI: `--playlist true`, `--playlist-interval 45`,
+`--playlist-next`. Empty title list in settings rotates the whole library;
+add titles under Playlist.WallpaperTitles to rotate only favorites.

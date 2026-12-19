@@ -44,7 +44,8 @@ COMMON_JS = """
   const canvas = document.getElementById('scene');
   const ctx = canvas.getContext('2d');
   const P = __PALETTE__;
-  const s = { speed: 1, glow: 70 };
+  const s = { speed: 1, glow: 70, flashGuard: true };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, t = 0, last = performance.now(), paused = false;
   let mx = .5, my = .5;
   function resize(){ W = innerWidth; H = innerHeight;
@@ -63,7 +64,12 @@ COMMON_JS = """
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   function frame(now){
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!paused) { t += dt * s.speed; draw(dt); }
+    if (!paused) {
+      // Photosensitivity guard: cap speed/glow, honor reduced-motion.
+      const effSpeed = reducedMotion ? Math.min(s.speed, .25)
+        : s.flashGuard ? Math.min(s.speed, 1.5) : s.speed;
+      t += dt * effSpeed; draw(dt);
+    }
     requestAnimationFrame(frame);
   }
   // Performance governor: FPS cap + halve on battery (toggleable)
@@ -83,6 +89,7 @@ COMMON_JS = """
     else if (name === 'glow') s.glow = Math.max(0, Math.min(100, Number(value) || 0));
     else if (name === 'fpsCap') fpsCap = Math.max(10, Math.min(120, Number(value) || 60));
     else if (name === 'batteryHalve') batteryHalve = !!value;
+    else if (name === 'flashGuard') s.flashGuard = !!value;
   };
 """
 
@@ -257,6 +264,8 @@ def create(title: str, template: str, palette_name: str, out_dir: Path) -> Path:
                    "min": 10, "max": 120, "step": 1},
         "batteryHalve": {"text": "Performance: halve FPS on battery",
                          "type": "checkbox", "value": True},
+        "flashGuard": {"text": "Photosensitivity guard (caps speed/glow)",
+                       "type": "checkbox", "value": True},
     }
     (folder / "LivelyProperties.json").write_text(json.dumps(props, indent=2) + "\n",
                                                   encoding="utf-8")

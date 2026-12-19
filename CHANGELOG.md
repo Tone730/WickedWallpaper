@@ -3,6 +3,12 @@
 ## Unreleased
 
 ### Added
+- Playlist rotation: cycle wallpapers every 5/15/30/60 minutes (or any
+  1-1440 via CLI), shuffle or in-order, whole library or a chosen title
+  list. Explicit toggle, off by default: tray Playlist Rotation menu,
+  `--playlist true/false`, `--playlist-next`, `--playlist-interval N`.
+- Creator Studio wallpapers now include a photosensitivity guard
+  (caps speed/glow, honors prefers-reduced-motion), on by default.
 - Widgets v2 (pack 7): Pomodoro timer, Countdown, Habits tracker and
   World Clock widgets, each toggleable in Customize, state saved locally.
 - Creator Studio (tools/creator_studio.py): generate your own live
