@@ -80,6 +80,22 @@ namespace Lively.Common
             Required = false,
             HelpText = "Wicked playlist rotation interval in minutes (1-1440).")]
             public int? PlaylistInterval { get; set; }
+            [Option("playlist-add",
+            Required = false,
+            HelpText = "Add wallpaper title(s) to the playlist rotation (comma-separated).")]
+            public string PlaylistAdd { get; set; }
+            [Option("playlist-remove",
+            Required = false,
+            HelpText = "Remove wallpaper title(s) from the playlist rotation (comma-separated).")]
+            public string PlaylistRemove { get; set; }
+            [Option("playlist-clear",
+            Required = false,
+            HelpText = "Clear the picked playlist (rotation falls back to whole library).")]
+            public bool PlaylistClear { get; set; }
+            [Option("playlist-loop",
+            Required = false,
+            HelpText = "Playlist loop mode: loop, once or pingpong.")]
+            public string PlaylistLoop { get; set; }
         }
 
         [Verb("setwp", HelpText = "Apply wallpaper.")]

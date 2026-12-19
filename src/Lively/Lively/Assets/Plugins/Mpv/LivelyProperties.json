@@ -128,5 +128,55 @@
     "type": "checkbox",
     "value": false,
     "text": "Mute"
+  },
+  "fit-preset": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Fit preset",
+    "help": "One-tap framing: fill screen, fit whole picture, stretch, original, cinematic or portrait crop",
+    "items": [
+      "Custom",
+      "Fill screen (crop overflow)",
+      "Fit whole picture (bars)",
+      "Stretch to screen",
+      "Original size",
+      "Cinematic 21:9 crop",
+      "Portrait center crop"
+    ]
+  },
+  "auto-fit": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Auto-fit correction",
+    "help": "In Auto fit, correct framing for your screen shape so the picture always fills the full screen with no bars"
+  },
+  "overscan": {
+    "type": "slider",
+    "value": 0,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "text": "Overscan %",
+    "help": "Extra zoom to push black borders off-screen (0-30%)"
+  },
+  "sharpen": {
+    "type": "slider",
+    "value": 0,
+    "min": 0,
+    "max": 2,
+    "step": 0.01,
+    "text": "Sharpen",
+    "help": "Sharpen soft/upscaled video"
+  },
+  "scale-quality": {
+    "type": "dropdown",
+    "value": 1,
+    "text": "Scaling quality",
+    "help": "How the picture is resized to your screen (higher = sharper, more GPU)",
+    "items": [
+      "Fast (bilinear)",
+      "Balanced (spline)",
+      "Sharp (lanczos)"
+    ]
   }
 }

@@ -82,3 +82,19 @@ default), pick every 5/15/30/60 minutes, shuffle on/off, or **Next
 wallpaper now**. CLI: `--playlist true`, `--playlist-interval 45`,
 `--playlist-next`. Empty title list in settings rotates the whole library;
 add titles under Playlist.WallpaperTitles to rotate only favorites.
+
+## Pick multiple wallpapers + loop modes
+
+Pick exactly which wallpapers rotate:
+`--playlist-add "Sakura Shrine,Neon Arcade,Hacker Terminal"` (repeat to
+add more), `--playlist-remove "Neon Arcade"`, `--playlist-clear` to go
+back to the whole library. Loop modes in the tray Playlist menu or
+`--playlist-loop loop|once|pingpong`: loop forever, play through once
+then stop, or ping-pong forward/back through your picks.
+
+## Sizing, zoom and auto-fit
+
+Customize (video wallpapers): **Fit preset** for one-tap framing,
+**Auto-fit correction** keeps Auto filling the full screen with no bars
+on any screen shape, **Overscan %** pushes black borders off-screen,
+plus zoom/pan/align/crop/rotate, sharpen and scaling quality sliders.

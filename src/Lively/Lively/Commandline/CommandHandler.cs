@@ -192,6 +192,48 @@ namespace Lively.Commandline
             {
                 await playlist.NextAsync();
             }
+
+            if (userSettings.Settings.Playlist != null)
+            {
+                var picked = userSettings.Settings.Playlist.WallpaperTitles
+                    ?? (userSettings.Settings.Playlist.WallpaperTitles =
+                        new System.Collections.Generic.List<string>());
+                if (!string.IsNullOrWhiteSpace(opts.PlaylistAdd))
+                {
+                    foreach (var title in opts.PlaylistAdd.Split(','))
+                    {
+                        var trimmed = title.Trim();
+                        if (trimmed.Length > 0 && !picked.Any(t =>
+                            string.Equals(t, trimmed, StringComparison.OrdinalIgnoreCase)))
+                            picked.Add(trimmed);
+                    }
+                    userSettings.Save<SettingsModel>();
+                }
+                if (!string.IsNullOrWhiteSpace(opts.PlaylistRemove))
+                {
+                    foreach (var title in opts.PlaylistRemove.Split(','))
+                    {
+                        var trimmed = title.Trim();
+                        picked.RemoveAll(t => string.Equals(t, trimmed,
+                            StringComparison.OrdinalIgnoreCase));
+                    }
+                    userSettings.Save<SettingsModel>();
+                }
+                if (opts.PlaylistClear)
+                {
+                    picked.Clear();
+                    userSettings.Save<SettingsModel>();
+                }
+                if (!string.IsNullOrWhiteSpace(opts.PlaylistLoop))
+                {
+                    var mode = opts.PlaylistLoop.Trim().ToLowerInvariant();
+                    if (mode == "loop" || mode == "once" || mode == "pingpong")
+                    {
+                        userSettings.Settings.Playlist.LoopMode = mode;
+                        userSettings.Save<SettingsModel>();
+                    }
+                }
+            }
         }
 
         private async Task RunSetWallpaperOptions(SetWallpaperOptions opts)

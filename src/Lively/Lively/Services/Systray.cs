@@ -201,6 +201,27 @@ namespace Lively.Services
                 userSettings.Save<SettingsModel>();
             };
             playlistMenu.DropDownItems.Add(shuffleItem);
+            playlistMenu.DropDownItems.Add(CreateToolStripSeparator(toolStripColor));
+            foreach (var mode in new[] { "loop", "once", "pingpong" })
+            {
+                var loopMode = mode;
+                var item = new ToolStripMenuItem("Loop: " +
+                    (loopMode == "loop" ? "Loop forever" :
+                     loopMode == "once" ? "Play once, then stop" : "Ping-pong back/forth"))
+                {
+                    CheckOnClick = true,
+                    Checked = string.Equals(userSettings.Settings.Playlist?.LoopMode,
+                        loopMode, StringComparison.OrdinalIgnoreCase)
+                };
+                item.Click += (s, e) =>
+                {
+                    if (userSettings.Settings.Playlist == null)
+                        return;
+                    userSettings.Settings.Playlist.LoopMode = loopMode;
+                    userSettings.Save<SettingsModel>();
+                };
+                playlistMenu.DropDownItems.Add(item);
+            }
             notifyIcon.ContextMenuStrip.Items.Add(playlistMenu);
 
             // Update check, only create on installer build.

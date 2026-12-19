@@ -1,4 +1,4 @@
-using Lively.Common;
+﻿using Lively.Common;
 using Lively.Common.Factories;
 using Lively.Common.Services;
 using Lively.Core;
@@ -133,6 +133,34 @@ namespace Lively.Services
                 return pool[rng.Next(pool.Count)];
             var index = candidates.FindIndex(c => string.Equals(c.Title,
                 LastWallpaperTitle, StringComparison.OrdinalIgnoreCase));
+            var mode = (playlist?.LoopMode ?? "loop").Trim().ToLowerInvariant();
+            if (mode == "once")
+            {
+                // Play through the picked list once, then stop rotating.
+                if (index >= candidates.Count - 1)
+                {
+                    if (playlist != null)
+                    {
+                        playlist.Enabled = false;
+                        userSettings.Save<SettingsModel>();
+                    }
+                    Logger.Info("Wicked playlist: finished (loop mode once), rotation off.");
+                    return candidates[candidates.Count - 1];
+                }
+                return candidates[index + 1];
+            }
+            if (mode == "pingpong" && candidates.Count > 1)
+            {
+                var direction = playlist.Direction < 0 ? -1 : 1;
+                var next = index + direction;
+                if (next >= candidates.Count || next < 0)
+                {
+                    direction = -direction;
+                    playlist.Direction = direction;
+                    next = index + direction;
+                }
+                return candidates[Math.Max(0, Math.Min(candidates.Count - 1, next))];
+            }
             return candidates[(index + 1) % candidates.Count];
         }
 
