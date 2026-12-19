@@ -9,7 +9,8 @@
   ];
   const s = { palette: 0, glass: 55, hour24: false, weather: false, latitude: '40.71', longitude: '-74.01',
     showClock: true, showCalendar: true, showSystem: true, showWeather: true,
-    showNotes: true, showTodo: true, showViz: true, showFocus: true, showBattery: true, lock: false, layoutPreset: 0 };
+    showNotes: true, showTodo: true, showViz: true, showFocus: true, showBattery: true,
+    showPomodoro: true, showCountdown: true, showHabits: true, showWorld: true, lock: false, layoutPreset: 0 };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- animated gradient-mesh background ----
@@ -266,7 +267,8 @@
     document.body.style.setProperty('--blur', Math.round(6 + s.glass / 100 * 26) + 'px');
     const map = { 'w-clock': s.showClock, 'w-cal': s.showCalendar, 'w-sys': s.showSystem,
       'w-weather': s.showWeather, 'w-notes': s.showNotes, 'w-todo': s.showTodo,
-      'w-viz': s.showViz, 'w-focus': s.showFocus, 'w-battery': s.showBattery };
+      'w-viz': s.showViz, 'w-focus': s.showFocus, 'w-battery': s.showBattery,
+      'w-pomodoro': s.showPomodoro, 'w-countdown': s.showCountdown, 'w-habits': s.showHabits, 'w-world': s.showWorld };
     for (const [id, on] of Object.entries(map)) $(id).style.display = on ? '' : 'none';
     tickClock(); loadWeather();
   }
@@ -296,6 +298,89 @@
       applyProps();
     }
   };
+
+  // ---- Widgets v2: pomodoro, countdown, habits, world clock ----
+  let pomoLeft = 25 * 60, pomoRunning = false, pomoBreak = false, pomoTimer = null;
+  function pomoRender() {
+    const m = Math.floor(pomoLeft / 60), sec = pomoLeft % 60;
+    $('pomo-time').textContent = String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+    $('pomo-state').textContent = pomoBreak ? 'Break — breathe' : 'Focus session';
+    $('pomo-toggle').textContent = pomoRunning ? 'Pause' : 'Start';
+  }
+  $('pomo-toggle').addEventListener('click', () => {
+    pomoRunning = !pomoRunning;
+    clearInterval(pomoTimer);
+    if (pomoRunning) pomoTimer = setInterval(() => {
+      pomoLeft--;
+      if (pomoLeft <= 0) {
+        pomoBreak = !pomoBreak;
+        pomoLeft = (pomoBreak ? 5 : 25) * 60;
+      }
+      pomoRender();
+    }, 1000);
+    pomoRender();
+  });
+  $('pomo-reset').addEventListener('click', () => {
+    pomoRunning = false; pomoBreak = false; pomoLeft = 25 * 60;
+    clearInterval(pomoTimer); pomoRender();
+  });
+  pomoRender();
+
+  function countRender() {
+    const saved = store.get('countdown', {});
+    if (saved.date) $('count-date').value = saved.date;
+    if (saved.name) $('count-name').value = saved.name;
+    if (!saved.date) { $('count-days').textContent = '–'; return; }
+    const days = Math.ceil((new Date(saved.date + 'T00:00:00') - new Date()) / 86400000);
+    $('count-days').textContent = days > 0 ? days + (days === 1 ? ' day' : ' days')
+      : days === 0 ? 'Today!' : Math.abs(days) + ' days ago';
+    $('count-label').textContent = saved.name || 'Countdown';
+  }
+  const countSave = () => {
+    store.set('countdown', { date: $('count-date').value, name: $('count-name').value });
+    countRender();
+  };
+  $('count-date').addEventListener('change', countSave);
+  $('count-name').addEventListener('input', countSave);
+  countRender();
+
+  function habitRender() {
+    const today = new Date().toDateString();
+    let habits = store.get('habits', [
+      { name: 'Build something wicked', done: '' },
+      { name: 'Move your body', done: '' },
+      { name: 'No doomscrolling', done: '' }]);
+    $('habit-list').innerHTML = habits.map((h, i) =>
+      '<div class="habit' + (h.done === today ? ' done' : '') + '"><span>' +
+      h.name.replace(/[<>&"]/g, '') + '</span><button data-i="' + i + '">' +
+      (h.done === today ? '✓' : '') + '</button></div>').join('');
+    $('habit-list').querySelectorAll('button').forEach(btn =>
+      btn.addEventListener('click', () => {
+        const h = habits[Number(btn.dataset.i)];
+        h.done = h.done === today ? '' : today;
+        store.set('habits', habits);
+        habitRender();
+      }));
+    $('habit-add').onkeydown = e => {
+      if (e.key !== 'Enter' || !$('habit-add').value.trim()) return;
+      habits.push({ name: $('habit-add').value.trim(), done: '' });
+      $('habit-add').value = '';
+      store.set('habits', habits);
+      habitRender();
+    };
+  }
+  habitRender();
+
+  const CITIES = [['New York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'],
+    ['London', 'Europe/London'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
+  function worldRender() {
+    $('world-list').innerHTML = CITIES.map(([name, tz]) =>
+      '<div class="world-row"><span>' + name + '</span><b>' +
+      new Date().toLocaleTimeString(undefined,
+        { hour: 'numeric', minute: '2-digit', timeZone: tz }) + '</b></div>').join('');
+  }
+  worldRender();
+  setInterval(worldRender, 30000);
 
   addEventListener('resize', resize);
   resize(); layout(true); applyProps();

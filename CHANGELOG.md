@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Added
+- Widgets v2 (pack 7): Pomodoro timer, Countdown, Habits tracker and
+  World Clock widgets, each toggleable in Customize, state saved locally.
+- Creator Studio (tools/creator_studio.py): generate your own live
+  wallpaper from 5 animated templates x 6 palettes in one command,
+  governor included, safety-scanner clean.
+- Gallery index (docs/GALLERY.md, tools/gallery_index.py): all 41
+  bundled wallpapers/layers listed from the shipped sources.
 - Wallpaper pack 6 (8 new, 38 bundled total): Weather Live (opt-in
   Open-Meteo, scene reacts to rain/snow/storm/fog), Now Playing
   (128-band visualizer + spinning disc), Train Window, Cyberpunk Alley,

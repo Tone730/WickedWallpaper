@@ -99,5 +99,25 @@
     "type": "checkbox",
     "value": false,
     "text": "Lock widgets in place"
+  },
+  "showPomodoro": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show pomodoro"
+  },
+  "showCountdown": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show countdown"
+  },
+  "showHabits": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show habits"
+  },
+  "showWorld": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show world clock"
   }
 }
