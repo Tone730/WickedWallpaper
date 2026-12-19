@@ -1,0 +1,58 @@
+name: Build Wicked Wallpaper (no Visual Studio needed)
+
+# Builds the Windows app on GitHub's machines and uploads a ready-to-run
+# zip. Users just download, unzip and run — no Visual Studio, no SDK.
+# Push a tag like v1.0.0 to also publish it as a GitHub Release download.
+
+on:
+  push:
+    branches: [wicked-wallpaper]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore
+        run: msbuild src/Lively/Lively.sln -t:Restore -p:Configuration=Release -p:Platform=x64
+
+      - name: Build
+        run: msbuild src/Lively/Lively.sln -p:Configuration=Release -p:Platform=x64 -m
+
+      - name: Package ready-to-run zip
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Recurse src/Lively -Filter Lively.exe |
+            Where-Object { $_.FullName -match 'Release' } |
+            Select-Object -First 1
+          if (-not $exe) { throw "Lively.exe not found after build" }
+          $outDir = $exe.Directory.FullName
+          Write-Host "Packaging $outDir"
+          Compress-Archive -Path "$outDir\*" -DestinationPath WickedWallpaper-win-x64.zip -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WickedWallpaper-win-x64
+          path: WickedWallpaper-win-x64.zip
+
+      - name: Publish release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: WickedWallpaper-win-x64.zip
+          generate_release_notes: true

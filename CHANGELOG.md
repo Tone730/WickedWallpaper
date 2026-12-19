@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Added
+- No-Visual-Studio distribution: GitHub Actions build workflow
+  (docs/github-workflow-build.yml) compiles the Windows app on GitHub
+  and uploads a ready-to-run zip; tags publish it as a Release download.
+  See docs/DOWNLOAD.md.
 - Wallpaper pack 8 (6 new, 47 bundled total): Winter Village, Neon Rain
   City, Sakura River, Space Station, Desert Dunes, Code Waterfall —
   original scenes with synthesized ambience off by default and the
