@@ -17,3 +17,23 @@
    (optional) and during remote-desktop sessions.
 7. Something wrong? Check the logs in `%LOCALAPPDATA%\Wicked Wallpaper\`,
    then file an issue with the log attached.
+
+## Sizing and zoom
+
+For video, GIF and picture wallpapers, open the customize panel:
+
+- **Choose a Fit** — None (original size), Fill (stretch, may distort),
+  Uniform (fit whole picture, bars on the sides/top), Uniform Fill / Auto
+  (fill the screen, crop the overflow).
+- **Crop amount** — in Uniform Fill/Auto, how much overflow is cropped
+  (0 = letterbox, 1 = full crop). Changing the fit preset resets it.
+- **Zoom** — zoom in/out up to 4x (or out to quarter size). Combine with
+  **Pan left/right** and **Pan up/down** to frame exactly the part you want.
+- **Align** — where the picture sits inside the bars in Uniform mode
+  (e.g. push it to the top so icons stay clear at the bottom).
+- **Rotate** — 90-degree steps, handy for portrait videos on landscape
+  screens (or the reverse).
+
+The global default fit is in Settings → Wallpaper. Per-wallpaper controls
+above override it for that wallpaper. Zoom also works in the VLC player;
+pan/align/crop/rotate are mpv-player controls.

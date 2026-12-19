@@ -53,7 +53,17 @@ namespace Lively.Core.Wallpapers
             StringBuilder cmdArgs = new();
             cmdArgs.Append(" --path " + "\"" + path + "\"");
             cmdArgs.Append(" --volume " + volume);
-            cmdArgs.Append(" --stretch " + (int)scaler);
+            // WMF Stretch: None=0, Fill=1, Uniform=2, UniformToFill=3.
+            // WallpaperScaler.auto (4) has no Stretch value and must map to
+            // UniformToFill, matching auto = crop-fill in the other players.
+            var stretch = scaler switch
+            {
+                WallpaperScaler.none => 0,
+                WallpaperScaler.fill => 1,
+                WallpaperScaler.uniform => 2,
+                _ => 3,
+            };
+            cmdArgs.Append(" --stretch " + stretch);
 
             this.process = new Process
             {

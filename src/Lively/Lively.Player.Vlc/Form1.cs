@@ -26,6 +26,8 @@ namespace Lively.Player.Vlc
         private Media media;
 
         private WallpaperScaler CurrentScaler { get; set; } = WallpaperScaler.uniform;
+        // Zoom factor from the video-zoom slider (mpv log2 scale, so 2^value).
+        private float CurrentZoom { get; set; } = 1.0f;
         private bool IsDebugging { get; } = BuildInfoUtil.IsDebugBuild();
 
         public Form1()
@@ -246,8 +248,8 @@ namespace Lively.Player.Vlc
             switch (scaler)
             {
                 case WallpaperScaler.none:
-                    // Original size, no scaling
-                    mediaPlayer.Scale = 1.0f;
+                    // Original size, no scaling (zoom slider still applies)
+                    mediaPlayer.Scale = CurrentZoom;
                     mediaPlayer.AspectRatio = null;
                     mediaPlayer.CropGeometry = null;
                     break;
@@ -258,15 +260,17 @@ namespace Lively.Player.Vlc
                     mediaPlayer.CropGeometry = null;
                     break;
                 case WallpaperScaler.uniformFill:
-                    // Fill window keeping aspect ratio (crop sides)
+                case WallpaperScaler.auto:
+                    // Fill window keeping aspect ratio (crop sides).
+                    // Auto means crop-fill in every player.
                     mediaPlayer.Scale = 0f;           // Auto-scale to window
                     mediaPlayer.AspectRatio = null;   // Keep original aspect ratio  
                     mediaPlayer.CropGeometry = GetAspectRatio(); // Crop to window ratio
                     break;
                 case WallpaperScaler.uniform:
-                case WallpaperScaler.auto:
-                    // Fit inside window keeping aspect ratio (letterbox)
-                    mediaPlayer.Scale = 0f;           // Auto-scale to window
+                    // Fit inside window keeping aspect ratio (letterbox).
+                    // A non-default zoom overrides auto-scale with a fixed scale.
+                    mediaPlayer.Scale = CurrentZoom == 1.0f ? 0f : CurrentZoom;
                     mediaPlayer.AspectRatio = null;   // Keep original aspect ratio
                     mediaPlayer.CropGeometry = null;  // No cropping
                     break;
@@ -475,6 +479,23 @@ namespace Lively.Player.Vlc
                         var newScale = (WallpaperScaler)value;
                         SetScale(newScale);
                     }
+                    break;
+                case "video-zoom":
+                    {
+                        // Slider uses mpv's log2 zoom scale: -2..2 => 0.25x..4x.
+                        double zoom = Math.Pow(2, Convert.ToDouble(value));
+                        CurrentZoom = (float)Math.Max(0.1, Math.Min(10, zoom));
+                        SetScale(CurrentScaler);
+                    }
+                    break;
+                case "panscan":
+                case "video-pan-x":
+                case "video-pan-y":
+                case "video-align-x":
+                case "video-align-y":
+                case "video-rotate":
+                    // mpv-only sizing controls; VLC has no equivalent.
+                    // Accepted quietly so the shared customize panel stays clean.
                     break;
                 case "mute":
                     {
