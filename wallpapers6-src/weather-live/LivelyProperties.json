@@ -1,0 +1,55 @@
+{
+  "weather": {
+    "text": "Live weather (Open-Meteo)",
+    "type": "checkbox",
+    "value": false
+  },
+  "latitude": {
+    "text": "Latitude",
+    "type": "textbox",
+    "value": "40.71"
+  },
+  "longitude": {
+    "text": "Longitude",
+    "type": "textbox",
+    "value": "-74.01"
+  },
+  "scene": {
+    "text": "Preview scene (when live weather off)",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Clear day",
+      "Rain",
+      "Snow",
+      "Storm",
+      "Sunset"
+    ]
+  },
+  "fpsCap": {
+    "text": "Performance: FPS cap",
+    "type": "slider",
+    "value": 60,
+    "min": 10,
+    "max": 120,
+    "step": 1
+  },
+  "batteryHalve": {
+    "text": "Performance: halve FPS on battery",
+    "type": "checkbox",
+    "value": true
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

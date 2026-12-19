@@ -3,6 +3,17 @@
 ## Unreleased
 
 ### Added
+- Wallpaper pack 6 (8 new, 38 bundled total): Weather Live (opt-in
+  Open-Meteo, scene reacts to rain/snow/storm/fog), Now Playing
+  (128-band visualizer + spinning disc), Train Window, Cyberpunk Alley,
+  Dragon Sky, Hacker War Room, Aurora Lake, Neon Arcade — anime/hacker
+  scenes with synthesized ambience, off by default.
+- Performance governor: every pack 6 wallpaper has an FPS-cap slider and
+  halve-on-battery toggle; app-level governor settings (toggle, off by
+  default) with CLI `--fps 30` / `--fps off`.
+- Settings backup/restore tool (tools/settings_backup.py): exports
+  settings/app-rules/layout to one zip (never tokens), import keeps
+  .pre-import copies and refuses foreign archives.
 - Desktop Suite pack 5: taskbar magnification/auto-hide/icon size, quick
   settings, notification center, calendar popover, tray battery,
   pin/unpin + context menus, recent apps; 3D Files tools (largest,

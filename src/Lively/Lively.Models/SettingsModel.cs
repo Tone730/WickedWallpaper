@@ -147,6 +147,8 @@ namespace Lively.Models
         /// Disabled by default; see docs/SCHEDULER_PROFILES.md.
         /// </summary>
         public WickedSchedulerSettingsModel Scheduler { get; set; }
+        /// <summary>Performance governor preferences (toggle, off by default).</summary>
+        public WickedPerformanceSettingsModel Performance { get; set; }
 
         public SettingsModel()
         {
@@ -239,6 +241,7 @@ namespace Lively.Models
             IsRestartAfterLockscreen = false;
             IsWorkerWParent = false;
             Scheduler = new WickedSchedulerSettingsModel();
+            Performance = new WickedPerformanceSettingsModel();
         }
     }
 }

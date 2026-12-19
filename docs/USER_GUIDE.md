@@ -62,3 +62,15 @@ Work profile on weekday mornings, Chill in the evenings, Night Hacker
 after 23:00, and Battery Saver automatically when your battery drops to
 25% unplugged. Full details, default rules and editing examples are in
 [SCHEDULER_PROFILES.md](SCHEDULER_PROFILES.md).
+
+## Pack 6, performance governor, backups
+
+Pack 6 adds Weather Live (turn on live weather in Customize and set your
+latitude/longitude — off until you do), Now Playing, and six more
+anime/hacker scenes. Every pack 6 wallpaper has **Performance: FPS cap**
+and **halve FPS on battery** in Customize; cap at 30 for a cooler, quieter
+PC. App-level: `--fps 30` or `--fps off` on the command line.
+
+Back up everything (settings, profiles, rules, layout) with
+`python tools/settings_backup.py export`, restore with `import <file>`.
+Tokens are never included.

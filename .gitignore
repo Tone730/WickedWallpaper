@@ -348,3 +348,7 @@ desktop-suite-src/*/preview.png
 
 # Generated Desktop Suite pack 5 bundle (built from desktop-suite-src)
 src/Lively/Lively/Bundle/wallpapers/5.zip
+
+# Generated pack 6 bundle + previews (built from wallpapers6-src)
+src/Lively/Lively/Bundle/wallpapers/6.zip
+wallpapers6-src/*/preview.png

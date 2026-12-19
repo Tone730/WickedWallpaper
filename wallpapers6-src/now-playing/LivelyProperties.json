@@ -1,0 +1,40 @@
+{
+  "trackTitle": {
+    "text": "Track title",
+    "type": "textbox",
+    "value": "Wicked Mix"
+  },
+  "artist": {
+    "text": "Artist",
+    "type": "textbox",
+    "value": "Your music"
+  },
+  "style": {
+    "text": "Visualizer style",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Ring",
+      "Bars",
+      "Wave"
+    ]
+  },
+  "spin": {
+    "text": "Spinning disc",
+    "type": "checkbox",
+    "value": true
+  },
+  "fpsCap": {
+    "text": "Performance: FPS cap",
+    "type": "slider",
+    "value": 60,
+    "min": 10,
+    "max": 120,
+    "step": 1
+  },
+  "batteryHalve": {
+    "text": "Performance: halve FPS on battery",
+    "type": "checkbox",
+    "value": true
+  }
+}
