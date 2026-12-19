@@ -31,6 +31,12 @@ jobs:
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      - name: Set up NuGet (packages.config player)
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore packages.config packages
+        run: nuget restore src/Lively/Lively.sln
+
       - name: Restore
         shell: pwsh
         run: |
