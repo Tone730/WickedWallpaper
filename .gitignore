@@ -345,3 +345,6 @@ src/Lively/Lively/Bundle/wallpapers/3.zip
 wallpapers-src/*/preview.png
 src/Lively/Lively/Bundle/wallpapers/4.zip
 desktop-suite-src/*/preview.png
+
+# Generated Desktop Suite pack 5 bundle (built from desktop-suite-src)
+src/Lively/Lively/Bundle/wallpapers/5.zip

@@ -56,6 +56,15 @@ namespace Lively.Services
                 Save<SettingsModel>();
             }
 
+            // Wicked scheduler: backfill defaults for settings files that
+            // predate the feature (stays disabled until the user enables it).
+            if (Settings.Scheduler == null)
+                Settings.Scheduler = new WickedSchedulerSettingsModel();
+            if (Settings.Scheduler.Profiles == null || Settings.Scheduler.Profiles.Count == 0)
+                Settings.Scheduler.Profiles = WickedSchedulerSettingsModel.CreateDefaultProfiles();
+            if (Settings.Scheduler.Rules == null || Settings.Scheduler.Rules.Count == 0)
+                Settings.Scheduler.Rules = WickedSchedulerSettingsModel.CreateDefaultRules();
+
             // Reject unsupported language.
             Settings.Language = Languages.SupportedLanguages.FirstOrDefault(x => x.Code == Settings.Language)?.Code ?? string.Empty;
         }

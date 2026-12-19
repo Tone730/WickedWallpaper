@@ -54,3 +54,11 @@ its panel (palette, glass, layout options).
   drag to orbit, scroll to zoom. Search understands `type:image`,
   `is:folder` and `size:>10mb`. **Load my folder** explores a real folder
   read-only — only names and sizes are read.
+
+## Scheduler and profiles
+
+Turn on automatic switching in the settings file (`Scheduler.Enabled`):
+Work profile on weekday mornings, Chill in the evenings, Night Hacker
+after 23:00, and Battery Saver automatically when your battery drops to
+25% unplugged. Full details, default rules and editing examples are in
+[SCHEDULER_PROFILES.md](SCHEDULER_PROFILES.md).

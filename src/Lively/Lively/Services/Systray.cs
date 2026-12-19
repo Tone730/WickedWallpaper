@@ -38,6 +38,8 @@ namespace Lively.Services
         private readonly IUserSettingsService userSettings;
         private readonly IAppUpdaterService appUpdater;
         private readonly IWallpaperLibraryFactory wallpaperLibraryFactory;
+        private readonly IWickedSchedulerService scheduler;
+        private ToolStripMenuItem schedulerToggleMenu;
 
         private AppTheme? currentTheme = null;
 
@@ -49,7 +51,8 @@ namespace Lively.Services
             IDisplayManager displayManager,
             IPlayback playbackMonitor,
             IWindowService windowService,
-            IWallpaperLibraryFactory wallpaperLibraryFactory)
+            IWallpaperLibraryFactory wallpaperLibraryFactory,
+            IWickedSchedulerService scheduler)
         {
             this.i18n = i18n;
             this.runner = runner;
@@ -58,6 +61,7 @@ namespace Lively.Services
             this.displayManager = displayManager;
             this.appUpdater = appUpdater;
             this.wallpaperLibraryFactory = wallpaperLibraryFactory;
+            this.scheduler = scheduler;
 
             // NotifyIcon Issue: "The root Visual of a VisualTarget cannot have a parent.."
             // Ref: https://stackoverflow.com/questions/28833702/wpf-notifyicon-crash-on-first-run-the-root-visual-of-a-visualtarget-cannot-hav/29116917
@@ -114,6 +118,35 @@ namespace Lively.Services
             customiseWallpaperMenu.Click += CustomiseWallpaper;
             notifyIcon.ContextMenuStrip.Items.Add(customiseWallpaperMenu);
             trayMenuItems[TrayMenuItem.customiseWallpaper] = customiseWallpaperMenu;
+
+            // Wicked scheduler: explicit toggle (off by default) + profiles.
+            var schedulerMenu = new ToolStripMenuItem("Scheduler & Profiles", null);
+            schedulerToggleMenu = new ToolStripMenuItem("Auto-switch by schedule")
+            {
+                CheckOnClick = true,
+                Checked = userSettings.Settings.Scheduler?.Enabled == true
+            };
+            schedulerToggleMenu.Click += async (s, e) =>
+            {
+                if (userSettings.Settings.Scheduler == null)
+                    return;
+                userSettings.Settings.Scheduler.Enabled = schedulerToggleMenu.Checked;
+                userSettings.Save<SettingsModel>();
+                if (schedulerToggleMenu.Checked)
+                    await scheduler.EvaluateNowAsync();
+            };
+            schedulerMenu.DropDownItems.Add(schedulerToggleMenu);
+            schedulerMenu.DropDownItems.Add(CreateToolStripSeparator(toolStripColor));
+            var profiles = userSettings.Settings.Scheduler?.Profiles
+                ?? WickedSchedulerSettingsModel.CreateDefaultProfiles();
+            foreach (var profile in profiles)
+            {
+                var profileId = profile.Id;
+                var item = new ToolStripMenuItem("Profile: " + profile.Name);
+                item.Click += async (s, e) => await scheduler.ApplyProfileAsync(profileId);
+                schedulerMenu.DropDownItems.Add(item);
+            }
+            notifyIcon.ContextMenuStrip.Items.Add(schedulerMenu);
 
             // Update check, only create on installer build.
             if (!PackageUtil.IsRunningAsPackaged)
@@ -189,6 +222,8 @@ namespace Lively.Services
         /// <param name="e"></param>
         private void ContextMenuStrip_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            if (schedulerToggleMenu != null)
+                schedulerToggleMenu.Checked = userSettings.Settings.Scheduler?.Enabled == true;
             ContextMenuStrip menuStrip = sender as ContextMenuStrip;
             if (displayManager.IsMultiScreen())
             {

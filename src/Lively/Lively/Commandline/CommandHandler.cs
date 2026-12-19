@@ -37,6 +37,7 @@ namespace Lively.Commandline
         private readonly IPlayback playbackMonitor;
         private readonly IRunnerService runner;
         private readonly ISystray systray;
+        private readonly IWickedSchedulerService scheduler;
 
         private readonly Random rng = new Random();
 
@@ -47,7 +48,8 @@ namespace Lively.Commandline
             IScreensaverService screenSaver,
             IPlayback playbackMonitor,
             IRunnerService runner,
-            ISystray systray)
+            ISystray systray,
+            IWickedSchedulerService scheduler)
         {
             this.wallpaperLibraryFactory = wallpaperLibraryFactory;
             this.userSettings = userSettings;
@@ -57,6 +59,7 @@ namespace Lively.Commandline
             this.playbackMonitor = playbackMonitor;
             this.systray = systray;
             this.runner = runner;
+            this.scheduler = scheduler;
         }
 
         public void ParseArgs(string[] args)
@@ -140,6 +143,19 @@ namespace Lively.Commandline
                     _ => WallpaperArrangement.per,
                 };
                 userSettings.Save<SettingsModel>();
+            }
+
+            if (opts.Scheduler != null && userSettings.Settings.Scheduler != null)
+            {
+                userSettings.Settings.Scheduler.Enabled = (bool)opts.Scheduler;
+                userSettings.Save<SettingsModel>();
+                if ((bool)opts.Scheduler)
+                    await scheduler.EvaluateNowAsync();
+            }
+
+            if (!string.IsNullOrWhiteSpace(opts.Profile))
+            {
+                await scheduler.ApplyProfileAsync(opts.Profile.Trim());
             }
         }
 

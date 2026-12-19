@@ -43,7 +43,7 @@
   body.dock-left #dock { left: 16px; bottom: auto; top: 50%; transform: translateY(-50%); flex-direction: column; }
   body.dock-right #dock { left: auto; right: 16px; bottom: auto; top: 50%; transform: translateY(-50%); flex-direction: column; }
   .dock-btn {
-    position: relative; width: 54px; height: 54px; border-radius: 17px; border: 0; cursor: pointer; flex: none;
+    position: relative; width: var(--dockbtn, 54px); height: var(--dockbtn, 54px); border-radius: 17px; border: 0; cursor: pointer; flex: none;
     display: grid; place-items: center; color: #fff;
     box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -7px 14px rgba(0,0,0,.22);
     transition: transform .2s cubic-bezier(.2,1.8,.4,1), box-shadow .2s;

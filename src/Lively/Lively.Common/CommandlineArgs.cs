@@ -56,6 +56,14 @@ namespace Lively.Common
             Required = false,
             HelpText = "Set wallpaper placement method (per, span or duplicate).")]
             public string WallpaperArrangement { get; set; }
+            [Option("scheduler",
+            Required = false,
+            HelpText = "Wicked scheduler auto-switch toggle (true/false). Off by default.")]
+            public bool? Scheduler { get; set; }
+            [Option("profile",
+            Required = false,
+            HelpText = "Apply a Wicked profile by id (day, work, gaming, chill, night, battery-saver).")]
+            public string Profile { get; set; }
         }
 
         [Verb("setwp", HelpText = "Apply wallpaper.")]

@@ -42,7 +42,7 @@
     "type": "textbox",
     "value": "",
     "text": "Search",
-    "help": "Same as the search box. Operators: type:image, is:folder, size:>10mb"
+    "help": "Operators: type:image, ext:png, is:folder, size:>10mb, newer:7d, older:30d"
   },
   "colorMode": {
     "type": "dropdown",
@@ -50,8 +50,9 @@
     "text": "Tower colors",
     "items": [
       "By type",
-      "Size heat map"
+      "Size heat map",
+      "Age (bright = new)"
     ],
-    "help": "Heat map: blue = small, red = huge (WinDirStat style)."
+    "help": "Heat map: blue = small, red = huge. Age: bright green = modified recently, dim blue = old."
   }
 }

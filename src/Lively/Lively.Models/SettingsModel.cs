@@ -142,6 +142,11 @@ namespace Lively.Models
         public DisplayMonitor SelectedAudioOutputDisplay { get; set; }
         public bool IsRestartAfterLockscreen { get; set; }
         public bool IsWorkerWParent { get; set; }
+        /// <summary>
+        /// Wicked scheduler + profiles (time-of-day rules, battery override).
+        /// Disabled by default; see docs/SCHEDULER_PROFILES.md.
+        /// </summary>
+        public WickedSchedulerSettingsModel Scheduler { get; set; }
 
         public SettingsModel()
         {
@@ -233,6 +238,7 @@ namespace Lively.Models
             DisplayAudioOutput = DisplayAudioMode.all;
             IsRestartAfterLockscreen = false;
             IsWorkerWParent = false;
+            Scheduler = new WickedSchedulerSettingsModel();
         }
     }
 }
