@@ -339,3 +339,7 @@ ASALocalRun/
 !/src/Lively/Lively/Bundle/
 !/src/Lively/Lively/Bundle/wallpapers/
 !/src/Lively/Lively/Bundle/wallpapers/*.zip
+# Generated Wicked Essentials pack 3 (built from wallpapers-src/ at build time;
+# previews are stored as preview.png.b64 text)
+src/Lively/Lively/Bundle/wallpapers/3.zip
+wallpapers-src/*/preview.png

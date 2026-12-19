@@ -10,15 +10,17 @@ on first run.
 - **License:** GPL-3.0. This is a derivative work of Lively Wallpaper; see
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for attribution and
   redistribution duties.
-- **Bundled content:** six original, procedurally rendered HTML wallpapers under
+- **Bundled content:** 18 original, procedurally rendered HTML wallpapers under
   [`src/Lively/Lively/Bundle/wallpapers/`](src/Lively/Lively/Bundle/wallpapers/), released CC0-1.0.
+  Pack 3 sources live in [`wallpapers-src/`](wallpapers-src/); see
+  [`docs/WALLPAPER_AUTHORING.md`](docs/WALLPAPER_AUTHORING.md) to make your own.
 
 ## What Wicked adds
 
 | Area | Change |
 | --- | --- |
 | Branding | Window title and title bar, package identity, tray text, log/data paths, About page attribution |
-| Content | `Wicked Essentials` pack: Wicked Aurora, Nocturne Bloom, Cinder Drift, Ion Tide, Glass Rain, Silk Dunes |
+| Content | `Wicked Essentials` packs 1–3: 18 wallpapers including original anime-style scenes, an audio visualizer, a system monitor and a live clock |
 | Delivery | Versioned bundles (`Bundle/wallpapers/1.zip`, `2.zip`, ...) are installed into the library on first run or after an app update |
 | Customization | Per-wallpaper sliders, palette dropdowns and toggles through `LivelyProperties.json` |
 | Import / export | Drag-and-drop, file picker, URL, folder projects, and ZIP export (inherited from Lively) |
@@ -33,6 +35,21 @@ on first run.
 | Ion Tide | Interference waves like an electronic ocean | Tide speed, amplitude, glow, line count, palette |
 | Glass Rain | Rain on a night window over city bokeh | Rain density, drop drift, city lights, streak glow, palette |
 | Silk Dunes | Layered silk dunes in warm dusk light | Dune layers, fold speed, fold height, crest light, palette |
+| Sakura Shrine | Anime-style shrine gate at dusk, falling petals | Petals, wind, sky, parallax, wind-chime sound |
+| Neon City Rain | Anime-style neon city, rain, passing train | Rain, neon glow, palette, train, rain sound |
+| Galaxy Express | Night train under the Milky Way, shooting stars | Stars, train speed, palette, lo-fi sound |
+| Lo-Fi Room | Cozy anime room, window rain, lamp, sleeping cat | Rain, lamp warmth, palette, cat, lo-fi sound |
+| Neon Horizon | Synthwave sun over a scrolling grid | Grid speed, glow, palette, stars, synthwave sound |
+| Pulse Ring | Audio-reactive visualizer (ring / bars / wave) | Sensitivity, style, palette, mirror |
+| System Pulse | Live CPU / GPU / RAM gauges + network speeds | Palette, network, hardware names |
+| Daybreak Clock | Clock over a sky that follows your time of day | 12/24-hour, seconds, date, sky mode |
+| Code Rain | Falling glyph streams | Speed, density, palette, trails, rain sound |
+| Moonlit Tide | Layered ocean swells under a glowing moon | Wave speed, swell, palette, moon, ocean sound |
+| Constellation | Interactive star map that links to your cursor | Density, link distance, speed, palette |
+| Warp Field | Starfield at warp, steer with your cursor | Warp speed, density, palette, steering |
+
+Wallpapers marked with a sound option include original synthesized ambience
+(no audio files), off by default — enable it in the customize panel.
 
 Each folder is a standalone Lively-compatible package (`LivelyInfo.json` +
 `index.html` + `app.js` + `LivelyProperties.json` + `preview.png`). Add one with

@@ -1,0 +1,23 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Neon Horizon",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Synthwave sun sinking over a scrolling neon grid with parallax stars. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "synthwave",
+    "neon",
+    "retro",
+    "animated"
+  ],
+  "Version": 1
+}

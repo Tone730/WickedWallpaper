@@ -1,0 +1,33 @@
+{
+  "speed": {
+    "text": "Warp speed",
+    "type": "slider",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "density": {
+    "text": "Star density",
+    "type": "slider",
+    "value": 260,
+    "min": 60,
+    "max": 600,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Ice",
+      "Ember",
+      "Violet"
+    ]
+  },
+  "steer": {
+    "text": "Cursor steering",
+    "type": "checkbox",
+    "value": true
+  }
+}

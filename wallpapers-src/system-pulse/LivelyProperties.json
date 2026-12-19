@@ -1,0 +1,22 @@
+{
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Emerald",
+      "Cyan",
+      "Violet"
+    ]
+  },
+  "showNetwork": {
+    "text": "Network speeds",
+    "type": "checkbox",
+    "value": true
+  },
+  "showNames": {
+    "text": "Hardware names",
+    "type": "checkbox",
+    "value": true
+  }
+}
