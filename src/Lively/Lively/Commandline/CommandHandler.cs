@@ -157,6 +157,20 @@ namespace Lively.Commandline
             {
                 await scheduler.ApplyProfileAsync(opts.Profile.Trim());
             }
+
+            if (!string.IsNullOrWhiteSpace(opts.Fps) && userSettings.Settings.Performance != null)
+            {
+                if (string.Equals(opts.Fps.Trim(), "off", StringComparison.OrdinalIgnoreCase))
+                {
+                    userSettings.Settings.Performance.Enabled = false;
+                }
+                else if (int.TryParse(opts.Fps.Trim(), out int fps))
+                {
+                    userSettings.Settings.Performance.Enabled = true;
+                    userSettings.Settings.Performance.FpsCap = Clamp(fps, 10, 120);
+                }
+                userSettings.Save<SettingsModel>();
+            }
         }
 
         private async Task RunSetWallpaperOptions(SetWallpaperOptions opts)

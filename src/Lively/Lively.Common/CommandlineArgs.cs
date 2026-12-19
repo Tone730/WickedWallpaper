@@ -64,6 +64,10 @@ namespace Lively.Common
             Required = false,
             HelpText = "Apply a Wicked profile by id (day, work, gaming, chill, night, battery-saver).")]
             public string Profile { get; set; }
+            [Option("fps",
+            Required = false,
+            HelpText = "Performance governor FPS cap (10-120), or 'off' to disable the governor.")]
+            public string Fps { get; set; }
         }
 
         [Verb("setwp", HelpText = "Apply wallpaper.")]

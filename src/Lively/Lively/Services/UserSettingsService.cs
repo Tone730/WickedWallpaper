@@ -65,6 +65,9 @@ namespace Lively.Services
             if (Settings.Scheduler.Rules == null || Settings.Scheduler.Rules.Count == 0)
                 Settings.Scheduler.Rules = WickedSchedulerSettingsModel.CreateDefaultRules();
 
+            if (Settings.Performance == null)
+                Settings.Performance = new WickedPerformanceSettingsModel();
+
             // Reject unsupported language.
             Settings.Language = Languages.SupportedLanguages.FirstOrDefault(x => x.Code == Settings.Language)?.Code ?? string.Empty;
         }

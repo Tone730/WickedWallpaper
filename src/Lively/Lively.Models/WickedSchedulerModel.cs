@@ -237,3 +237,20 @@ namespace Lively.Models
         }
     }
 }
+
+
+namespace Lively.Models
+{
+    /// <summary>
+    /// Performance governor preferences. Toggleable, off by default.
+    /// Wicked pack wallpapers read fpsCap/batteryHalve from their Customize
+    /// panel; these settings are the app-level defaults the tray/CLI set.
+    /// </summary>
+    public class WickedPerformanceSettingsModel
+    {
+        public bool Enabled { get; set; }
+        public int FpsCap { get; set; } = 60;
+        public bool HalveFpsOnBattery { get; set; } = true;
+        public bool PauseOnBatterySaver { get; set; }
+    }
+}

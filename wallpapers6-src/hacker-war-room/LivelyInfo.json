@@ -1,0 +1,23 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Hacker War Room",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "A hacker command wall: live-looking graphs, world pings, scrolling logs and threat levels, with optional synthwave ambience. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "hacker",
+    "terminal",
+    "dashboard",
+    "sound"
+  ],
+  "Version": 1
+}

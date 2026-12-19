@@ -1,0 +1,24 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Dragon Sky",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original anime-style scene: a great dragon circling floating islands above the clouds at dawn, with optional chime ambience. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "anime",
+    "dragon",
+    "sky",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}
