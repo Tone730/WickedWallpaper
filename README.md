@@ -10,7 +10,7 @@ on first run.
 - **License:** GPL-3.0. This is a derivative work of Lively Wallpaper; see
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for attribution and
   redistribution duties.
-- **Bundled content:** 30 original, procedurally rendered HTML wallpapers under
+- **Bundled content:** 30 original, procedurally rendered HTML wallpapers plus the Wicked Desktop Suite under
   [`src/Lively/Lively/Bundle/wallpapers/`](src/Lively/Lively/Bundle/wallpapers/), released CC0-1.0.
   Pack 3 sources live in [`wallpapers-src/`](wallpapers-src/); see
   [`docs/WALLPAPER_AUTHORING.md`](docs/WALLPAPER_AUTHORING.md) to make your own.
@@ -59,6 +59,18 @@ on first run.
 | Thunderstorm | Driving rain and lightning over dark hills | Rain, lightning, palette, thunder sound |
 | Aquarium | Fish, plants, bubbles and light rays | Fish, bubbles, palette, bubble sound |
 | Snowfall Cabin | Warm cabin in falling snow, chimney smoke | Snowfall, palette, smoke, crackle sound |
+
+### Wicked Desktop Suite (pack 4)
+
+| Layer | What it does |
+|---|---|
+| Wicked Widgets | Draggable glass widgets: clock, calendar, system pulse, opt-in weather, notes, to-do, battery, visualizer |
+| Wicked Desktop | Custom glass icons + floating taskbar/dock with Start menu, search, tray stats, clock |
+| Wicked 3D Files | Interactive 3D file city: hover raises towers, search operators (`type:image`, `size:>10mb`), load a real folder read-only |
+
+See [docs/DESKTOP_SUITE.md](docs/DESKTOP_SUITE.md) for controls, the
+safety design (never hooks Explorer or the real taskbar), research notes
+and the native-overlay roadmap.
 
 Wallpapers marked with a sound option include original synthesized ambience
 (no audio files), off by default — enable it in the customize panel.

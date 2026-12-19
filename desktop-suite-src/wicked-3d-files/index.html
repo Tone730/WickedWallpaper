@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wicked 3D Files</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    color: #f8fafc; background: #04010f; user-select: none;
+    --accent: #a78bfa; --accent2: #22d3ee;
+    --glass: rgba(16,12,36,.62); --glass-border: rgba(255,255,255,.18);
+  }
+  #scene { position: fixed; inset: 0; cursor: grab; }
+  #scene:active { cursor: grabbing; }
+  .glass {
+    background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px;
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: 0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  #topbar {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    width: min(980px, calc(100vw - 28px)); flex-wrap: wrap;
+  }
+  #logo { font-weight: 800; letter-spacing: .04em; padding: 0 6px; white-space: nowrap; }
+  #logo b { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #search {
+    flex: 1; min-width: 180px; padding: 11px 16px; border-radius: 14px;
+    border: 1px solid var(--glass-border); background: rgba(0,0,0,.38);
+    color: inherit; outline: 0; font: inherit; font-size: 14.5px;
+  }
+  #search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(167,139,250,.3); }
+  .btn, select.btn {
+    padding: 10px 15px; border-radius: 14px; border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,.08); color: inherit; cursor: pointer;
+    font: inherit; font-size: 13.5px; font-weight: 650; white-space: nowrap; transition: .18s;
+  }
+  .btn:hover { background: rgba(255,255,255,.17); transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0b0618; border-color: transparent; }
+  select.btn option { color: #111; }
+  #crumbs {
+    position: fixed; top: 92px; left: 50%; transform: translateX(-50%); z-index: 9;
+    display: flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 99px;
+    font-size: 13.5px; max-width: calc(100vw - 28px); overflow: hidden; white-space: nowrap;
+  }
+  .crumb { cursor: pointer; opacity: .75; font-weight: 600; }
+  .crumb:hover { opacity: 1; color: var(--accent2); }
+  .crumb.here { opacity: 1; color: #fff; }
+  .crumb-sep { opacity: .4; }
+  #info {
+    position: fixed; right: 18px; bottom: 18px; z-index: 10; width: min(330px, calc(100vw - 36px));
+    padding: 18px 20px; transition: .25s;
+  }
+  #info h3 { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent2); margin-bottom: 8px; }
+  #info-name { font-size: 20px; font-weight: 750; word-break: break-word; line-height: 1.25; }
+  #info-meta { margin-top: 8px; font-size: 13.5px; line-height: 1.65; opacity: .88; }
+  #info-action { margin-top: 13px; display: none; }
+  #stats {
+    position: fixed; left: 18px; bottom: 18px; z-index: 10; padding: 13px 17px;
+    font-size: 13px; line-height: 1.6; font-variant-numeric: tabular-nums;
+  }
+  #stats b { color: var(--accent2); }
+  #legend { display: flex; flex-wrap: wrap; gap: 7px 13px; margin-top: 8px; font-size: 11.5px; opacity: .9; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  #hint {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 8;
+    font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; opacity: .5; white-space: nowrap;
+  }
+  #drop-veil {
+    position: fixed; inset: 0; z-index: 40; display: none; place-items: center;
+    background: rgba(8,4,24,.72); backdrop-filter: blur(8px);
+    font-size: 26px; font-weight: 750; letter-spacing: .02em;
+  }
+  #drop-veil.on { display: grid; }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header id="topbar" class="glass">
+  <div id="logo">WICKED <b>3D FILES</b></div>
+  <input id="search" placeholder="Search files and folders… (matches rise and glow)">
+  <select id="view" class="btn" aria-label="View mode">
+    <option value="city">City view</option>
+    <option value="orbit">Orbit view</option>
+    <option value="galaxy">Galaxy view</option>
+  </select>
+  <select id="sort" class="btn" aria-label="Sort">
+    <option value="name">Sort: name</option>
+    <option value="size">Sort: size</option>
+    <option value="type">Sort: type</option>
+  </select>
+  <button class="btn" id="back-btn">← Back</button>
+  <button class="btn primary" id="load-btn">Load my folder</button>
+</header>
+
+<nav id="crumbs" class="glass" aria-label="Path"></nav>
+
+<aside id="info" class="glass">
+  <h3>Inspector</h3>
+  <div id="info-name">Hover a tower</div>
+  <div id="info-meta">Files and folders are towers — taller means bigger. Hover to raise one, click a folder to fly inside, drag to orbit, scroll to zoom.</div>
+  <button class="btn primary" id="info-action">Open folder</button>
+</aside>
+
+<aside id="stats" class="glass">
+  <div id="stats-line"></div>
+  <div id="legend"></div>
+</aside>
+
+<div id="hint">Drag to orbit · Scroll to zoom · Click folder to enter</div>
+<div id="drop-veil">Drop files or a folder to explore in 3D</div>
+<input type="file" id="file-input" webkitdirectory multiple hidden>
+<script src="app.js"></script>
+</body>
+</html>

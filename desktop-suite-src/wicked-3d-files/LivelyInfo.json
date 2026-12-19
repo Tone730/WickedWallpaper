@@ -1,0 +1,21 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Wicked 3D Files",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Wicked Desktop Suite: your folders and files as an interactive 3D city. Hover a tower and it rises; search (try type:image, is:folder, size:>10mb) and matches glow; load a real folder read-only. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "",
+  "Type": "web",
+  "FileName": "index.html",
+  "Tags": [
+    "wicked",
+    "desktop-suite",
+    "3d",
+    "files",
+    "explorer",
+    "search"
+  ],
+  "Version": 1
+}

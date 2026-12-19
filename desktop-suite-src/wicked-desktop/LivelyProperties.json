@@ -1,0 +1,49 @@
+{
+  "palette": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Palette",
+    "items": [
+      "Ultraviolet",
+      "Sunset Rose",
+      "Emerald",
+      "Golden Hour"
+    ]
+  },
+  "dock": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Taskbar position",
+    "items": [
+      "Bottom",
+      "Left",
+      "Right"
+    ]
+  },
+  "iconSize": {
+    "type": "slider",
+    "value": 64,
+    "min": 40,
+    "max": 96,
+    "step": 1,
+    "text": "Desktop icon size"
+  },
+  "labels": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Icon labels"
+  },
+  "glass": {
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "text": "Glass strength"
+  },
+  "userName": {
+    "type": "textbox",
+    "value": "Wicked User",
+    "text": "Your name"
+  }
+}

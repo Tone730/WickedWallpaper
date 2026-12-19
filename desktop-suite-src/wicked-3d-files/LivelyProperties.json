@@ -1,0 +1,47 @@
+{
+  "palette": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Palette",
+    "items": [
+      "Ultraviolet",
+      "Matrix Green",
+      "Sunset Rose",
+      "Ocean"
+    ]
+  },
+  "autoRotate": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Slow auto-rotate"
+  },
+  "labels": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Tower labels"
+  },
+  "glow": {
+    "type": "slider",
+    "value": 65,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "text": "Glow strength"
+  },
+  "heightMode": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Tower height",
+    "items": [
+      "Balanced (log)",
+      "True size"
+    ],
+    "help": "True size makes a 10 GB file tower over a 10 MB one."
+  },
+  "search": {
+    "type": "textbox",
+    "value": "",
+    "text": "Search",
+    "help": "Same as the search box. Operators: type:image, is:folder, size:>10mb"
+  }
+}

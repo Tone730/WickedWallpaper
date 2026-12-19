@@ -1,0 +1,21 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Wicked Widgets",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Wicked Desktop Suite: draggable glass widgets \u2014 clock, calendar, live system pulse, opt-in weather, notes, to-do, battery and a music visualizer. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "",
+  "Type": "web",
+  "FileName": "index.html",
+  "Tags": [
+    "wicked",
+    "desktop-suite",
+    "widgets",
+    "clock",
+    "system",
+    "weather"
+  ],
+  "Version": 1
+}

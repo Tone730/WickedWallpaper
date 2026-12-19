@@ -1,0 +1,21 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Wicked Desktop",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Wicked Desktop Suite: custom glass desktop icons, a floating taskbar/dock with Start menu, search, tray stats and clock. Never touches your real Windows taskbar. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "",
+  "Type": "web",
+  "FileName": "index.html",
+  "Tags": [
+    "wicked",
+    "desktop-suite",
+    "taskbar",
+    "dock",
+    "icons",
+    "start-menu"
+  ],
+  "Version": 1
+}

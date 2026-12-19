@@ -1,0 +1,87 @@
+{
+  "palette": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Palette",
+    "items": [
+      "Ultraviolet",
+      "Sunset Rose",
+      "Emerald",
+      "Ocean"
+    ]
+  },
+  "glass": {
+    "type": "slider",
+    "value": 55,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "text": "Glass strength"
+  },
+  "hour24": {
+    "type": "checkbox",
+    "value": false,
+    "text": "24-hour clock"
+  },
+  "weather": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Weather (online)",
+    "help": "Fetches current weather from Open-Meteo for the coordinates below. Off by default; nothing else is sent."
+  },
+  "latitude": {
+    "type": "textbox",
+    "value": "40.71",
+    "text": "Latitude"
+  },
+  "longitude": {
+    "type": "textbox",
+    "value": "-74.01",
+    "text": "Longitude"
+  },
+  "showClock": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show clock"
+  },
+  "showCalendar": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show calendar"
+  },
+  "showSystem": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show system pulse"
+  },
+  "showWeather": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show weather"
+  },
+  "showNotes": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show notes"
+  },
+  "showTodo": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show to-do"
+  },
+  "showViz": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show visualizer"
+  },
+  "showFocus": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show focus"
+  },
+  "showBattery": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show battery"
+  }
+}

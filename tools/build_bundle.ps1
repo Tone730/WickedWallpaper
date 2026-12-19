@@ -14,16 +14,17 @@
 #>
 param(
     [int]$Number = 3,
+    [string]$SrcDir = "wallpapers-src",
     [string]$OutDir = ""
 )
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
-$src = Join-Path $root "wallpapers-src"
+$src = Join-Path $root $SrcDir
 $bundleDir = Join-Path $root "src\Lively\Lively\Bundle\wallpapers"
 $required = @("index.html", "app.js", "LivelyInfo.json", "LivelyProperties.json")
 
-if (-not (Test-Path $src)) { throw "wallpapers-src not found at $src" }
+if (-not (Test-Path $src)) { throw "source folder not found at $src" }
 New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
 $zipPath = Join-Path $bundleDir "$Number.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
