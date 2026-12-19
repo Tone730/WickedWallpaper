@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Playlist multi-pick + loop modes: pick multiple wallpapers to rotate
+  (`--playlist-add "Sakura Shrine,Neon Arcade"`, `--playlist-remove`,
+  `--playlist-clear`) and loop forever, play once then stop, or ping-pong
+  back/forth (tray Loop menu, `--playlist-loop`).
+- Sizing/zoom expansion: Fit presets (fill screen, fit whole picture,
+  stretch, original, cinematic 21:9, portrait center crop), Auto-fit
+  correction (Auto always fills the full screen, no bars, leftover
+  zoom/pan cleared), Overscan % slider, Sharpen slider, Scaling quality
+  (bilinear/spline/lanczos). VLC player honors overscan too.
 - Playlist rotation: cycle wallpapers every 5/15/30/60 minutes (or any
   1-1440 via CLI), shuffle or in-order, whole library or a chosen title
   list. Explicit toggle, off by default: tray Playlist Rotation menu,

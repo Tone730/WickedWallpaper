@@ -488,12 +488,23 @@ namespace Lively.Player.Vlc
                         SetScale(CurrentScaler);
                     }
                     break;
+                case "overscan":
+                    {
+                        double zoom = 1 + Convert.ToDouble(value) / 100.0;
+                        CurrentZoom = (float)Math.Max(0.1, Math.Min(10, zoom));
+                        SetScale(CurrentScaler);
+                    }
+                    break;
                 case "panscan":
                 case "video-pan-x":
                 case "video-pan-y":
                 case "video-align-x":
                 case "video-align-y":
                 case "video-rotate":
+                case "sharpen":
+                case "auto-fit":
+                case "fit-preset":
+                case "scale-quality":
                     // mpv-only sizing controls; VLC has no equivalent.
                     // Accepted quietly so the shared customize panel stays clean.
                     break;
