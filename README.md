@@ -10,7 +10,7 @@ on first run.
 - **License:** GPL-3.0. This is a derivative work of Lively Wallpaper; see
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for attribution and
   redistribution duties.
-- **Bundled content:** 18 original, procedurally rendered HTML wallpapers under
+- **Bundled content:** 30 original, procedurally rendered HTML wallpapers under
   [`src/Lively/Lively/Bundle/wallpapers/`](src/Lively/Lively/Bundle/wallpapers/), released CC0-1.0.
   Pack 3 sources live in [`wallpapers-src/`](wallpapers-src/); see
   [`docs/WALLPAPER_AUTHORING.md`](docs/WALLPAPER_AUTHORING.md) to make your own.
@@ -20,7 +20,7 @@ on first run.
 | Area | Change |
 | --- | --- |
 | Branding | Window title and title bar, package identity, tray text, log/data paths, About page attribution |
-| Content | `Wicked Essentials` packs 1–3: 18 wallpapers including original anime-style scenes, an audio visualizer, a system monitor and a live clock |
+| Content | `Wicked Essentials` packs 1–3: 30 wallpapers including original anime-style scenes, hacker backgrounds, an audio visualizer, a system monitor and a live clock |
 | Delivery | Versioned bundles (`Bundle/wallpapers/1.zip`, `2.zip`, ...) are installed into the library on first run or after an app update |
 | Customization | Per-wallpaper sliders, palette dropdowns and toggles through `LivelyProperties.json` |
 | Import / export | Drag-and-drop, file picker, URL, folder projects, and ZIP export (inherited from Lively) |
@@ -47,6 +47,18 @@ on first run.
 | Moonlit Tide | Layered ocean swells under a glowing moon | Wave speed, swell, palette, moon, ocean sound |
 | Constellation | Interactive star map that links to your cursor | Density, link distance, speed, palette |
 | Warp Field | Starfield at warp, steer with your cursor | Warp speed, density, palette, steering |
+| Sky Islands | Anime floating islands, waterfalls into clouds | Drift, clouds, sky, parallax, chime sound |
+| Sunset Rooftop | Anime rooftop, fence, water tower, birds | Sky, birds, clouds, lo-fi sound |
+| Spirit Forest | Ancient tree, god rays, fireflies | Fireflies, rays, palette, birdsong |
+| Mecha Hangar | Giant robot, gantry lights, steam, glowing core | Palette, steam, lights, synthwave sound |
+| Hacker Terminal | Self-typing terminal, hex dumps, sys bars | Typing speed, palette, scanlines, keyboard sound |
+| Hacker Globe | Rotating wireframe globe, network arcs | Rotation, arcs, palette, lo-fi sound |
+| Circuit Pulse | Energy pulses racing across a circuit board | Pulse speed, density, palette, synthwave sound |
+| Glitch Wave | Neon waveform with RGB-split glitch slices | Glitch, speed, palette, synthwave sound |
+| Fireplace | Stone fireplace, dancing flames, embers | Flame height, embers, palette, crackle sound |
+| Thunderstorm | Driving rain and lightning over dark hills | Rain, lightning, palette, thunder sound |
+| Aquarium | Fish, plants, bubbles and light rays | Fish, bubbles, palette, bubble sound |
+| Snowfall Cabin | Warm cabin in falling snow, chimney smoke | Snowfall, palette, smoke, crackle sound |
 
 Wallpapers marked with a sound option include original synthesized ambience
 (no audio files), off by default — enable it in the customize panel.

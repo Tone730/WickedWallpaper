@@ -7,6 +7,12 @@
   Horizon, Pulse Ring (audio visualizer), System Pulse (CPU/GPU/RAM/network),
   Daybreak Clock, Code Rain, Moonlit Tide, Constellation, Warp Field.
   Seven include optional synthesized ambient sound (off by default).
+  Expanded with 12 more, all with sound: Sky Islands, Sunset Rooftop,
+  Spirit Forest, Mecha Hangar (anime-style), Hacker Terminal, Hacker
+  Globe, Circuit Pulse, Glitch Wave (hacker), Fireplace, Thunderstorm,
+  Aquarium, Snowfall Cabin — including new fire-crackle, thunderstorm,
+  birdsong, bubble and keyboard-click ambience. Pack 3 is 24 wallpapers;
+  30 bundled in total.
 - Added `tools/build_bundle.py` (+ tests) to package `wallpapers-src/` into
   the next numbered bundle, and `docs/WALLPAPER_AUTHORING.md` documenting
   the property/audio/system-information wallpaper APIs.

@@ -116,6 +116,35 @@
         tone(bass[bar], 1.9, 0.11, 'sawtooth');
         arp.forEach((f, i) => tone(f * (bar === 3 ? 0.89 : 1), 0.32, 0.028, 'square', i * 0.31));
         timer = setTimeout(schedule, 1980);
+      } else if (MODE === 'fire') {
+        // Random crackle pops over the low noise bed.
+        const n = 1 + (Math.random() * 4 | 0);
+        for (let i = 0; i < n; i++)
+          tone(180 + Math.random() * 900, 0.05 + Math.random() * 0.08, 0.02 + Math.random() * 0.05, 'square', Math.random() * 0.7);
+        timer = setTimeout(schedule, 120 + Math.random() * 650);
+      } else if (MODE === 'storm') {
+        // Distant thunder rumble every so often.
+        tone(42 + Math.random() * 18, 3.6, 0.16, 'sine');
+        tone(63, 2.8, 0.07, 'triangle', 0.25);
+        timer = setTimeout(schedule, 6000 + Math.random() * 9000);
+      } else if (MODE === 'birds') {
+        const base = 2100 + Math.random() * 1400;
+        const chirps = 2 + (Math.random() * 3 | 0);
+        for (let i = 0; i < chirps; i++) {
+          tone(base * (1 + Math.random() * 0.18), 0.16, 0.016, 'sine', i * 0.22);
+          tone(base * 1.24, 0.12, 0.012, 'sine', i * 0.22 + 0.1);
+        }
+        timer = setTimeout(schedule, 1600 + Math.random() * 3800);
+      } else if (MODE === 'bubbles') {
+        const n = 1 + (Math.random() * 3 | 0);
+        for (let i = 0; i < n; i++)
+          tone(320 + Math.random() * 620, 0.22, 0.02, 'sine', Math.random() * 0.8);
+        timer = setTimeout(schedule, 500 + Math.random() * 1400);
+      } else if (MODE === 'keys') {
+        const n = 3 + (Math.random() * 9 | 0);
+        for (let i = 0; i < n; i++)
+          tone(1400 + Math.random() * 1600, 0.03, 0.012 + Math.random() * 0.02, 'square', i * (0.07 + Math.random() * 0.09));
+        timer = setTimeout(schedule, 900 + Math.random() * 2400);
       } else if (MODE === 'lofi') {
         const chords = [[220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63],
                         [196, 246.94, 293.66, 349.23], [164.81, 196, 246.94, 293.66]];
@@ -138,6 +167,11 @@
         else if (MODE === 'ocean') { noiseLoop('lowpass', 520, 0.22, 0.09, 0.13); noiseLoop('bandpass', 900, 0.05, 0.07, 0.03); }
         else if (MODE === 'chime') { noiseLoop('lowpass', 700, 0.035, 0.05, 0.02); schedule(); }
         else if (MODE === 'lofi') { noiseLoop('lowpass', 2400, 0.012); schedule(); }
+        else if (MODE === 'fire') { noiseLoop('lowpass', 420, 0.14, 0.11, 0.05); schedule(); }
+        else if (MODE === 'storm') { noiseLoop('lowpass', 1100, 0.17); noiseLoop('bandpass', 2600, 0.05, 0.09, 0.025); schedule(); }
+        else if (MODE === 'birds') { noiseLoop('lowpass', 800, 0.03, 0.06, 0.015); schedule(); }
+        else if (MODE === 'bubbles') { noiseLoop('lowpass', 480, 0.09, 0.08, 0.04); schedule(); }
+        else if (MODE === 'keys') { noiseLoop('lowpass', 900, 0.018); schedule(); }
         else schedule();
       } catch (e) { on = false; }
     }

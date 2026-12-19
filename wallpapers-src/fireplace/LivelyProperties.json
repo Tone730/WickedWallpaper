@@ -1,0 +1,41 @@
+{
+  "flame": {
+    "text": "Flame height",
+    "type": "slider",
+    "value": 60,
+    "min": 10,
+    "max": 100,
+    "step": 1
+  },
+  "embers": {
+    "text": "Embers",
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Classic Hearth",
+      "Blue Gas Flame",
+      "Violet Magic"
+    ]
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}
