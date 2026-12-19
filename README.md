@@ -15,6 +15,13 @@ on first run.
   Pack 3 sources live in [`wallpapers-src/`](wallpapers-src/); see
   [`docs/WALLPAPER_AUTHORING.md`](docs/WALLPAPER_AUTHORING.md) to make your own.
 
+## Download (no Visual Studio needed)
+
+Grab `WickedWallpaper-win-x64.zip` from
+[Releases](https://github.com/Tone730/WickedWallpaper/releases), unzip,
+run `Lively.exe`. GitHub builds the app automatically on every push —
+see [`docs/DOWNLOAD.md`](docs/DOWNLOAD.md).
+
 ## What Wicked adds
 
 | Area | Change |
