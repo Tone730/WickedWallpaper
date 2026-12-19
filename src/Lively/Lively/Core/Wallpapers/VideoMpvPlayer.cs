@@ -487,24 +487,38 @@ namespace Lively.Core.Wallpapers
         }
 
         // Ref: https://github.com/rocksdanister/lively/issues/2194
+        // Every mode sets the full scaling state. Previously panscan was only
+        // reset by uniform, so switching uniformFill -> none/fill stayed cropped,
+        // and auto had no case at all (silently did nothing).
+        // Auto means crop-fill (uniformFill) in every player.
         private void UpdateScaler(WallpaperScaler scaler)
         {
             switch (scaler)
             {
                 case WallpaperScaler.none:
+                    // Original size, centered, no scaling or cropping.
+                    SendMessage(GetMpvCommand("set_property", "panscan", "0.0"));
                     SendMessage(GetMpvCommand("set_property", "keepaspect", "yes"));
                     SendMessage(GetMpvCommand("set_property", "video-unscaled", "yes"));
                     break;
                 case WallpaperScaler.fill:
+                    // Stretch to fill the screen; aspect ratio is not kept.
+                    SendMessage(GetMpvCommand("set_property", "panscan", "0.0"));
                     SendMessage(GetMpvCommand("set_property", "video-unscaled", "no"));
                     SendMessage(GetMpvCommand("set_property", "keepaspect", "no"));
                     break;
                 case WallpaperScaler.uniform:
+                    // Fit inside the screen keeping aspect ratio (letterbox).
+                    // Use the align sliders to move the picture within the bars.
                     SendMessage(GetMpvCommand("set_property", "panscan", "0.0"));
                     SendMessage(GetMpvCommand("set_property", "video-unscaled", "no"));
                     SendMessage(GetMpvCommand("set_property", "keepaspect", "yes"));
                     break;
                 case WallpaperScaler.uniformFill:
+                case WallpaperScaler.auto:
+                default:
+                    // Fill the screen keeping aspect ratio; overflow is cropped.
+                    // The crop (panscan) slider fine-tunes how much is cropped.
                     SendMessage(GetMpvCommand("set_property", "video-unscaled", "no"));
                     SendMessage(GetMpvCommand("set_property", "keepaspect", "yes"));
                     SendMessage(GetMpvCommand("set_property", "panscan", "1.0"));
