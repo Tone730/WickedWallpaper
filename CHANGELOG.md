@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- Sizing/zoom overhaul: fixed mpv scaler leaving the picture cropped when
+  switching away from Uniform Fill; `Auto` now works and means crop-fill in
+  every player (mpv, VLC, WMF, picture); fixed WMF receiving an invalid
+  stretch value for Auto. New customize controls for video/GIF/picture
+  wallpapers: Zoom, Pan left/right, Pan up/down, Align, Crop amount and
+  Rotate. New controls now merge into existing saved wallpaper settings
+  instead of only appearing for freshly added wallpapers.
 - Wicked Essentials pack 3 (sources in `wallpapers-src/`, built into
   `Bundle/wallpapers/3.zip` at app build time): 12 new original wallpapers — Sakura Shrine, Neon City
   Rain, Galaxy Express, Lo-Fi Room (original anime-style scenes), Neon

@@ -485,7 +485,9 @@ namespace Lively.Core
                                     scaler = DesktopWallpaperPosition.Fit;
                                     break;
                                 case WallpaperScaler.uniformFill:
+                                case WallpaperScaler.auto:
                                     //not exaclty the same, lively's uniform fill pivot is topleft whereas for windows its center.
+                                    //auto = crop-fill, same as the other players.
                                     scaler = DesktopWallpaperPosition.Fill;
                                     break;
                             }

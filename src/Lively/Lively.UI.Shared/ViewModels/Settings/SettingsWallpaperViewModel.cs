@@ -104,6 +104,9 @@ namespace Lively.UI.Shared.ViewModels
             get => _selectedWallpaperScalingIndex;
             set
             {
+                // Guard against an out-of-range index becoming an invalid enum.
+                if (value < 0 || value > (int)WallpaperScaler.auto)
+                    return;
                 if (userSettings.Settings.WallpaperScaling != (WallpaperScaler)value)
                 {
                     userSettings.Settings.WallpaperScaling = (WallpaperScaler)value;
