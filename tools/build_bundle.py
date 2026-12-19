@@ -90,11 +90,13 @@ def main(argv=None):
     parser.add_argument("--number", type=int, default=None,
                         help="bundle number to write (default: next free)")
     parser.add_argument("--check", action="store_true",
-                        help="validate wallpapers-src/ without building")
+                        help="validate sources without building")
+    parser.add_argument("--src-dir", default=None,
+                        help="source folder (default: wallpapers-src/)")
     args = parser.parse_args(argv)
 
     if args.check:
-        folders, problems = check_sources()
+        folders, problems = check_sources(Path(args.src_dir) if args.src_dir else SRC)
         if problems:
             print("\n".join(problems))
             return 1
@@ -102,7 +104,7 @@ def main(argv=None):
         return 0
 
     number = args.number if args.number is not None else next_number()
-    out, problems = build(number)
+    out, problems = build(number, Path(args.src_dir) if args.src_dir else SRC)
     if problems:
         print("\n".join(problems))
         return 1

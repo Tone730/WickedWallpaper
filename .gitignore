@@ -343,3 +343,5 @@ ASALocalRun/
 # previews are stored as preview.png.b64 text)
 src/Lively/Lively/Bundle/wallpapers/3.zip
 wallpapers-src/*/preview.png
+src/Lively/Lively/Bundle/wallpapers/4.zip
+desktop-suite-src/*/preview.png

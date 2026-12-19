@@ -37,3 +37,20 @@ For video, GIF and picture wallpapers, open the customize panel:
 The global default fit is in Settings → Wallpaper. Per-wallpaper controls
 above override it for that wallpaper. Zoom also works in the VLC player;
 pan/align/crop/rotate are mpv-player controls.
+
+
+## Wicked Desktop Suite
+
+Pick **Wicked Widgets**, **Wicked Desktop** or **Wicked 3D Files** from
+the wallpaper library like any other wallpaper, and customize each from
+its panel (palette, glass, layout options).
+
+- Widgets: drag to arrange; notes and to-dos save on your PC. Weather is
+  off until you turn it on and set latitude/longitude.
+- Desktop: hover icons to raise them, double-click to open, click the
+  star for the Start menu and search. Your real Windows taskbar is never
+  touched.
+- 3D Files: hover towers to raise them, click a folder to fly inside,
+  drag to orbit, scroll to zoom. Search understands `type:image`,
+  `is:folder` and `size:>10mb`. **Load my folder** explores a real folder
+  read-only — only names and sizes are read.

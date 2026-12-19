@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- Wicked Desktop Suite (pack 4, sources in `desktop-suite-src/`):
+  Wicked Widgets (draggable glass clock/calendar/system/weather/notes/
+  to-do/battery/visualizer), Wicked Desktop (custom icons + floating
+  taskbar/dock with Start menu and search), Wicked 3D Files (interactive
+  3D file city with hover-raise, search operators, city/orbit/galaxy
+  layouts, read-only real-folder loading). Build tools generalized to
+  multiple source packs; see docs/DESKTOP_SUITE.md.
 - Sizing/zoom overhaul: fixed mpv scaler leaving the picture cropped when
   switching away from Uniform Fill; `Auto` now works and means crop-fill in
   every player (mpv, VLC, WMF, picture); fixed WMF receiving an invalid
