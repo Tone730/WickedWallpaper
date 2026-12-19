@@ -7,7 +7,7 @@
     { a: '#34d399', b: '#22d3ee', bg: ['#02120c', '#06392b', '#0c2a3d'], orbs: ['52,211,153', '34,211,238', '163,230,53'] },
     { a: '#facc15', b: '#f472b6', bg: ['#140b02', '#3d2a05', '#3d0a2a'], orbs: ['250,204,21', '244,114,182', '251,146,60'] }
   ];
-  const s = { palette: 0, dock: 0, iconSize: 64, labels: true, glass: 60, userName: 'Wicked User' };
+  const s = { palette: 0, dock: 0, iconSize: 64, labels: true, glass: 60, userName: 'Wicked User', workspaces: true };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Simple original glyph icons (inline SVG, no emoji, no brand marks).
@@ -129,6 +129,7 @@
   });
 
   // ---- dock / taskbar ----
+  let activeWs = 1;
   const dockApps = ['3D Files', 'Widgets', 'Browser', 'Music', 'Code', 'Games', 'Chat', 'Settings'];
   function renderDock() {
     const p = palettes[s.palette] || palettes[0];
@@ -139,6 +140,11 @@
       html += '<button class="dock-btn" data-app="' + app.name + '" style="' + tileBg(app.c) + '">' +
         svg(app.glyph) + '<span class="tip">' + app.name + '</span><span class="dot"></span></button>';
     }
+    if (s.workspaces) {
+      html += '<div class="sep"></div><div id="workspaces" title="Workspaces">' +
+        [1, 2, 3, 4].map(n => '<button class="ws-dot' + (n === activeWs ? ' on' : '') +
+          '" data-ws="' + n + '" aria-label="Workspace ' + n + '"></button>').join('') + '</div>';
+    }
     html += '<div class="sep"></div><div id="tray"><div id="tray-stats">CPU –<br>RAM –</div>' +
       '<div id="clock"><b>--:--</b><span></span></div></div>';
     $('dock').innerHTML = html;
@@ -147,6 +153,13 @@
       $('start').classList.toggle('open');
       if ($('start').classList.contains('open')) $('start-search').focus();
     });
+    $('dock').querySelectorAll('[data-ws]').forEach(btn =>
+      btn.addEventListener('click', () => {
+        activeWs = Number(btn.dataset.ws);
+        renderDock();
+        openApp({ name: 'Workspace ' + activeWs,
+          desc: 'Workspace switcher (Seelen UI / YASB style). In the native phase each workspace gets its own wallpaper, pinned apps and widget layout; switching animates between them.' });
+      }));
     $('dock').querySelectorAll('[data-app]').forEach(btn =>
       btn.addEventListener('click', () => openApp(APPS.find(a => a.name === btn.dataset.app))));
     tickClock();

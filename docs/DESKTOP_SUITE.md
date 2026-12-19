@@ -81,6 +81,12 @@ Ideas were studied, not copied; all suite code is original.
 - **gravityfile** (Apache-2.0) — treemap + tree + Miller columns, `/`
   search, keyboard-first navigation.
 
+Round 2 research added: Rainmeter layout presets + snap-to-edges +
+locking for widgets; Seelen UI / YASB workspace switcher in the taskbar;
+WinDirStat/WizTree-style aggregation of the smallest items past 140
+towers and an optional size heat-map color mode in 3D Files (color is
+never a deletion recommendation — the suite stays read-only).
+
 Suite choices that came from this: districts/buildings metaphor, hover
 raise + inspector, search operators, log vs true-size heights, read-only
 folder loading, reduce-motion support, widget layout persistence, and

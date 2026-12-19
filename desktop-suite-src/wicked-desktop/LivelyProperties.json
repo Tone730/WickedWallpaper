@@ -45,5 +45,10 @@
     "type": "textbox",
     "value": "Wicked User",
     "text": "Your name"
+  },
+  "workspaces": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Workspace switcher in taskbar"
   }
 }

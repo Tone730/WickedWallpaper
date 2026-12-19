@@ -42,6 +42,16 @@ class DesktopSuiteTests(unittest.TestCase):
         for banned in ("createWritable", "removeEntry", "showSaveFilePicker"):
             self.assertNotIn(banned, js)
 
+    def test_round2_research_features(self):
+        widgets = (SRC / "wicked-widgets" / "app.js").read_text()
+        self.assertIn("Snap to screen edges", widgets)
+        self.assertIn("PRESETS", widgets)
+        desktop = (SRC / "wicked-desktop" / "app.js").read_text()
+        self.assertIn("workspaces", desktop)
+        files = (SRC / "wicked-3d-files" / "app.js").read_text()
+        self.assertIn("smaller items", files)
+        self.assertIn("colorMode", files)
+
     def test_desktop_never_touches_real_taskbar(self):
         js = (SRC / "wicked-desktop" / "app.js").read_text()
         self.assertIn("never hides or replaces your Windows taskbar", js)

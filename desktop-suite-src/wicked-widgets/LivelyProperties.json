@@ -83,5 +83,21 @@
     "type": "checkbox",
     "value": true,
     "text": "Show battery"
+  },
+  "layoutPreset": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Layout preset",
+    "items": [
+      "Dashboard",
+      "Side stacks",
+      "Minimal"
+    ],
+    "help": "Rainmeter-style saved layouts. Dashboard uses your dragged positions."
+  },
+  "lock": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Lock widgets in place"
   }
 }

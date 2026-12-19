@@ -82,7 +82,7 @@
   let items = [];          // laid-out towers for current folder
   let hovered = null, selected = null;
   let query = '', matches = [], matchIdx = -1;
-  let view = 'city', sortMode = 'name', heightMode = 'log';
+  let view = 'city', sortMode = 'name', heightMode = 'log', colorMode = 'type';
 
   // ---- camera ----
   const cam = { yaw: -0.65, pitch: 0.72, dist: 1, tx: 0, ty: 0 };
@@ -105,6 +105,17 @@
       (b.children ? 1 : 0) - (a.children ? 1 : 0) || a.name.localeCompare(b.name));
     else if (sortMode === 'size') children.sort((a, b) => b.size - a.size);
     else children.sort((a, b) => a.type.localeCompare(b.type) || b.size - a.size);
+    // Aggregate the smallest items past 140 towers (Treemapolis/WinDirStat
+    // keep maps readable the same way) into one honest summary tower.
+    if (children.length > 140) {
+      const bySize = [...children].sort((a, b) => b.size - a.size);
+      const kept = bySize.slice(0, 139);
+      const rest = bySize.slice(139);
+      kept.push({ name: '+' + rest.length + ' smaller items', type: 'other',
+        size: rest.reduce((sum, c) => sum + c.size, 0), children: null,
+        path: folder.path + '/(+smaller items)', count: rest.length, aggregated: true });
+      children = kept;
+    }
     const maxSize = Math.max(1, ...children.map(c => c.size));
     const heightFor = c => {
       if (heightMode === 'true') return 0.25 + (c.size / maxSize) * 5.2;
@@ -151,6 +162,11 @@
     };
   }
   function shade(hex, f) {
+    if (!hex.startsWith('#')) {
+      const m = hex.match(/hsl\((\d+),(\d+)%,(\d+)%\)/);
+      if (m) return 'hsl(' + m[1] + ',' + m[2] + '%,' + Math.min(88, Math.round(m[3] * f)) + '%)';
+      return hex;
+    }
     const n = parseInt(hex.slice(1), 16);
     const r = Math.min(255, ((n >> 16) & 255) * f), g = Math.min(255, ((n >> 8) & 255) * f), b = Math.min(255, (n & 255) * f);
     return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
@@ -202,7 +218,9 @@
       const bob = reduced ? 0 : Math.sin(t * 0.0012 + item.phase * 6.28) * 0.035;
       const base = item.lift + bob;
       const w = item.w, h = item.h;
-      const c = TYPES[item.node.type].color;
+      const c = colorMode === 'size'
+        ? 'hsl(' + Math.round(210 - Math.min(1, Math.log10(item.node.size + 10) / 10) * 210) + ',90%,60%)'
+        : TYPES[item.node.type].color;
       const v = [
         project(item.x - w, base, item.z - w), project(item.x + w, base, item.z - w),
         project(item.x + w, base, item.z + w), project(item.x - w, base, item.z + w),
@@ -480,6 +498,7 @@
   }
   window.livelyPropertyListener = (name, value) => {
     if (name === 'heightMode') { heightMode = Number(value) === 1 ? 'true' : 'log'; layout(); return; }
+    if (name === 'colorMode') { colorMode = Number(value) === 1 ? 'size' : 'type'; return; }
     if (!(name in s)) return;
     if (typeof s[name] === 'boolean') s[name] = !!value;
     else if (typeof s[name] === 'number') s[name] = Number(value) || 0;

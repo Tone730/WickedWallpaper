@@ -9,7 +9,7 @@
   ];
   const s = { palette: 0, glass: 55, hour24: false, weather: false, latitude: '40.71', longitude: '-74.01',
     showClock: true, showCalendar: true, showSystem: true, showWeather: true,
-    showNotes: true, showTodo: true, showViz: true, showFocus: true, showBattery: true };
+    showNotes: true, showTodo: true, showViz: true, showFocus: true, showBattery: true, lock: false, layoutPreset: 0 };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- animated gradient-mesh background ----
@@ -69,12 +69,29 @@
   }
   for (const w of widgets) {
     w.addEventListener('pointerdown', e => {
-      if (e.target.matches('textarea, input, li, .box')) return;
+      if (s.lock || e.target.matches('textarea, input, li, .box')) return;
       const startX = e.clientX - w.offsetLeft, startY = e.clientY - w.offsetTop;
       w.classList.add('dragging');
       const move = ev => {
-        w.style.left = Math.max(0, Math.min(innerWidth - 80, ev.clientX - startX)) + 'px';
-        w.style.top = Math.max(0, Math.min(innerHeight - 60, ev.clientY - startY)) + 'px';
+        // Snap to screen edges and other widgets (Rainmeter-style, 12px).
+        let x = Math.max(0, Math.min(innerWidth - 80, ev.clientX - startX));
+        let y = Math.max(0, Math.min(innerHeight - 60, ev.clientY - startY));
+        const snap = 12;
+        if (x < snap) x = 0;
+        if (y < snap) y = 0;
+        if (innerWidth - (x + w.offsetWidth) < snap) x = innerWidth - w.offsetWidth;
+        if (innerHeight - (y + w.offsetHeight) < snap) y = innerHeight - w.offsetHeight;
+        for (const other of widgets) {
+          if (other === w || other.style.display === 'none') continue;
+          if (Math.abs(x - other.offsetLeft) < snap) x = other.offsetLeft;
+          if (Math.abs(y - other.offsetTop) < snap) y = other.offsetTop;
+          if (Math.abs(x - (other.offsetLeft + other.offsetWidth + 14)) < snap)
+            x = other.offsetLeft + other.offsetWidth + 14;
+          if (Math.abs(y - (other.offsetTop + other.offsetHeight + 14)) < snap)
+            y = other.offsetTop + other.offsetHeight + 14;
+        }
+        w.style.left = x + 'px';
+        w.style.top = y + 'px';
       };
       const up = () => {
         w.classList.remove('dragging');
@@ -253,7 +270,25 @@
     for (const [id, on] of Object.entries(map)) $(id).style.display = on ? '' : 'none';
     tickClock(); loadWeather();
   }
+  const PRESETS = [
+    null, // dashboard: saved/default positions
+    { 'w-clock': [3, 5], 'w-cal': [3, 32], 'w-sys': [3, 62], 'w-weather': [76, 5],
+      'w-notes': [76, 38], 'w-todo': [76, 66], 'w-viz': [38, 76], 'w-focus': [38, 5], 'w-battery': [38, 40] },
+    { 'w-clock': [36, 8], 'w-focus': [36, 38], 'w-viz': [36, 62] }
+  ];
+  function applyPreset(n) {
+    const preset = PRESETS[n];
+    if (!preset) { layout(true); return; }
+    for (const w of widgets) {
+      const pos = preset[w.id];
+      if (pos) {
+        w.style.left = Math.min(innerWidth - 330, innerWidth * pos[0] / 100) + 'px';
+        w.style.top = Math.min(innerHeight - 190, innerHeight * pos[1] / 100) + 'px';
+      }
+    }
+  }
   window.livelyPropertyListener = (name, value) => {
+    if (name === 'layoutPreset') { s.layoutPreset = Number(value) || 0; applyPreset(s.layoutPreset); return; }
     if (name in s) {
       if (typeof s[name] === 'boolean') s[name] = !!value;
       else if (typeof s[name] === 'number') s[name] = Number(value) || 0;
