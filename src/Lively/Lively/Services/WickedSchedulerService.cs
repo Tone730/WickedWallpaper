@@ -1,6 +1,6 @@
 using Lively.Common;
 using Lively.Common.Factories;
-using Lively.Common.Helpers.Hardware;
+using Lively.Helpers.Hardware;
 using Lively.Common.Services;
 using Lively.Core;
 using Lively.Core.Display;
