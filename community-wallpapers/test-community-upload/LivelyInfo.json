@@ -1,0 +1,25 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Test Community Upload",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Temporary end-to-end test of the community auto-merge pipeline.",
+  "Author": "Tone730",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "test",
+    "community"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.png"
+  }
+}
