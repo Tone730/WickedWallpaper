@@ -1,0 +1,41 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Aurora borealis over Eielson Air Force Base, Alaska",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Aurora borealis over Eielson Air Force Base, Alaska by United States Air Force photo by Senior Airman Joshua S... (2005-01-18). Real public-domain artwork from Wikimedia Commons, shared under Public Domain.",
+  "Author": "United States Air Force photo by Senior Airman Joshua S...",
+  "License": "Public Domain",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "photograph",
+    "wikimedia"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Aurora borealis over Eielson Air Force Base, Alaska",
+    "Artist": "United States Air Force photo by Senior Airman Joshua S...",
+    "Date": "2005-01-18",
+    "Id": "1234235",
+    "Url": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Aurora_borealis_over_Eielson_Air_Force_Base%2C_Alaska.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "License": "Public Domain",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "FoundWith": "Aurora borealis Eielson filetype:bitmap",
+    "Width": 3008,
+    "Height": 1960
+  }
+}

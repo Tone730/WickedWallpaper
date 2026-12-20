@@ -642,7 +642,8 @@ def make_preview(source: Path, dest: Path, title: str) -> None:
 def wrap_media(source: Path, dest: Path, *, title: str, author: str, desc: str,
                tags: list[str] | None = None, license: str = "CC0-1.0",
                contact: str = "https://github.com/Tone730/WickedWallpaper",
-               preview_source: Path | None = None) -> Path:
+               preview_source: Path | None = None,
+               extra_info: dict | None = None) -> Path:
     """Turn one picture/video into a complete Lively web wallpaper folder."""
     source = Path(source)
     dest = Path(dest)
@@ -681,6 +682,13 @@ def wrap_media(source: Path, dest: Path, *, title: str, author: str, desc: str,
             "Media": media_name,
         },
     }
+    if extra_info:
+        # Optional attribution metadata (for example {"Source": {...}} from the
+        # wallpaper scanner). Never allow it to replace trusted-wrapper fields.
+        for key, value in extra_info.items():
+            if not isinstance(key, str) or key in info:
+                continue
+            info[key] = value
     (dest / "LivelyInfo.json").write_text(
         json.dumps(info, indent=2) + "\n", encoding="utf-8")
     make_preview(preview_source or source, dest / "preview.png", title)
@@ -763,6 +771,12 @@ def community_entries(root: Path = COMMUNITY_DIR) -> list[dict]:
             info = _read_json(info_path)
         except Exception:
             continue
+        source = info.get("Source")
+        if not isinstance(source, dict):
+            source = {}
+        else:
+            source = {str(k): v for k, v in source.items()
+                      if isinstance(v, (str, int, float))}
         entries.append({
             "slug": folder.name,
             "title": str(info.get("Title") or folder.name),
@@ -770,6 +784,7 @@ def community_entries(root: Path = COMMUNITY_DIR) -> list[dict]:
             "desc": str(info.get("Desc") or ""),
             "tags": [str(t) for t in info.get("Tags", []) if isinstance(t, str)][:12],
             "license": str(info.get("License") or ""),
+            "source": source,
             "folder": f"community-wallpapers/{folder.name}",
             "preview": f"previews/{folder.name}.png",
             "download": f"packs/{folder.name}.zip",

@@ -1,0 +1,42 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Eikando, Kyoto",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Eikando, Kyoto by lumoplank (11 March 2026). Real public-domain artwork from Wikimedia Commons, shared under CC0-1.0.",
+  "Author": "lumoplank",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Eikando,_Kyoto_-_Eikando7378.jpg",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "japan",
+    "photograph",
+    "wikimedia"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Eikando, Kyoto",
+    "Artist": "lumoplank",
+    "Date": "11 March 2026",
+    "Id": "195976314",
+    "Url": "https://commons.wikimedia.org/wiki/File:Eikando,_Kyoto_-_Eikando7378.jpg",
+    "Image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Eikando%2C_Kyoto_-_Eikando7378.jpg/3840px-Eikando%2C_Kyoto_-_Eikando7378.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-id",
+    "Width": 3840,
+    "Height": 2560
+  }
+}

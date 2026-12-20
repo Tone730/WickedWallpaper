@@ -3,6 +3,20 @@
 ## Unreleased
 
 ### Added
+- Wallpaper scanner: `tools/wallpaper_scanner.py` + `scan-wallpapers.cmd`
+  find and add real public-domain / CC0 wallpapers from the Art Institute of
+  Chicago (Hiroshige/Hokusai prints), Wikimedia Commons and Openverse with
+  quality scoring, resolution/aspect checks, title dedupe and
+  `community-wallpapers/scanner-state.json`. Added wallpapers keep a `Source`
+  attribution block in `LivelyInfo.json`, gallery cards show an **Original
+  artwork** link, and `tools/community.py` exposes source metadata in
+  `gallery.json` / `docs/COMMUNITY.md`.
+- Scheduled auto-growth: `.github/workflows/scanner.yml` runs the scanner
+  weekly (and on demand), validates, commits new wallpapers + state and
+  redeploys GitHub Pages. Seeded `community-wallpapers/` with 22 curated real
+  wallpapers (19 museum prints + CC0 photos of Kyoto, Mount Fuji and aurora).
+- Tests: `tests/test_scanner.py` (offline scanner/source/metadata/gallery
+  tests); full suite 83 passed, 7 subtests passed.
 - Wallpaper pack 9 - Anime Nights (8 new, 55 bundled total): Lantern
   Festival, Moon Rabbit Garden, Rainy Ramen, Seaside Train, Kitsune Path,
   Starlit Library, Firefly River and Snowy Onsen. Original self-contained

@@ -1,0 +1,42 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Tofuku-ji, Kyoto",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Tofuku-ji, Kyoto by lumoplank (2025-11-24). Real public-domain artwork from Wikimedia Commons, shared under CC0-1.0.",
+  "Author": "lumoplank",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Tofuku-ji,_Kyoto_-_Tofukuji6593.jpg",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "japan",
+    "photograph",
+    "wikimedia"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Tofuku-ji, Kyoto",
+    "Artist": "lumoplank",
+    "Date": "2025-11-24",
+    "Id": "195909469",
+    "Url": "https://commons.wikimedia.org/wiki/File:Tofuku-ji,_Kyoto_-_Tofukuji6593.jpg",
+    "Image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Tofuku-ji%2C_Kyoto_-_Tofukuji6593.jpg/3840px-Tofuku-ji%2C_Kyoto_-_Tofukuji6593.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Tofuku-ji Kyoto filetype:bitmap",
+    "Width": 3840,
+    "Height": 2880
+  }
+}

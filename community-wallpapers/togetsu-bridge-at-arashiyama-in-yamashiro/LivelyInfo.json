@@ -1,0 +1,44 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Togetsu Bridge at Arashiyama in Yamashiro Province",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Togetsu Bridge at Arashiyama in Yamashiro Province by Katsushika Hokusai (c. 1833/34). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Katsushika Hokusai",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/3652",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "river",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Togetsu Bridge at Arashiyama in Yamashiro Province",
+    "Artist": "Katsushika Hokusai",
+    "Date": "c. 1833/34",
+    "Id": "3652",
+    "Url": "https://www.artic.edu/artworks/3652",
+    "Image": "https://www.artic.edu/iiif/2/e5dfa01d-b460-73e4-9c40-112385fce56b/full/3000,/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Hokusai",
+    "Width": 3000,
+    "Height": 2033
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Shower Below the Summit",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Shower Below the Summit by Katsushika Hokusai (c. 1830/33). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Katsushika Hokusai",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/87008",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "rain",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Shower Below the Summit",
+    "Artist": "Katsushika Hokusai",
+    "Date": "c. 1830/33",
+    "Id": "87008",
+    "Url": "https://www.artic.edu/artworks/87008",
+    "Image": "https://www.artic.edu/iiif/2/bbb6d024-f931-2e2f-eb95-750991834b1c/full/!3000,3000/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "ukiyo-e landscape",
+    "Width": 3000,
+    "Height": 2077
+  }
+}

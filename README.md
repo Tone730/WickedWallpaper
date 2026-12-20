@@ -23,6 +23,12 @@ on first run.
   picture/video uploads auto-merge on GitHub and appear in the public gallery
   at [tone730.github.io/WickedWallpaper](https://tone730.github.io/WickedWallpaper/)
   (see [`docs/COMMUNITY.md`](docs/COMMUNITY.md)).
+- **Wallpaper scanner:** [`tools/wallpaper_scanner.py`](tools/wallpaper_scanner.py)
+  (and `scan-wallpapers.cmd`) automatically finds and adds real public-domain
+  art and CC0 photos from the Art Institute of Chicago, Wikimedia Commons and
+  Openverse. The gallery was seeded with 22 curated prints and photographs and
+  keeps growing every week via
+  [`.github/workflows/scanner.yml`](.github/workflows/scanner.yml).
 
 ## Download (no Visual Studio needed)
 
@@ -128,6 +134,25 @@ gallery is rebuilt and published at
 Custom HTML/Canvas folders are validated too and wait for a maintainer review.
 Step-by-step instructions (including how to download and extract existing
 wallpapers) are in [`docs/ADD_ANIME_WALLPAPERS.md`](docs/ADD_ANIME_WALLPAPERS.md).
+
+### Automatic wallpaper scanner
+
+The library also grows itself with real public-domain artwork and CC0 photos
+(no AI images): the gallery already includes 22 curated Hiroshige/Hokusai
+museum prints and photographs of Kyoto, Mount Fuji and aurora skies.
+
+```powershell
+scan-wallpapers.cmd
+# or:
+python tools\wallpaper_scanner.py auto --source all --count 3
+```
+
+The scheduled workflow `.github/workflows/scanner.yml` adds up to 3 new
+wallpapers every Monday and redeploys the gallery. Added folders record their
+museum/photo source in `LivelyInfo.json` and each gallery card links to the
+original artwork. See the scanner section of
+[`docs/ADD_ANIME_WALLPAPERS.md`](docs/ADD_ANIME_WALLPAPERS.md) for commands,
+sources and curation rules.
 
 ## Building from source
 

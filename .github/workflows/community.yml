@@ -22,8 +22,10 @@ on:
       - 'community-wallpapers/**'
       - 'tools/community.py'
       - 'tools/community_lib.py'
+      - 'tools/wallpaper_scanner.py'
       - 'docs/ADD_ANIME_WALLPAPERS.md'
       - '.github/workflows/community.yml'
+      - '.github/workflows/scanner.yml'
   workflow_dispatch:
 
 permissions:

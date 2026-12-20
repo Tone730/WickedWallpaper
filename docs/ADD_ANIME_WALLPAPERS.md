@@ -111,6 +111,62 @@ the app window.
 
 `docs/WALLPAPER_AUTHORING.md` explains the full Lively wallpaper format.
 
+## Grow the library automatically (wallpaper scanner)
+
+Wicked Wallpaper includes a scanner that finds **real, public-domain and CC0
+artwork** online (not AI-generated), downloads it, wraps it in the trusted
+wallpaper wrapper and adds it to the community gallery with a link back to
+the original source.
+
+Supported sources (free, no API key needed):
+
+| Source | What it finds | License |
+| --- | --- | --- |
+| `artic` | Art Institute of Chicago open-access collection: Hiroshige / Hokusai woodblock prints, landscapes | CC0-1.0 |
+| `commons` | Wikimedia Commons public-domain / CC0 photographs and prints (Kyoto temples, Mount Fuji, aurora, ...) | Public Domain / CC0-1.0 |
+| `openverse` | Openverse CC0 / Public Domain Mark images (optional, anonymous API rate-limits) | CC0-1.0 / Public Domain |
+
+The scanner filters out non-wallpaper shapes, low-resolution images, figure
+studies/interiors and weak matches, ranks scenic night/snow/moon/temple
+subjects highly, and remembers everything it has already added in
+`community-wallpapers/scanner-state.json` so every run finds something new.
+Added folders carry a `Source` block in `LivelyInfo.json` (provider, artist,
+date, original URL, license) and the public gallery card shows an
+**Original artwork** link.
+
+### Run it yourself
+
+```powershell
+python tools\wallpaper_scanner.py sources
+python tools\wallpaper_scanner.py scan --source artic --query Hiroshige
+python tools\wallpaper_scanner.py add --source artic --query "Hiroshige" --count 3
+python tools\wallpaper_scanner.py add --source commons --id 195974685
+python tools\wallpaper_scanner.py auto --source all --count 3
+```
+
+or simply double-click / run `scan-wallpapers.cmd` (adds up to 3 new
+wallpapers automatically). Add `--dry-run` to preview picks without
+downloading, or `--no-site` to skip rebuilding `_site`/`docs/COMMUNITY.md`.
+The scanner needs Python 3.10+ and Pillow (`pip install pillow`).
+
+### Automatic weekly growth
+
+`.github/workflows/scanner.yml` runs `auto --source all --count 3` every
+Monday at 06:23 UTC (and can be started by hand from the **Actions** tab with
+a custom `count` / `source`). It validates the new wallpapers, commits them
+with the updated scanner state and `docs/COMMUNITY.md`, and redeploys the
+gallery to [tone730.github.io/WickedWallpaper](https://tone730.github.io/WickedWallpaper/).
+The gallery was seeded with 22 curated real wallpapers (Hiroshige and Hokusai
+prints plus CC0 photos of Kyoto, Mount Fuji and an aurora).
+
+### Download a scanned wallpaper and add it to the app
+
+1. Open **https://tone730.github.io/WickedWallpaper/**.
+2. Click **Download .zip** on any wallpaper card (use **Original artwork** to
+   see the museum/photo source).
+3. In Wicked Wallpaper choose **Add Wallpaper -> Browse** and pick the
+   downloaded `.zip` - that's it. No extraction needed.
+
 ## Share a wallpaper with the whole community (auto-merge)
 
 The community collection lives in `community-wallpapers/` in the GitHub repo.

@@ -1,0 +1,45 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Twilight Moon at the Ryogoku Bridge",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Twilight Moon at the Ryogoku Bridge by Utagawa Hiroshige (c. 1831). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Utagawa Hiroshige",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/25417",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "moon",
+    "river",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Twilight Moon at the Ryogoku Bridge",
+    "Artist": "Utagawa Hiroshige",
+    "Date": "c. 1831",
+    "Id": "25417",
+    "Url": "https://www.artic.edu/artworks/25417",
+    "Image": "https://www.artic.edu/iiif/2/f4865c67-4277-dbca-7503-c0d45cf4b4e1/full/3000,/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Japan moon",
+    "Width": 3000,
+    "Height": 1851
+  }
+}

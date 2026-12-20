@@ -1,0 +1,44 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Mount Fuji from Lake Yamanaka",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Mount Fuji from Lake Yamanaka by Alpsdake (10 December 1994). Real public-domain artwork from Wikimedia Commons, shared under CC0-1.0.",
+  "Author": "Alpsdake",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Yamanaka_1994-12-10.jpg",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "mountain",
+    "river",
+    "japan",
+    "photograph",
+    "wikimedia"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Mount Fuji from Lake Yamanaka",
+    "Artist": "Alpsdake",
+    "Date": "10 December 1994",
+    "Id": "12206542",
+    "Url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Yamanaka_1994-12-10.jpg",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Mount_Fuji_from_Lake_Yamanaka_1994-12-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-id",
+    "Width": 1600,
+    "Height": 1024
+  }
+}

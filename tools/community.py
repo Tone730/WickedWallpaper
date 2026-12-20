@@ -184,19 +184,30 @@ def _card_html(entry: dict, repo: str, branch: str) -> str:
     tags = "".join(
         f'<button type="button" class="tag" data-tag="{e(tag)}">{e(tag)}</button>'
         for tag in entry["tags"])
+    src = entry.get("source") or {}
+    provider = str(src.get("Provider") or "")
+    origin = str(src.get("Url") or "")
+    date = str(src.get("Date") or "")
+    artist = str(src.get("Artist") or "")
     search = " ".join([entry["title"], entry["author"], entry["desc"],
+                       provider, artist, date,
                        " ".join(entry["tags"]), entry["slug"]]).lower()
     source_url = f"https://github.com/{repo}/tree/{branch}/community-wallpapers/{entry['slug']}"
+    by_extra = f" &middot; {e(provider)}" if provider else ""
+    origin_link = ""
+    if origin.startswith("https://"):
+        origin_link = (f'\n            <a class="btn" href="{e(origin)}" '
+                       f'rel="noopener noreferrer">Original artwork</a>')
     return f"""      <article class="card" data-search="{e(search)}">
         <img class="thumb" src="previews/{e(entry['slug'])}.png" alt="Preview of {e(entry['title'])}" loading="lazy">
         <div class="body">
           <h2 class="title">{e(entry['title'])}</h2>
-          <div class="by">by {e(entry['author'])} &middot; {e(entry['license'] or 'See source')}</div>
+          <div class="by">by {e(entry['author'])} &middot; {e(entry['license'] or 'See source')}{by_extra}</div>
           <p class="desc">{e(entry['desc'])}</p>
           <div class="tags">{tags}</div>
           <div class="actions">
             <a class="btn primary" href="packs/{e(entry['slug'])}.zip" download>Download .zip</a>
-            <a class="btn" href="{e(source_url)}">Source</a>
+            <a class="btn" href="{e(source_url)}">Source</a>{origin_link}
           </div>
         </div>
       </article>"""
@@ -255,19 +266,42 @@ def build_site(root: Path, out: Path, *, repo: str = DEFAULT_REPO,
             "",
         ]
         if entries:
-            lines += [
-                f"{len(entries)} community wallpaper(s):",
-                "",
-                "| Wallpaper | Author | License | Tags | Folder | Download |",
-                "| --- | --- | --- | --- | --- | --- |",
-            ]
+            has_source = any(e.get("source", {}).get("Provider") or e.get("source", {}).get("Url")
+                             for e in entries)
+            if has_source:
+                lines += [
+                    f"{len(entries)} community wallpaper(s):",
+                    "",
+                    "| Wallpaper | Author | License | Tags | Original source | Folder | Download |",
+                    "| --- | --- | --- | --- | --- | --- | --- |",
+                ]
+            else:
+                lines += [
+                    f"{len(entries)} community wallpaper(s):",
+                    "",
+                    "| Wallpaper | Author | License | Tags | Folder | Download |",
+                    "| --- | --- | --- | --- | --- | --- |",
+                ]
             for e in entries:
                 slug = e["slug"]
                 dl = f"{DEFAULT_SITE_URL}packs/{slug}.zip"
-                lines.append(
-                    f"| {_md_cell(e['title'])} | {_md_cell(e['author'])} | "
-                    f"{_md_cell(e['license'])} | {_md_cell(', '.join(e['tags']))} | "
-                    f"`community-wallpapers/{slug}` | [zip]({dl}) |")
+                if has_source:
+                    src = e.get("source") or {}
+                    origin = src.get("Url") or ""
+                    provider = src.get("Provider") or ""
+                    if origin:
+                        origin_cell = f"[{_md_cell(provider or 'Original')}]({origin})"
+                    else:
+                        origin_cell = _md_cell(provider or "-")
+                    lines.append(
+                        f"| {_md_cell(e['title'])} | {_md_cell(e['author'])} | "
+                        f"{_md_cell(e['license'])} | {_md_cell(', '.join(e['tags']))} | "
+                        f"{origin_cell} | `community-wallpapers/{slug}` | [zip]({dl}) |")
+                else:
+                    lines.append(
+                        f"| {_md_cell(e['title'])} | {_md_cell(e['author'])} | "
+                        f"{_md_cell(e['license'])} | {_md_cell(', '.join(e['tags']))} | "
+                        f"`community-wallpapers/{slug}` | [zip]({dl}) |")
         else:
             lines.append("No community wallpapers have been submitted yet.")
             lines.append("")

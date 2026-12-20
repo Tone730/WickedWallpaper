@@ -1,0 +1,46 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Snow at Benzaiten Shrine in Inokashira Pond",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Snow at Benzaiten Shrine in Inokashira Pond by Utagawa Hiroshige (c. 1844/45). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Utagawa Hiroshige",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/19040",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "snow",
+    "river",
+    "shrine",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Snow at Benzaiten Shrine in Inokashira Pond",
+    "Artist": "Utagawa Hiroshige",
+    "Date": "c. 1844/45",
+    "Id": "19040",
+    "Url": "https://www.artic.edu/artworks/19040",
+    "Image": "https://www.artic.edu/iiif/2/880f5bf5-4675-c0aa-2e39-1eec70e6c9df/full/3000,/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Japanese woodblock print landscape",
+    "Width": 3000,
+    "Height": 1927
+  }
+}

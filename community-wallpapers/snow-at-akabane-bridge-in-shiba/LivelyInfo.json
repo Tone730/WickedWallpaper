@@ -1,0 +1,45 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Snow at Akabane Bridge in Shiba",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Snow at Akabane Bridge in Shiba by Utagawa Hiroshige (c. 1843/47). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Utagawa Hiroshige",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/10932",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "snow",
+    "river",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Snow at Akabane Bridge in Shiba",
+    "Artist": "Utagawa Hiroshige",
+    "Date": "c. 1843/47",
+    "Id": "10932",
+    "Url": "https://www.artic.edu/artworks/10932",
+    "Image": "https://www.artic.edu/iiif/2/66ebff3a-12b4-763f-8f56-167301b59360/full/3000,/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Japan snow",
+    "Width": 3000,
+    "Height": 2000
+  }
+}

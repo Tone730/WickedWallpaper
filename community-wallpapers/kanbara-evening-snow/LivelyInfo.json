@@ -1,0 +1,46 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Kanbara: Evening Snow",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Kanbara: Evening Snow by Utagawa Hiroshige (c. 1833/34). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Utagawa Hiroshige",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/25613",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "snow",
+    "night",
+    "sunset",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Kanbara: Evening Snow",
+    "Artist": "Utagawa Hiroshige",
+    "Date": "c. 1833/34",
+    "Id": "25613",
+    "Url": "https://www.artic.edu/artworks/25613",
+    "Image": "https://www.artic.edu/iiif/2/c287562e-816e-096c-022a-b05199ba4b8f/full/!3000,3000/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Hiroshige",
+    "Width": 3000,
+    "Height": 1947
+  }
+}

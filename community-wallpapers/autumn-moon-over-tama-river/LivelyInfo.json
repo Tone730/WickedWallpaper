@@ -1,0 +1,46 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Autumn Moon over Tama River",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Autumn Moon over Tama River by Utagawa Hiroshige (c. 1837/38). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Utagawa Hiroshige",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/47805",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "moon",
+    "river",
+    "autumn",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Autumn Moon over Tama River",
+    "Artist": "Utagawa Hiroshige",
+    "Date": "c. 1837/38",
+    "Id": "47805",
+    "Url": "https://www.artic.edu/artworks/47805",
+    "Image": "https://www.artic.edu/iiif/2/317b9f37-3951-0de9-e391-32c21ec47afb/full/!3000,3000/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Hiroshige",
+    "Width": 3000,
+    "Height": 1911
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Fuji from Ommayagashi with Twilight over Ryogoku Bridge",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Fuji from Ommayagashi with Twilight over Ryogoku Bridge by Katsushika Hokusai (c. 1830/33). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Katsushika Hokusai",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/24696",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "moon",
+    "mountain",
+    "river",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Fuji from Ommayagashi with Twilight over Ryogoku Bridge",
+    "Artist": "Katsushika Hokusai",
+    "Date": "c. 1830/33",
+    "Id": "24696",
+    "Url": "https://www.artic.edu/artworks/24696",
+    "Image": "https://www.artic.edu/iiif/2/c2a13a9d-dbce-4e8f-2d6a-8bc3f1a1328b/full/!3000,3000/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Hokusai",
+    "Width": 3000,
+    "Height": 2048
+  }
+}

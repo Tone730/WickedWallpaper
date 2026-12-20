@@ -14,10 +14,30 @@ community-wallpapers/
     media.png            (only for wrapped pictures/videos, optional)
 ```
 
-Do not put files directly in this folder (this README is the only exception).
+Do not put wallpaper files directly in this folder. `README.md` and
+`scanner-state.json` (bookkeeping for the automatic wallpaper scanner) are
+the only files at this level.
+
 The public gallery is built from these folders and deployed to:
 
 https://tone730.github.io/WickedWallpaper/
+
+## Automatic scanner (real public-domain art)
+
+The collection is grown automatically by `tools/wallpaper_scanner.py`:
+
+```powershell
+python tools/community.py validate
+python tools/wallpaper_scanner.py auto --source all --count 3
+python tools/wallpaper_scanner.py add --source commons --id 195974685
+python tools/wallpaper_scanner.py refresh-site
+```
+
+The weekly `.github/workflows/scanner.yml` action adds real museum prints (Art
+Institute of Chicago, CC0) and public-domain/CC0 photos (Wikimedia Commons,
+Openverse), validates them, updates `scanner-state.json` and `docs/COMMUNITY.md`,
+then redeploys the gallery. Scanned wallpapers carry a `Source` block in
+`LivelyInfo.json` with the original artwork URL and license.
 
 ## Add a picture or video (auto-merged)
 
