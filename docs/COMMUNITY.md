@@ -5,9 +5,11 @@ the community workflow refreshes this file after each accepted submission.
 
 Public gallery: https://tone730.github.io/WickedWallpaper/
 
-No community wallpapers have been submitted yet.
+1 community wallpaper(s):
 
-Want yours here? See `docs/ADD_ANIME_WALLPAPERS.md`.
+| Wallpaper | Author | License | Tags | Folder | Download |
+| --- | --- | --- | --- | --- | --- |
+| Test Community Upload | Tone730 | CC0-1.0 | test, community | `community-wallpapers/test-community-upload` | [zip](https://tone730.github.io/WickedWallpaper/packs/test-community-upload.zip) |
 
 Want yours here? See `docs/ADD_ANIME_WALLPAPERS.md`.
 Pictures and videos submitted with `python tools/community.py submit` are
