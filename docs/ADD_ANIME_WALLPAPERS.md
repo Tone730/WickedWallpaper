@@ -206,14 +206,25 @@ The workflow uses the built-in `GITHUB_TOKEN`. For it to work the repo needs:
    permissions" (or at least allow the workflow's explicit `contents: write`,
    `pull-requests: write`, `pages: write`, `id-token: write`).
 2. **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**
-   (the workflow also tries to enable this automatically with
-   `configure-pages`).
-3. **Settings -> General -> Pull Requests -> Allow auto-merge** is optional:
+   (already enabled on Tone730/WickedWallpaper; the workflow also tries to
+   enable this automatically with `configure-pages`).
+3. **Settings -> Actions -> Policies**: public repositories block the
+   `pull_request_target` event by default. Add an active repository Actions
+   policy named "Community wallpaper submissions" with workflow path
+   `.github/workflows/community.yml` and allowed events
+   `pull_request_target`, `push`, `workflow_dispatch`. This is already
+   configured on Tone730/WickedWallpaper. The PR checkout step sets
+   `allow-unsafe-pr-checkout: true` because it only checks out PR files into a
+   separate `pr/` folder as data; no PR code or script is ever executed.
+4. **Settings -> General -> Pull Requests -> Allow auto-merge** is optional:
    the workflow merges validated picture/video PRs directly after its own
-   check passes, so it works even when that checkbox is off.
-4. No branch protection rule is required; if you add one later, make sure the
+   check passes, so it works even when that checkbox is off (it is enabled on
+   Tone730/WickedWallpaper).
+5. No branch protection rule is required; if you add one later, make sure the
    `community` workflow job is allowed to merge (or keep the default branch
-   unprotected for `changes` from this workflow).
+   unprotected for changes from this workflow).
+6. Pull requests from forks by first-time contributors may need a maintainer
+   to approve the workflow run once on the PR page before the check can run.
 
 If the gallery URL says 404, open the **Actions** tab, run **Community
 wallpapers (validate, auto-merge, publish)** once with **Run workflow**, and

@@ -19,6 +19,10 @@
 - Docs: `docs/ADD_ANIME_WALLPAPERS.md` (download/extract/add your own/share),
   `docs/COMMUNITY.md` (auto-generated community index),
   `community-wallpapers/README.md`.
+- Repo setup: enabled GitHub Pages (Actions source), auto-merge, and a
+  repository Actions policy allowing `pull_request_target` for the community
+  workflow on public repos; PR checkout is data-only and guarded with
+  `allow-unsafe-pr-checkout: true`.
 - Build fix: `tools/build_bundle.ps1` trims quotes/whitespace/trailing
   slashes from `-OutDir`, and `Lively.csproj` passes trimmed output paths to
   all pack targets plus a new `BuildWallpaperPack9` target.
