@@ -101,15 +101,19 @@ SITE_TEMPLATE = """<!doctype html>
     input[type=search] { flex: 1 1 280px; max-width: 460px; padding: 11px 14px; border-radius: 12px;
       border: 1px solid var(--line); background: #0a0f20; color: var(--text); font: inherit; }
     input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    select { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: #0a0f20; color: var(--text); font: inherit; }
+    select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
     .count { color: var(--muted); font-size: 13px; }
     .btn { display: inline-block; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line);
-      background: #101731; color: var(--text); text-decoration: none; font-size: 13px; }
+      background: #101731; color: var(--text); text-decoration: none; font-size: 13px; cursor: pointer; }
     .btn.primary { background: linear-gradient(135deg, var(--accent), #4f46e5); border-color: transparent; }
     main { max-width: 1180px; margin: 0 auto; padding: 8px 22px 60px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
     .card { background: linear-gradient(180deg, #101731, #0a0f20); border: 1px solid var(--line);
       border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+    .card.pick { outline: 3px solid var(--accent2); outline-offset: 3px; }
     .thumb { aspect-ratio: 16 / 9; background: #05060c; display: block; width: 100%; object-fit: cover; }
     .body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .title { margin: 0; font-size: 18px; }
@@ -129,11 +133,15 @@ SITE_TEMPLATE = """<!doctype html>
 <body>
   <header>
     <h1>Wicked Wallpaper - Community Gallery</h1>
-    <p class="sub">Original wallpapers shared by the Wicked Wallpaper community. Download a
-      <code>.zip</code> and add it in the app with <b>Add Wallpaper -&gt; Browse</b>.
+    <p class="sub">Original wallpapers shared by the Wicked Wallpaper community, plus real
+      public-domain artwork and CC0 photographs found by the wallpaper scanner. Download a
+      <code>.zip</code> and add it in the app with <b>Add Wallpaper -&gt; Browse</b>, or pull a whole
+      batch straight into your library with <code>python tools/get_wallpapers.py get --all --install</code>.
       Want yours here? Submit a picture, video or wallpaper folder - validated uploads merge automatically.</p>
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search title, author, tag..." aria-label="Search community wallpapers">
+      <select id="source" aria-label="Filter by source">__SOURCE_OPTIONS__</select>
+      <button id="random" type="button" class="btn">Random wallpaper</button>
       <span class="count" id="count">__COUNT__ wallpaper(s)</span>
       <a class="btn" href="__REPO_URL__">GitHub repository</a>
     </div>
@@ -153,22 +161,42 @@ __CARDS__
   <script>
   (() => {
     const input = document.getElementById('search');
+    const source = document.getElementById('source');
+    const random = document.getElementById('random');
     const cards = Array.from(document.querySelectorAll('.card'));
     const count = document.getElementById('count');
-    function apply(query) {
-      const q = (query || '').trim().toLowerCase();
+    function visibleCards() {
+      return cards.filter(card => !card.classList.contains('hidden'));
+    }
+    function apply() {
+      const q = (input.value || '').trim().toLowerCase();
+      const provider = source ? source.value : '';
       let shown = 0;
       for (const card of cards) {
-        const match = !q || card.dataset.search.includes(q);
+        const match = (!q || card.dataset.search.includes(q)) &&
+          (!provider || card.dataset.provider === provider);
         card.classList.toggle('hidden', !match);
         if (match) shown++;
       }
       count.textContent = shown + ' wallpaper' + (shown === 1 ? '' : 's') +
         (shown === cards.length ? '' : ' (of ' + cards.length + ')');
     }
-    input.addEventListener('input', () => apply(input.value));
+    input.addEventListener('input', apply);
+    if (source) source.addEventListener('change', apply);
     document.querySelectorAll('.tag').forEach(tag => {
-      tag.addEventListener('click', () => { input.value = tag.dataset.tag || tag.textContent; apply(input.value); });
+      tag.addEventListener('click', () => {
+        if (source) source.value = '';
+        input.value = tag.dataset.tag || tag.textContent;
+        apply();
+      });
+    });
+    if (random) random.addEventListener('click', () => {
+      const shown = visibleCards();
+      if (!shown.length) return;
+      cards.forEach(card => card.classList.remove('pick'));
+      const pick = shown[Math.floor(Math.random() * shown.length)];
+      pick.classList.add('pick');
+      pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   })();
   </script>
@@ -198,7 +226,7 @@ def _card_html(entry: dict, repo: str, branch: str) -> str:
     if origin.startswith("https://"):
         origin_link = (f'\n            <a class="btn" href="{e(origin)}" '
                        f'rel="noopener noreferrer">Original artwork</a>')
-    return f"""      <article class="card" data-search="{e(search)}">
+    return f"""      <article class="card" data-search="{e(search)}" data-provider="{e(provider)}">
         <img class="thumb" src="previews/{e(entry['slug'])}.png" alt="Preview of {e(entry['title'])}" loading="lazy">
         <div class="body">
           <h2 class="title">{e(entry['title'])}</h2>
@@ -241,9 +269,13 @@ def build_site(root: Path, out: Path, *, repo: str = DEFAULT_REPO,
         entries.append(entry)
 
     cards = "\n".join(_card_html(e, repo, branch) for e in entries) or EMPTY_CARDS
+    providers = sorted({str((e.get("source") or {}).get("Provider") or "") for e in entries} - {""})
+    options = '<option value="">All sources</option>' + "".join(
+        f'<option value="{lib.escape(p)}">{lib.escape(p)}</option>' for p in providers)
     repo_url = f"https://github.com/{repo}"
     html_text = (SITE_TEMPLATE
                  .replace("__CARDS__", cards)
+                 .replace("__SOURCE_OPTIONS__", options)
                  .replace("__COUNT__", f"{len(entries)} wallpaper" + ("" if len(entries) == 1 else "s"))
                  .replace("__REPO_URL__", repo_url)
                  .replace("__BRANCH__", branch))

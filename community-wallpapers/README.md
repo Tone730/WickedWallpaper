@@ -22,6 +22,10 @@ The public gallery is built from these folders and deployed to:
 
 https://tone730.github.io/WickedWallpaper/
 
+The gallery has search, a source filter (museum / photo collection), a
+**Random wallpaper** button, `.zip` downloads and links to each artwork's
+original source.
+
 ## Automatic scanner (real public-domain art)
 
 The collection is grown automatically by `tools/wallpaper_scanner.py`:

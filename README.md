@@ -29,6 +29,11 @@ on first run.
   Openverse. The gallery was seeded with 22 curated prints and photographs and
   keeps growing every week via
   [`.github/workflows/scanner.yml`](.github/workflows/scanner.yml).
+- **Gallery downloader:** [`tools/get_wallpapers.py`](tools/get_wallpapers.py)
+  (and `download-wallpapers.cmd`) lists, searches and downloads gallery
+  wallpapers as `.zip`, and with `--install` drops them straight into the app
+  library. The gallery page also has a source filter and a random wallpaper
+  button.
 
 ## Download (no Visual Studio needed)
 
@@ -153,6 +158,24 @@ museum/photo source in `LivelyInfo.json` and each gallery card links to the
 original artwork. See the scanner section of
 [`docs/ADD_ANIME_WALLPAPERS.md`](docs/ADD_ANIME_WALLPAPERS.md) for commands,
 sources and curation rules.
+
+### Download wallpapers into your library
+
+The gallery at [tone730.github.io/WickedWallpaper](https://tone730.github.io/WickedWallpaper/)
+now has a source filter (museum / photo collection) and a **Random wallpaper**
+button. To pull a batch into the app in one command:
+
+```powershell
+download-wallpapers.cmd list
+download-wallpapers.cmd get --search "snow" --limit 5 --install
+download-wallpapers.cmd get --all --install
+# or:
+python tools\get_wallpapers.py get --provider "Wikimedia Commons" --install
+```
+
+`--install` validates each wallpaper and copies it to
+`%LOCALAPPDATA%\Wicked Wallpaper\Library\wallpapers\<slug>`; zips are also kept
+in `Downloads\WickedWallpapers`. Use `--replace` to reinstall existing ones.
 
 ## Building from source
 

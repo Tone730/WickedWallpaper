@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Gallery downloader: `tools/get_wallpapers.py` + `download-wallpapers.cmd`
+  list/search the gallery catalog, download `.zip` downloads, validate and
+  install wallpapers straight into `%LOCALAPPDATA%\Wicked Wallpaper\Library\wallpapers`
+  (`--install`), with `--all`, `--slug`, `--search`, `--tag`, `--provider`,
+  `--limit`, `--extract`, `--replace`, `--dry-run` and `--offline` options.
+- Community gallery: source/provider filter dropdown and a **Random wallpaper**
+  button that jumps to a random visible pick. Tests in
+  `tests/test_get_wallpapers.py`; full suite 91 passed, 7 subtests passed.
 - Wallpaper scanner: `tools/wallpaper_scanner.py` + `scan-wallpapers.cmd`
   find and add real public-domain / CC0 wallpapers from the Art Institute of
   Chicago (Hiroshige/Hokusai prints), Wikimedia Commons and Openverse with

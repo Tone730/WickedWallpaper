@@ -163,9 +163,38 @@ prints plus CC0 photos of Kyoto, Mount Fuji and an aurora).
 
 1. Open **https://tone730.github.io/WickedWallpaper/**.
 2. Click **Download .zip** on any wallpaper card (use **Original artwork** to
-   see the museum/photo source).
+   see the museum/photo source). Use the **All sources** dropdown to filter by
+   museum or photo collection and **Random wallpaper** to pick one for you.
 3. In Wicked Wallpaper choose **Add Wallpaper -> Browse** and pick the
    downloaded `.zip` - that's it. No extraction needed.
+
+If you prefer to extract it yourself, the `.zip` contains one folder
+(`<slug>/` with `index.html`, `app.js`, `LivelyInfo.json`,
+`LivelyProperties.json`, `preview.png` and the picture). Unzip it anywhere and
+pick the folder's `index.html` (or the folder) with **Add Wallpaper -> Browse**.
+
+### Pull wallpapers straight into your library (one command)
+
+`tools/get_wallpapers.py` (or `download-wallpapers.cmd`) downloads from the
+public gallery and can install directly into the app library:
+
+```powershell
+python tools\get_wallpapers.py list
+python tools\get_wallpapers.py list --search snow
+python tools\get_wallpapers.py get --slug kanbara-evening-snow --install
+python tools\get_wallpapers.py get --search "Hiroshige" --limit 5 --install
+python tools\get_wallpapers.py get --provider "Wikimedia Commons" --install
+python tools\get_wallpapers.py get --all --install
+```
+
+- `.zip` files are saved to `Downloads\WickedWallpapers` (override with
+  `--out`), and `--extract` also unpacks them there.
+- `--install` validates each wallpaper and copies it into
+  `%LOCALAPPDATA%\Wicked Wallpaper\Library\wallpapers\<slug>` (override with
+  `--library`). Restart the app or refresh the library to see them.
+- Existing installed wallpapers are skipped unless you add `--replace`.
+- Add `--offline` to use the local `community-wallpapers/` folder instead of
+  the online gallery; `--dry-run` shows what would be downloaded.
 
 ## Share a wallpaper with the whole community (auto-merge)
 
