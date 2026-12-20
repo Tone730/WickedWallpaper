@@ -1,0 +1,26 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Moon Rabbit Garden",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original anime-style moonlit garden: a huge full moon hangs over a koi pond, wisteria sways and rabbits rest on the hill, with koto-like plucks, crickets and water drops.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "anime",
+    "moon",
+    "rabbit",
+    "garden",
+    "wisteria",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}

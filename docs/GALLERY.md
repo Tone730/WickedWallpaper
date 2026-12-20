@@ -55,4 +55,15 @@ Every bundled wallpaper, generated from the shipped sources by `tools/gallery_in
 - **Space Station** (`space-station`) · ambient sound — Original scene: a ring station orbiting a blue planet, shuttles docking and stars beyond, with optional synthwave ambience. Built for Wicked Wallpaper. Tags: wicked, space, station, planet, sound.
 - **Winter Village** (`winter-village`) · ambient sound — Original scene: a cozy snow-covered village at dusk, warm windows, falling snow and a frozen pond, with optional chime ambience. Built for Wicked Wallpaper. Tags: wicked, winter, village, snow, sound.
 
-**41 bundled wallpapers/layers** plus packs 1-2 (6 originals) = 47 total.
+## Pack 9 — Anime Nights (8)
+
+- **Firefly River** (`firefly-river`) · ambient sound — Original anime-style starry river: lantern boats drift between fireflies under a milky way, with gentle water, glassy chimes and a warm night pad. Tags: wicked, anime, fireflies, river, boats, stars, sound, animated.
+- **Kitsune Path** (`kitsune-path`) · ambient sound — Original anime-style spirit forest: torii gates lead through blue foxfire and mist toward a watching fox spirit, with a breathy flute melody, chimes and night air. Tags: wicked, anime, kitsune, fox, torii, forest, sound, animated.
+- **Lantern Festival** (`lantern-festival`) · ambient sound — Original anime-style summer festival: glowing paper lanterns sway over a wet street, stalls glow warm and fireworks bloom overhead, with synthesized festival drums and chimes. Tags: wicked, anime, festival, lanterns, fireworks, night, sound, animated.
+- **Moon Rabbit Garden** (`moon-rabbit-garden`) · ambient sound — Original anime-style moonlit garden: a huge full moon hangs over a koi pond, wisteria sways and rabbits rest on the hill, with koto-like plucks, crickets and water drops. Tags: wicked, anime, moon, rabbit, garden, wisteria, sound, animated.
+- **Rainy Ramen** (`rainy-ramen`) · ambient sound — Original anime-style rainy night: a cozy ramen stall steams under a red awning while neon signs shimmer in puddles, with synthesized rain and warm lo-fi chords. Tags: wicked, anime, ramen, rain, neon, cozy, sound, animated.
+- **Seaside Train** (`seaside-train`) · ambient sound — Original anime-style coastal railway at golden hour: a little train rolls along the cliff above a glittering sea, with ocean swells, soft piano and train rhythm. Tags: wicked, anime, train, ocean, sunset, coastal, sound, animated.
+- **Snowy Onsen** (`snowy-onsen`) · ambient sound — Original anime-style winter hot spring: snow drifts over a steaming turquoise pool, red bridge and glowing stone lanterns, with warm water, winter wind and a soft bell. Tags: wicked, anime, onsen, snow, winter, hot spring, sound, animated.
+- **Starlit Library** (`starlit-library`) · ambient sound — Original anime-style cozy library: rain taps on a tall arched window while books float past candlelight, with soft rain, mellow piano and paper whispers. Tags: wicked, anime, library, books, rain, cozy, sound, animated.
+
+**49 bundled wallpapers/layers** plus packs 1-2 (6 originals) = 55 total.

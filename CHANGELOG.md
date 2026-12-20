@@ -3,6 +3,25 @@
 ## Unreleased
 
 ### Added
+- Wallpaper pack 9 - Anime Nights (8 new, 55 bundled total): Lantern
+  Festival, Moon Rabbit Garden, Rainy Ramen, Seaside Train, Kitsune Path,
+  Starlit Library, Firefly River and Snowy Onsen. Original self-contained
+  HTML/Canvas scenes with synthesized WebAudio ambience, off by default,
+  packaged as `Bundle/wallpapers/9.zip` from `wallpapers9-src/`.
+- Community wallpapers: `community-wallpapers/` folder, validator, trusted
+  picture/video wrapper (Fit/Zoom/Pan/Rotate, never loses the picture
+  off-screen), `tools/community.py` (`wrap`, `submit`, `validate`,
+  `build-site`, `check-pr`), `upload-wallpaper.cmd`, public gallery site
+  with searchable previews and downloadable zips, and
+  `.github/workflows/community.yml` which validates pull requests, auto-
+  merges trusted picture/video uploads, and publishes the gallery to GitHub
+  Pages. Custom-code submissions get the `needs-review` label.
+- Docs: `docs/ADD_ANIME_WALLPAPERS.md` (download/extract/add your own/share),
+  `docs/COMMUNITY.md` (auto-generated community index),
+  `community-wallpapers/README.md`.
+- Build fix: `tools/build_bundle.ps1` trims quotes/whitespace/trailing
+  slashes from `-OutDir`, and `Lively.csproj` passes trimmed output paths to
+  all pack targets plus a new `BuildWallpaperPack9` target.
 - No-Visual-Studio distribution: GitHub Actions build workflow
   (docs/github-workflow-build.yml) compiles the Windows app on GitHub
   and uploads a ready-to-run zip; tags publish it as a Release download.

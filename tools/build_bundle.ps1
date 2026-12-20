@@ -19,6 +19,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$OutDir = "$OutDir".Trim().Trim('"').TrimEnd('\', '/')
 $root = Split-Path -Parent $PSScriptRoot
 $src = Join-Path $root $SrcDir
 $bundleDir = Join-Path $root "src\Lively\Lively\Bundle\wallpapers"

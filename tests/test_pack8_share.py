@@ -30,7 +30,7 @@ class Pack8Tests(unittest.TestCase):
     def test_pack8_target_and_gallery(self):
         self.assertIn("BuildWallpaperPack8", read("src/Lively/Lively/Lively.csproj"))
         gallery = read("docs/GALLERY.md")
-        for title in ("Winter Village", "Code Waterfall", "47 total"):
+        for title in ("Winter Village", "Code Waterfall", "55 total"):
             self.assertIn(title, gallery)
 
 

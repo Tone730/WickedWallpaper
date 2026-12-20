@@ -1,0 +1,26 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Snowy Onsen",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original anime-style winter hot spring: snow drifts over a steaming turquoise pool, red bridge and glowing stone lanterns, with warm water, winter wind and a soft bell.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "anime",
+    "onsen",
+    "snow",
+    "winter",
+    "hot spring",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}

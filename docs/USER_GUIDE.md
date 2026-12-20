@@ -77,6 +77,7 @@ Tokens are never included.
 
 ## Playlist rotation
 
+
 Tray menu **Playlist Rotation**: flip **Rotate wallpapers** on (off by
 default), pick every 5/15/30/60 minutes, shuffle on/off, or **Next
 wallpaper now**. CLI: `--playlist true`, `--playlist-interval 45`,
@@ -98,3 +99,25 @@ Customize (video wallpapers): **Fit preset** for one-tap framing,
 **Auto-fit correction** keeps Auto filling the full screen with no bars
 on any screen shape, **Overscan %** pushes black borders off-screen,
 plus zoom/pan/align/crop/rotate, sharpen and scaling quality sliders.
+
+## Pack 9 anime sound wallpapers, downloads and community uploads
+
+Pack 9 - Anime Nights adds 8 original anime-style sound wallpapers
+(Lantern Festival, Moon Rabbit Garden, Rainy Ramen, Seaside Train,
+Kitsune Path, Starlit Library, Firefly River, Snowy Onsen). Open a
+wallpaper's Customize panel and turn on **Ambient sound** to hear its
+synthesized ambience; it is off by default.
+
+- Download/extract a wallpaper: right-click it in the library and choose
+  **Export** (saves a `.zip`) or **Open file location**. Bundle zips are in
+  `src/Lively/Lively/Bundle/wallpapers/` (`9.zip` is pack 9) and installed
+  copies are in `%LOCALAPPDATA%\Wicked Wallpaper\Library\wallpapers\`.
+- Add your own picture or video: drag it into the app, or run
+  `python tools\community.py wrap my-picture.png --title "My Scene" --author "Me"`
+  and use **Add Wallpaper -> Browse** on the generated folder.
+- Share with everyone: run
+  `python tools\community.py submit my-picture.png --title "My Scene" --author "Me"`
+  (or drag the picture onto `upload-wallpaper.cmd`). It opens a GitHub pull
+  request; validated picture/video uploads auto-merge and appear in the
+  public gallery at https://tone730.github.io/WickedWallpaper/.
+- Full walkthrough: [ADD_ANIME_WALLPAPERS.md](ADD_ANIME_WALLPAPERS.md).

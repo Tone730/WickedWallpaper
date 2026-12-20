@@ -1,0 +1,26 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Lantern Festival",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original anime-style summer festival: glowing paper lanterns sway over a wet street, stalls glow warm and fireworks bloom overhead, with synthesized festival drums and chimes.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "anime",
+    "festival",
+    "lanterns",
+    "fireworks",
+    "night",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}

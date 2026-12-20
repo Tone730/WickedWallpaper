@@ -92,3 +92,14 @@ python -m unittest discover -s tests   # tooling tests
 ```
 
 Then update the wallpaper table in `README.md` and `CHANGELOG.md`.
+
+## Sharing with the community
+
+To share a picture, video or finished wallpaper folder with everyone, put it
+in `community-wallpapers/<slug>/` with `tools/community.py submit` - see
+[`ADD_ANIME_WALLPAPERS.md`](ADD_ANIME_WALLPAPERS.md). Pictures and videos are
+wrapped by the trusted helper and auto-merged after validation; custom code
+folders wait for maintainer review. Community wallpapers follow the same
+self-contained, original, CC0-friendly rules as bundled packs, must keep
+`ambientSound` default `false`, and are limited to 25 MB per media file
+(40 MB per folder).

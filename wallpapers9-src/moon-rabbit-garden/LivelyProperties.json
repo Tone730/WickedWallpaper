@@ -1,0 +1,46 @@
+{
+  "moonGlow": {
+    "text": "Moon glow",
+    "type": "slider",
+    "value": 85,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "rabbits": {
+    "text": "Moon rabbits",
+    "type": "checkbox",
+    "value": true
+  },
+  "ripples": {
+    "text": "Pond ripples",
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Violet Moon",
+      "Sakura Dusk",
+      "Emerald Night"
+    ]
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

@@ -34,16 +34,19 @@ class BuildBundleTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_build_writes_numbered_zip_with_backslash_entries(self):
+    def test_build_writes_numbered_zip_with_wallpaper_entries(self):
         make_wallpaper(self.src, "alpha")
         make_wallpaper(self.src, "beta")
         out, problems = build_bundle.build(3, src=self.src, bundle_dir=self.bundles)
         self.assertEqual(problems, [])
         self.assertEqual(out.name, "3.zip")
         with zipfile.ZipFile(out) as zf:
-            names = zf.namelist()
-        self.assertIn("alpha\\index.html", names)
-        self.assertIn("beta\\LivelyInfo.json", names)
+            # Zip entry names may use "/" (zip standard, and what Python 3.15
+            # normalizes to) or "\" (older Windows-style bundles); both work
+            # with Lively's extractor.
+            names = [info.filename.replace("\\", "/") for info in zf.infolist()]
+        self.assertIn("alpha/index.html", names)
+        self.assertIn("beta/LivelyInfo.json", names)
         self.assertEqual(len(names), 10)
 
     def test_next_number_skips_existing(self):
@@ -84,4 +87,6 @@ class B64PreviewTests(unittest.TestCase):
             out, problems = build_bundle.build(3, src=src, bundle_dir=bundles)
             self.assertEqual(problems, [])
             with zipfile.ZipFile(out) as zf:
-                self.assertEqual(zf.read("alpha\\preview.png"), png)
+                entry = next(info for info in zf.infolist()
+                             if info.filename.replace("\\", "/") == "alpha/preview.png")
+                self.assertEqual(zf.open(entry).read(), png)

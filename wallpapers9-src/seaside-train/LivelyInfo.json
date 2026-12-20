@@ -1,0 +1,26 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Seaside Train",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original anime-style coastal railway at golden hour: a little train rolls along the cliff above a glittering sea, with ocean swells, soft piano and train rhythm.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "anime",
+    "train",
+    "ocean",
+    "sunset",
+    "coastal",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "snow": {
+    "text": "Snowfall",
+    "type": "slider",
+    "value": 70,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "steam": {
+    "text": "Steam",
+    "type": "slider",
+    "value": 65,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "lanternGlow": {
+    "text": "Lantern glow",
+    "type": "slider",
+    "value": 75,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Winter Blue",
+      "Ruby Snow",
+      "Aurora Teal"
+    ]
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 38,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

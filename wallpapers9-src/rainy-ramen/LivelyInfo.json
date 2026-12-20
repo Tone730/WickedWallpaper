@@ -1,0 +1,26 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Rainy Ramen",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original anime-style rainy night: a cozy ramen stall steams under a red awning while neon signs shimmer in puddles, with synthesized rain and warm lo-fi chords.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "anime",
+    "ramen",
+    "rain",
+    "neon",
+    "cozy",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}

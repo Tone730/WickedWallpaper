@@ -10,10 +10,19 @@ on first run.
 - **License:** GPL-3.0. This is a derivative work of Lively Wallpaper; see
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for attribution and
   redistribution duties.
-- **Bundled content:** 30 original, procedurally rendered HTML wallpapers plus the Wicked Desktop Suite under
+- **Bundled content:** 55 original, procedurally rendered HTML wallpapers and
+  desktop layers across packs 1-9 plus the Wicked Desktop Suite under
   [`src/Lively/Lively/Bundle/wallpapers/`](src/Lively/Lively/Bundle/wallpapers/), released CC0-1.0.
-  Pack 3 sources live in [`wallpapers-src/`](wallpapers-src/); see
-  [`docs/WALLPAPER_AUTHORING.md`](docs/WALLPAPER_AUTHORING.md) to make your own.
+  Pack 3 sources live in [`wallpapers-src/`](wallpapers-src/), pack 9 anime
+  sound wallpapers in [`wallpapers9-src/`](wallpapers9-src/). See
+  [`docs/ADD_ANIME_WALLPAPERS.md`](docs/ADD_ANIME_WALLPAPERS.md) to download,
+  extract or add your own, and [`docs/WALLPAPER_AUTHORING.md`](docs/WALLPAPER_AUTHORING.md)
+  for the format.
+- **Community wallpapers:** share pictures, videos or full custom wallpapers
+  through [`community-wallpapers/`](community-wallpapers/README.md); validated
+  picture/video uploads auto-merge on GitHub and appear in the public gallery
+  at [tone730.github.io/WickedWallpaper](https://tone730.github.io/WickedWallpaper/)
+  (see [`docs/COMMUNITY.md`](docs/COMMUNITY.md)).
 
 ## Download (no Visual Studio needed)
 
@@ -79,6 +88,23 @@ See [docs/DESKTOP_SUITE.md](docs/DESKTOP_SUITE.md) for controls, the
 safety design (never hooks Explorer or the real taskbar), research notes
 and the native-overlay roadmap.
 
+### Pack 9 - Anime Nights (8 sound wallpapers)
+
+| Wallpaper | Scene | Customize options |
+| --- | --- | --- |
+| Lantern Festival | Paper lanterns over a night canal | Speed, palette, lanterns, ambient sound (off by default) |
+| Moon Rabbit Garden | Moonlit garden, rabbit, floating petals | Speed, palette, petals, ambient sound (off by default) |
+| Rainy Ramen | Steaming ramen stall in rain | Speed, palette, rain, ambient sound (off by default) |
+| Seaside Train | Coastal train at sunset | Speed, palette, waves, ambient sound (off by default) |
+| Kitsune Path | Torii path with foxfire wisps | Speed, palette, foxfire, ambient sound (off by default) |
+| Starlit Library | Cozy library, rain on window, floating books | Speed, palette, candles, ambient sound (off by default) |
+| Firefly River | Fireflies and lotus lanterns on a dusk river | Speed, palette, fireflies, ambient sound (off by default) |
+| Snowy Onsen | Snowy hot spring, red bridge, stone lanterns | Speed, palette, snowfall, ambient sound (off by default) |
+
+Every pack 9 scene is an original self-contained HTML/Canvas wallpaper with
+synthesized WebAudio ambience (no audio files). Sound is off until you enable
+**Ambient sound** in Customize.
+
 Wallpapers marked with a sound option include original synthesized ambience
 (no audio files), off by default — enable it in the customize panel.
 
@@ -86,6 +112,22 @@ Each folder is a standalone Lively-compatible package (`LivelyInfo.json` +
 `index.html` + `app.js` + `LivelyProperties.json` + `preview.png`). Add one with
 **Add Wallpaper → Browse**, by dragging `index.html` into the window, or export it
 again as a `.zip` from the library.
+
+## Community wallpapers
+
+Share your own wallpaper with everyone:
+
+```powershell
+python tools\community.py submit "C:\path\to\picture.png" --title "My Scene" --author "Me"
+```
+
+Pictures and videos are wrapped into self-contained wallpapers with Fit / Zoom /
+Pan / Rotate controls and auto-merged on GitHub after validation; the community
+gallery is rebuilt and published at
+[tone730.github.io/WickedWallpaper](https://tone730.github.io/WickedWallpaper/).
+Custom HTML/Canvas folders are validated too and wait for a maintainer review.
+Step-by-step instructions (including how to download and extract existing
+wallpapers) are in [`docs/ADD_ANIME_WALLPAPERS.md`](docs/ADD_ANIME_WALLPAPERS.md).
 
 ## Building from source
 

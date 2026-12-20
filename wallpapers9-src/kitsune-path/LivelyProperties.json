@@ -1,0 +1,49 @@
+{
+  "foxfire": {
+    "text": "Foxfire",
+    "type": "slider",
+    "value": 75,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "mist": {
+    "text": "Mist",
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "gateGlow": {
+    "text": "Gate lanterns",
+    "type": "slider",
+    "value": 65,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Spirit Blue",
+      "Moon Teal",
+      "Crimson Night"
+    ]
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 38,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

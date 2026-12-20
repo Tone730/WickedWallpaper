@@ -1,0 +1,49 @@
+{
+  "rain": {
+    "text": "Rain",
+    "type": "slider",
+    "value": 65,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "steam": {
+    "text": "Steam",
+    "type": "slider",
+    "value": 70,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "neon": {
+    "text": "Neon glow",
+    "type": "slider",
+    "value": 75,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Pink Rain",
+      "Cyan Night",
+      "Amber Alley"
+    ]
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

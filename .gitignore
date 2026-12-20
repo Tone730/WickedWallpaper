@@ -357,3 +357,10 @@ src/Lively/Lively/Bundle/wallpapers/7.zip
 
 src/Lively/Lively/Bundle/wallpapers/8.zip
 wallpapers8-src/*/preview.png
+
+# Generated pack 9 bundle + previews (built from wallpapers9-src)
+src/Lively/Lively/Bundle/wallpapers/9.zip
+wallpapers9-src/*/preview.png
+
+# Generated community gallery site output
+/_site/

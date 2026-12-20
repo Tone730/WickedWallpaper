@@ -1,0 +1,162 @@
+name: Community wallpapers (validate, auto-merge, publish)
+
+# Anyone can submit a community wallpaper under community-wallpapers/<slug>/.
+# On pull requests this workflow validates the wallpaper folders as data only
+# (it never runs contributor code):
+#   - invalid uploads fail the check and get an explanatory comment;
+#   - pictures/videos wrapped by the trusted tools/community.py submit helper
+#     are auto-merged and the public gallery is republished;
+#   - custom HTML/JS wallpapers and edits to existing folders are labelled
+#     "needs-review" and wait for a maintainer.
+# Pushes to wicked-wallpaper and manual runs rebuild and deploy the public
+# gallery to GitHub Pages.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'community-wallpapers/**'
+  push:
+    branches: [wicked-wallpaper]
+    paths:
+      - 'community-wallpapers/**'
+      - 'tools/community.py'
+      - 'tools/community_lib.py'
+      - 'docs/ADD_ANIME_WALLPAPERS.md'
+      - '.github/workflows/community.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: community-gallery
+  cancel-in-progress: false
+
+jobs:
+  community:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout base branch
+        uses: actions/checkout@v4
+        with:
+          ref: wicked-wallpaper
+          path: base
+          fetch-depth: 0
+
+      - name: Checkout pull request files (data only, never executed)
+        if: github.event_name == 'pull_request_target'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate pull request
+        id: check
+        if: github.event_name == 'pull_request_target'
+        working-directory: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          REPORT: ${{ runner.temp }}/community-pr-report.md
+        run: |
+          set +e
+          python3 tools/community.py check-pr \
+            --root ../pr/community-wallpapers \
+            --base-root community-wallpapers \
+            --pr "$PR_NUMBER" --repo "$REPO" --report "$REPORT"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ -s "$REPORT" ]; then
+            gh pr comment "$PR_NUMBER" -R "$REPO" --body-file "$REPORT" || true
+          fi
+          exit 0
+
+      - name: Fail on invalid submission
+        if: github.event_name == 'pull_request_target' && steps.check.outputs.code != '0'
+        run: |
+          echo "Community wallpaper validation failed; see the pull request comment."
+          exit 1
+
+      - name: Auto-merge trusted picture/video submission
+        id: merge
+        if: github.event_name == 'pull_request_target' && steps.check.outputs.code == '0' && steps.check.outputs.mode == 'media'
+        working-directory: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr merge "$PR_NUMBER" -R "$REPO" --squash --subject "Add community wallpaper (#${PR_NUMBER})"
+
+      - name: Flag custom-code submission for manual review
+        if: github.event_name == 'pull_request_target' && steps.check.outputs.code == '0' && steps.check.outputs.mode == 'review'
+        working-directory: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create needs-review -R "$REPO" --color FBCA04 \
+            --description "Community wallpaper needs manual review" 2>/dev/null || true
+          gh pr edit "$PR_NUMBER" -R "$REPO" --add-label needs-review || true
+
+      - name: Refresh base branch after merge
+        if: steps.merge.outcome == 'success'
+        working-directory: base
+        run: |
+          git fetch origin wicked-wallpaper
+          git reset --hard origin/wicked-wallpaper
+
+      - name: Build community gallery site
+        if: github.event_name != 'pull_request_target' || steps.check.outputs.mode == 'media'
+        working-directory: base
+        run: |
+          python3 tools/community.py build-site \
+            --root community-wallpapers --out _site \
+            --markdown docs/COMMUNITY.md --strict
+
+      - name: Save community gallery index
+        if: github.event_name != 'pull_request_target' || steps.check.outputs.mode == 'media'
+        working-directory: base
+        run: |
+          if ! git diff --quiet -- docs/COMMUNITY.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/COMMUNITY.md
+            git commit -m "Update community wallpaper gallery [skip ci]"
+            git push origin HEAD:wicked-wallpaper
+          fi
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request_target' || steps.check.outputs.mode == 'media'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+          token: ${{ github.token }}
+
+      - name: Upload gallery artifact
+        if: github.event_name != 'pull_request_target' || steps.check.outputs.mode == 'media'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: base/_site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: github.event_name != 'pull_request_target' || steps.check.outputs.mode == 'media'
+        uses: actions/deploy-pages@v4

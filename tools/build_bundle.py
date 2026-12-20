@@ -6,8 +6,9 @@ than the user's installed bundle version, so a new pack must use the next
 number (never reuse or renumber an old one). Each wallpaper folder in
 wallpapers-src/ must contain index.html, app.js, LivelyInfo.json,
 LivelyProperties.json and preview.png (or preview.png.b64, text-encoded
-so the sources can live in Git without binary files). Entries are written with
-backslash separators to match the existing bundles on Windows.
+so the sources can live in Git without binary files). Entries use the standard
+zip "/" separator on Python 3.15+ (older Windows-style bundles used "\"); both
+work with Lively's extractor.
 
 Usage:
     python tools/build_bundle.py            # build next numbered bundle
@@ -74,7 +75,8 @@ def build(number, src=SRC, bundle_dir=BUNDLE_DIR):
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
         for name in folders:
             for file in REQUIRED:
-                # Backslash separators match bundles 1.zip / 2.zip.
+                # Standard zip "/" separator (Python 3.15 normalizes "\" here
+                # anyway); matches bundles 1.zip / 2.zip contents.
                 zf.write(src / name / file, arcname=f"{name}\\{file}")
             preview = src / name / PREVIEW
             if preview.is_file():

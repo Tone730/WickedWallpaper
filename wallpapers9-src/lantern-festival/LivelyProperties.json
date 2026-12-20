@@ -1,0 +1,46 @@
+{
+  "lanterns": {
+    "text": "Lantern glow",
+    "type": "slider",
+    "value": 80,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "fireworks": {
+    "text": "Fireworks",
+    "type": "checkbox",
+    "value": true
+  },
+  "petals": {
+    "text": "Floating embers",
+    "type": "slider",
+    "value": 55,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Indigo Night",
+      "Plum Dusk",
+      "Teal Eve"
+    ]
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 42,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

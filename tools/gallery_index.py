@@ -16,6 +16,7 @@ PACKS = [
     ("Desktop Suite (packs 4-5)", "desktop-suite-src"),
     ("Pack 6 (8)", "wallpapers6-src"),
     ("Pack 8 (6)", "wallpapers8-src"),
+    ("Pack 9 — Anime Nights (8)", "wallpapers9-src"),
 ]
 
 

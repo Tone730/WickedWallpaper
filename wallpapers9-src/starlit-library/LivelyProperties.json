@@ -1,0 +1,49 @@
+{
+  "rain": {
+    "text": "Window rain",
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "floatingBooks": {
+    "text": "Floating books",
+    "type": "slider",
+    "value": 65,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "candleGlow": {
+    "text": "Candle glow",
+    "type": "slider",
+    "value": 75,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Amber Study",
+      "Rose Archive",
+      "Jade Reading"
+    ]
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 38,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}
