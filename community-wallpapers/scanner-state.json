@@ -158,6 +158,17 @@
       "title": "Evening Bell at Mii Temple",
       "width": 3000
     },
+    "artic:25317": {
+      "added": "2026-12-20",
+      "height": 1951,
+      "license": "CC0-1.0",
+      "slug": "the-gion-temple-in-snow",
+      "source": "artic",
+      "source_id": "25317",
+      "status": "added",
+      "title": "The Gion Temple in Snow",
+      "width": 3000
+    },
     "artic:25417": {
       "added": "2026-12-20",
       "height": 1851,
@@ -338,10 +349,11 @@
     "snow at akabane bridge in shiba": "snow-at-akabane-bridge-in-shiba",
     "snow at benzaiten shrine in inokashira pond": "snow-at-benzaiten-shrine-in-inokashira-pond",
     "the evening bell at miidera": "the-evening-bell-at-miidera",
+    "the gion temple in snow": "the-gion-temple-in-snow",
     "tofuku ji kyoto": "tofuku-ji-kyoto",
     "togetsu bridge at arashiyama in yamashiro province": "togetsu-bridge-at-arashiyama-in-yamashiro",
     "twilight moon at the ryogoku bridge": "twilight-moon-at-the-ryogoku-bridge"
   },
-  "updated": "2026-12-20T21:59:43Z",
+  "updated": "2026-12-20T22:06:18Z",
   "version": 1
 }

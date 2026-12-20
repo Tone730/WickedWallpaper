@@ -1,0 +1,46 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "The Gion Temple in Snow",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "The Gion Temple in Snow by Utagawa Hiroshige (c. 1834). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Utagawa Hiroshige",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/25317",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "snow",
+    "shrine",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art",
+    "woodblock"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "The Gion Temple in Snow",
+    "Artist": "Utagawa Hiroshige",
+    "Date": "c. 1834",
+    "Id": "25317",
+    "Url": "https://www.artic.edu/artworks/25317",
+    "Image": "https://www.artic.edu/iiif/2/fe8f2ca1-954d-4399-96a1-21a08b438818/full/!3000,3000/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Hiroshige",
+    "Width": 3000,
+    "Height": 1951
+  }
+}

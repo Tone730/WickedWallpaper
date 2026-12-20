@@ -5,7 +5,7 @@ the community workflow refreshes this file after each accepted submission.
 
 Public gallery: https://tone730.github.io/WickedWallpaper/
 
-22 community wallpaper(s):
+23 community wallpaper(s):
 
 | Wallpaper | Author | License | Tags | Original source | Folder | Download |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ Public gallery: https://tone730.github.io/WickedWallpaper/
 | Snow at Akabane Bridge in Shiba | Utagawa Hiroshige | CC0-1.0 | community, public-domain, snow, river, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/10932) | `community-wallpapers/snow-at-akabane-bridge-in-shiba` | [zip](https://tone730.github.io/WickedWallpaper/packs/snow-at-akabane-bridge-in-shiba.zip) |
 | Snow at Benzaiten Shrine in Inokashira Pond | Utagawa Hiroshige | CC0-1.0 | community, public-domain, snow, river, shrine, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/19040) | `community-wallpapers/snow-at-benzaiten-shrine-in-inokashira-pond` | [zip](https://tone730.github.io/WickedWallpaper/packs/snow-at-benzaiten-shrine-in-inokashira-pond.zip) |
 | The Evening Bell at Miidera | Utagawa Hiroshige | CC0-1.0 | community, public-domain, night, sunset, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/25242) | `community-wallpapers/the-evening-bell-at-miidera` | [zip](https://tone730.github.io/WickedWallpaper/packs/the-evening-bell-at-miidera.zip) |
+| The Gion Temple in Snow | Utagawa Hiroshige | CC0-1.0 | community, public-domain, snow, shrine, ukiyo-e, japan, print, museum-art, woodblock | [Art Institute of Chicago](https://www.artic.edu/artworks/25317) | `community-wallpapers/the-gion-temple-in-snow` | [zip](https://tone730.github.io/WickedWallpaper/packs/the-gion-temple-in-snow.zip) |
 | Tofuku-ji, Kyoto | lumoplank | CC0-1.0 | community, public-domain, japan, photograph, wikimedia | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tofuku-ji,_Kyoto_-_Tofukuji6593.jpg) | `community-wallpapers/tofuku-ji-kyoto` | [zip](https://tone730.github.io/WickedWallpaper/packs/tofuku-ji-kyoto.zip) |
 | Togetsu Bridge at Arashiyama in Yamashiro Province | Katsushika Hokusai | CC0-1.0 | community, public-domain, river, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/3652) | `community-wallpapers/togetsu-bridge-at-arashiyama-in-yamashiro` | [zip](https://tone730.github.io/WickedWallpaper/packs/togetsu-bridge-at-arashiyama-in-yamashiro.zip) |
 | Twilight Moon at the Ryogoku Bridge | Utagawa Hiroshige | CC0-1.0 | community, public-domain, moon, river, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/25417) | `community-wallpapers/twilight-moon-at-the-ryogoku-bridge` | [zip](https://tone730.github.io/WickedWallpaper/packs/twilight-moon-at-the-ryogoku-bridge.zip) |
