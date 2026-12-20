@@ -59,6 +59,10 @@ jobs:
           path: pr
           persist-credentials: false
           fetch-depth: 1
+          # Required on public repos since GitHub blocks checking out fork
+          # PR refs under pull_request_target by default. Safe here because
+          # PR files are only read as data by tools/community.py from base/.
+          allow-unsafe-pr-checkout: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
