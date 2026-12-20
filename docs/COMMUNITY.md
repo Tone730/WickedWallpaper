@@ -8,6 +8,8 @@ Public gallery: https://tone730.github.io/WickedWallpaper/
 No community wallpapers have been submitted yet.
 
 Want yours here? See `docs/ADD_ANIME_WALLPAPERS.md`.
+
+Want yours here? See `docs/ADD_ANIME_WALLPAPERS.md`.
 Pictures and videos submitted with `python tools/community.py submit` are
 wrapped by the trusted wrapper and auto-merged once checks pass; custom
 code wallpapers wait for a maintainer review.
