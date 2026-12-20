@@ -1,0 +1,24 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Fireplace",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "A cozy stone fireplace with dancing flames, rising embers and warm light spilling into the room, with optional crackle ambience. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "cozy",
+    "fire",
+    "winter",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}

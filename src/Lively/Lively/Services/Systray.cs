@@ -38,6 +38,10 @@ namespace Lively.Services
         private readonly IUserSettingsService userSettings;
         private readonly IAppUpdaterService appUpdater;
         private readonly IWallpaperLibraryFactory wallpaperLibraryFactory;
+        private readonly IWickedSchedulerService scheduler;
+        private readonly IWickedPlaylistService playlist;
+        private ToolStripMenuItem schedulerToggleMenu;
+        private ToolStripMenuItem playlistToggleMenu;
 
         private AppTheme? currentTheme = null;
 
@@ -49,7 +53,9 @@ namespace Lively.Services
             IDisplayManager displayManager,
             IPlayback playbackMonitor,
             IWindowService windowService,
-            IWallpaperLibraryFactory wallpaperLibraryFactory)
+            IWallpaperLibraryFactory wallpaperLibraryFactory,
+            IWickedSchedulerService scheduler,
+            IWickedPlaylistService playlist)
         {
             this.i18n = i18n;
             this.runner = runner;
@@ -58,6 +64,8 @@ namespace Lively.Services
             this.displayManager = displayManager;
             this.appUpdater = appUpdater;
             this.wallpaperLibraryFactory = wallpaperLibraryFactory;
+            this.scheduler = scheduler;
+            this.playlist = playlist;
 
             // NotifyIcon Issue: "The root Visual of a VisualTarget cannot have a parent.."
             // Ref: https://stackoverflow.com/questions/28833702/wpf-notifyicon-crash-on-first-run-the-root-visual-of-a-visualtarget-cannot-hav/29116917
@@ -114,6 +122,107 @@ namespace Lively.Services
             customiseWallpaperMenu.Click += CustomiseWallpaper;
             notifyIcon.ContextMenuStrip.Items.Add(customiseWallpaperMenu);
             trayMenuItems[TrayMenuItem.customiseWallpaper] = customiseWallpaperMenu;
+
+            // Wicked scheduler: explicit toggle (off by default) + profiles.
+            var schedulerMenu = new ToolStripMenuItem("Scheduler & Profiles", null);
+            schedulerToggleMenu = new ToolStripMenuItem("Auto-switch by schedule")
+            {
+                CheckOnClick = true,
+                Checked = userSettings.Settings.Scheduler?.Enabled == true
+            };
+            schedulerToggleMenu.Click += async (s, e) =>
+            {
+                if (userSettings.Settings.Scheduler == null)
+                    return;
+                userSettings.Settings.Scheduler.Enabled = schedulerToggleMenu.Checked;
+                userSettings.Save<SettingsModel>();
+                if (schedulerToggleMenu.Checked)
+                    await scheduler.EvaluateNowAsync();
+            };
+            schedulerMenu.DropDownItems.Add(schedulerToggleMenu);
+            schedulerMenu.DropDownItems.Add(CreateToolStripSeparator(toolStripColor));
+            var profiles = userSettings.Settings.Scheduler?.Profiles
+                ?? WickedSchedulerSettingsModel.CreateDefaultProfiles();
+            foreach (var profile in profiles)
+            {
+                var profileId = profile.Id;
+                var item = new ToolStripMenuItem("Profile: " + profile.Name);
+                item.Click += async (s, e) => await scheduler.ApplyProfileAsync(profileId);
+                schedulerMenu.DropDownItems.Add(item);
+            }
+            notifyIcon.ContextMenuStrip.Items.Add(schedulerMenu);
+
+            // Wicked playlist rotation: explicit toggle (off by default).
+            var playlistMenu = new ToolStripMenuItem("Playlist Rotation", null);
+            playlistToggleMenu = new ToolStripMenuItem("Rotate wallpapers")
+            {
+                CheckOnClick = true,
+                Checked = userSettings.Settings.Playlist?.Enabled == true
+            };
+            playlistToggleMenu.Click += (s, e) =>
+            {
+                if (userSettings.Settings.Playlist == null)
+                    return;
+                userSettings.Settings.Playlist.Enabled = playlistToggleMenu.Checked;
+                userSettings.Save<SettingsModel>();
+            };
+            playlistMenu.DropDownItems.Add(playlistToggleMenu);
+            var nextItem = new ToolStripMenuItem("Next wallpaper now");
+            nextItem.Click += async (s, e) => await playlist.NextAsync();
+            playlistMenu.DropDownItems.Add(nextItem);
+            playlistMenu.DropDownItems.Add(CreateToolStripSeparator(toolStripColor));
+            foreach (var minutes in new[] { 5, 15, 30, 60 })
+            {
+                var interval = minutes;
+                var item = new ToolStripMenuItem("Every " + interval + " minutes")
+                {
+                    CheckOnClick = true,
+                    Checked = userSettings.Settings.Playlist?.IntervalMinutes == interval
+                };
+                item.Click += (s, e) =>
+                {
+                    if (userSettings.Settings.Playlist == null)
+                        return;
+                    userSettings.Settings.Playlist.IntervalMinutes = interval;
+                    userSettings.Save<SettingsModel>();
+                };
+                playlistMenu.DropDownItems.Add(item);
+            }
+            var shuffleItem = new ToolStripMenuItem("Shuffle")
+            {
+                CheckOnClick = true,
+                Checked = userSettings.Settings.Playlist?.Shuffle != false
+            };
+            shuffleItem.Click += (s, e) =>
+            {
+                if (userSettings.Settings.Playlist == null)
+                    return;
+                userSettings.Settings.Playlist.Shuffle = shuffleItem.Checked;
+                userSettings.Save<SettingsModel>();
+            };
+            playlistMenu.DropDownItems.Add(shuffleItem);
+            playlistMenu.DropDownItems.Add(CreateToolStripSeparator(toolStripColor));
+            foreach (var mode in new[] { "loop", "once", "pingpong" })
+            {
+                var loopMode = mode;
+                var item = new ToolStripMenuItem("Loop: " +
+                    (loopMode == "loop" ? "Loop forever" :
+                     loopMode == "once" ? "Play once, then stop" : "Ping-pong back/forth"))
+                {
+                    CheckOnClick = true,
+                    Checked = string.Equals(userSettings.Settings.Playlist?.LoopMode,
+                        loopMode, StringComparison.OrdinalIgnoreCase)
+                };
+                item.Click += (s, e) =>
+                {
+                    if (userSettings.Settings.Playlist == null)
+                        return;
+                    userSettings.Settings.Playlist.LoopMode = loopMode;
+                    userSettings.Save<SettingsModel>();
+                };
+                playlistMenu.DropDownItems.Add(item);
+            }
+            notifyIcon.ContextMenuStrip.Items.Add(playlistMenu);
 
             // Update check, only create on installer build.
             if (!PackageUtil.IsRunningAsPackaged)
@@ -189,6 +298,10 @@ namespace Lively.Services
         /// <param name="e"></param>
         private void ContextMenuStrip_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            if (schedulerToggleMenu != null)
+                schedulerToggleMenu.Checked = userSettings.Settings.Scheduler?.Enabled == true;
+            if (playlistToggleMenu != null)
+                playlistToggleMenu.Checked = userSettings.Settings.Playlist?.Enabled == true;
             ContextMenuStrip menuStrip = sender as ContextMenuStrip;
             if (displayManager.IsMultiScreen())
             {

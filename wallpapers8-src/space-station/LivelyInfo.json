@@ -1,0 +1,23 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Space Station",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original scene: a ring station orbiting a blue planet, shuttles docking and stars beyond, with optional synthwave ambience. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "space",
+    "station",
+    "planet",
+    "sound"
+  ],
+  "Version": 1
+}

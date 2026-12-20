@@ -1,0 +1,41 @@
+{
+  "rain": {
+    "text": "Rain intensity",
+    "type": "slider",
+    "value": 70,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "lightning": {
+    "text": "Lightning frequency",
+    "type": "slider",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Midnight Storm",
+      "Violet Tempest",
+      "Grey Deluge"
+    ]
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "palette": {
+    "text": "Sky",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Golden Hour",
+      "Rose Dusk",
+      "Blue Hour"
+    ]
+  },
+  "birds": {
+    "text": "Birds",
+    "type": "slider",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "clouds": {
+    "text": "Clouds",
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

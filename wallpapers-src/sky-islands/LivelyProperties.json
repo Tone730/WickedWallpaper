@@ -1,0 +1,46 @@
+{
+  "drift": {
+    "text": "Drift speed",
+    "type": "slider",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "clouds": {
+    "text": "Cloud density",
+    "type": "slider",
+    "value": 60,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Sky",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Morning Blue",
+      "Sunset Peach",
+      "Twilight Violet"
+    ]
+  },
+  "parallax": {
+    "text": "Cursor parallax",
+    "type": "checkbox",
+    "value": true
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

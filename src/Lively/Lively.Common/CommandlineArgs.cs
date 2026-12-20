@@ -56,6 +56,46 @@ namespace Lively.Common
             Required = false,
             HelpText = "Set wallpaper placement method (per, span or duplicate).")]
             public string WallpaperArrangement { get; set; }
+            [Option("scheduler",
+            Required = false,
+            HelpText = "Wicked scheduler auto-switch toggle (true/false). Off by default.")]
+            public bool? Scheduler { get; set; }
+            [Option("profile",
+            Required = false,
+            HelpText = "Apply a Wicked profile by id (day, work, gaming, chill, night, battery-saver).")]
+            public string Profile { get; set; }
+            [Option("fps",
+            Required = false,
+            HelpText = "Performance governor FPS cap (10-120), or 'off' to disable the governor.")]
+            public string Fps { get; set; }
+            [Option("playlist",
+            Required = false,
+            HelpText = "Wicked playlist rotation toggle (true/false). Off by default.")]
+            public bool? Playlist { get; set; }
+            [Option("playlist-next",
+            Required = false,
+            HelpText = "Advance the Wicked playlist to the next wallpaper now.")]
+            public bool PlaylistNext { get; set; }
+            [Option("playlist-interval",
+            Required = false,
+            HelpText = "Wicked playlist rotation interval in minutes (1-1440).")]
+            public int? PlaylistInterval { get; set; }
+            [Option("playlist-add",
+            Required = false,
+            HelpText = "Add wallpaper title(s) to the playlist rotation (comma-separated).")]
+            public string PlaylistAdd { get; set; }
+            [Option("playlist-remove",
+            Required = false,
+            HelpText = "Remove wallpaper title(s) from the playlist rotation (comma-separated).")]
+            public string PlaylistRemove { get; set; }
+            [Option("playlist-clear",
+            Required = false,
+            HelpText = "Clear the picked playlist (rotation falls back to whole library).")]
+            public bool PlaylistClear { get; set; }
+            [Option("playlist-loop",
+            Required = false,
+            HelpText = "Playlist loop mode: loop, once or pingpong.")]
+            public string PlaylistLoop { get; set; }
         }
 
         [Verb("setwp", HelpText = "Apply wallpaper.")]

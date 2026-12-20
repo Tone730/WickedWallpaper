@@ -1,0 +1,102 @@
+# Changelog
+
+## Unreleased
+
+### Added
+- No-Visual-Studio distribution: GitHub Actions build workflow
+  (docs/github-workflow-build.yml) compiles the Windows app on GitHub
+  and uploads a ready-to-run zip; tags publish it as a Release download.
+  See docs/DOWNLOAD.md.
+- Wallpaper pack 8 (6 new, 47 bundled total): Winter Village, Neon Rain
+  City, Sakura River, Space Station, Desert Dunes, Code Waterfall —
+  original scenes with synthesized ambience off by default and the
+  performance governor in each.
+- Setup sharing (tools/share_setup.py): export/import scheduler
+  profiles, playlist picks/loop mode and governor settings as one small
+  JSON file; paths and personal settings never included.
+- Playlist multi-pick + loop modes: pick multiple wallpapers to rotate
+  (`--playlist-add "Sakura Shrine,Neon Arcade"`, `--playlist-remove`,
+  `--playlist-clear`) and loop forever, play once then stop, or ping-pong
+  back/forth (tray Loop menu, `--playlist-loop`).
+- Sizing/zoom expansion: Fit presets (fill screen, fit whole picture,
+  stretch, original, cinematic 21:9, portrait center crop), Auto-fit
+  correction (Auto always fills the full screen, no bars, leftover
+  zoom/pan cleared), Overscan % slider, Sharpen slider, Scaling quality
+  (bilinear/spline/lanczos). VLC player honors overscan too.
+- Playlist rotation: cycle wallpapers every 5/15/30/60 minutes (or any
+  1-1440 via CLI), shuffle or in-order, whole library or a chosen title
+  list. Explicit toggle, off by default: tray Playlist Rotation menu,
+  `--playlist true/false`, `--playlist-next`, `--playlist-interval N`.
+- Creator Studio wallpapers now include a photosensitivity guard
+  (caps speed/glow, honors prefers-reduced-motion), on by default.
+- Widgets v2 (pack 7): Pomodoro timer, Countdown, Habits tracker and
+  World Clock widgets, each toggleable in Customize, state saved locally.
+- Creator Studio (tools/creator_studio.py): generate your own live
+  wallpaper from 5 animated templates x 6 palettes in one command,
+  governor included, safety-scanner clean.
+- Gallery index (docs/GALLERY.md, tools/gallery_index.py): all 41
+  bundled wallpapers/layers listed from the shipped sources.
+- Wallpaper pack 6 (8 new, 38 bundled total): Weather Live (opt-in
+  Open-Meteo, scene reacts to rain/snow/storm/fog), Now Playing
+  (128-band visualizer + spinning disc), Train Window, Cyberpunk Alley,
+  Dragon Sky, Hacker War Room, Aurora Lake, Neon Arcade — anime/hacker
+  scenes with synthesized ambience, off by default.
+- Performance governor: every pack 6 wallpaper has an FPS-cap slider and
+  halve-on-battery toggle; app-level governor settings (toggle, off by
+  default) with CLI `--fps 30` / `--fps off`.
+- Settings backup/restore tool (tools/settings_backup.py): exports
+  settings/app-rules/layout to one zip (never tokens), import keeps
+  .pre-import copies and refuses foreign archives.
+- Desktop Suite pack 5: taskbar magnification/auto-hide/icon size, quick
+  settings, notification center, calendar popover, tray battery,
+  pin/unpin + context menus, recent apps; 3D Files tools (largest,
+  duplicates, bookmarks, type breakdown, report export, screenshot),
+  minimap, type chips, age colors, ext:/newer:/older: search, fly-to.
+- Wallpaper safety scanner (tools/wallpaper_safety.py): permission badges
+  and risk verdicts for downloaded wallpapers.
+- Scheduler toggle in the tray menu and CLI (--scheduler, --profile);
+  off by default, never automatic.
+- Scheduler + profiles: time-of-day rules (weekday Work, evening Chill,
+  overnight Night Hacker, weekend Day), six built-in profiles pairing a
+  wallpaper with volume/scaling/pause settings, and a low-battery
+  override to Battery Saver. Off by default; evaluated every 30 seconds;
+  only switches when the winning profile changes. See
+  docs/SCHEDULER_PROFILES.md.
+- Wicked Desktop Suite (pack 4, sources in `desktop-suite-src/`):
+  Wicked Widgets (draggable glass clock/calendar/system/weather/notes/
+  to-do/battery/visualizer), Wicked Desktop (custom icons + floating
+  taskbar/dock with Start menu and search), Wicked 3D Files (interactive
+  3D file city with hover-raise, search operators, city/orbit/galaxy
+  layouts, read-only real-folder loading). Build tools generalized to
+  multiple source packs; see docs/DESKTOP_SUITE.md.
+- Sizing/zoom overhaul: fixed mpv scaler leaving the picture cropped when
+  switching away from Uniform Fill; `Auto` now works and means crop-fill in
+  every player (mpv, VLC, WMF, picture); fixed WMF receiving an invalid
+  stretch value for Auto. New customize controls for video/GIF/picture
+  wallpapers: Zoom, Pan left/right, Pan up/down, Align, Crop amount and
+  Rotate. New controls now merge into existing saved wallpaper settings
+  instead of only appearing for freshly added wallpapers.
+- Wicked Essentials pack 3 (sources in `wallpapers-src/`, built into
+  `Bundle/wallpapers/3.zip` at app build time): 12 new original wallpapers — Sakura Shrine, Neon City
+  Rain, Galaxy Express, Lo-Fi Room (original anime-style scenes), Neon
+  Horizon, Pulse Ring (audio visualizer), System Pulse (CPU/GPU/RAM/network),
+  Daybreak Clock, Code Rain, Moonlit Tide, Constellation, Warp Field.
+  Seven include optional synthesized ambient sound (off by default).
+  Expanded with 12 more, all with sound: Sky Islands, Sunset Rooftop,
+  Spirit Forest, Mecha Hangar (anime-style), Hacker Terminal, Hacker
+  Globe, Circuit Pulse, Glitch Wave (hacker), Fireplace, Thunderstorm,
+  Aquarium, Snowfall Cabin — including new fire-crackle, thunderstorm,
+  birdsong, bubble and keyboard-click ambience. Pack 3 is 24 wallpapers;
+  30 bundled in total.
+- Added `tools/build_bundle.py` (+ tests) to package `wallpapers-src/` into
+  the next numbered bundle, and `docs/WALLPAPER_AUTHORING.md` documenting
+  the property/audio/system-information wallpaper APIs.
+- README: fixed bundled-pack path, replaced upstream Lively download/support
+  section (it sent users to the wrong app's installer and broken images).
+- PRIVACY.md: issue link now points at WickedWallpaper.
+- Added `tools/validate_wallpapers.py` + tests to validate bundle zips.
+
+## 2026-12-17
+- Wallpaper creation tools and background generators.
+- Fixed WrappedImageWallpaper syntax errors; IsImported, WrappedImageFormats,
+  PlaylistModel, keyboard shortcuts.

@@ -1,0 +1,23 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Weather Live",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "A living sky that reacts to real weather (opt-in): rain, snow, clouds and sun over Wicked hills, with temperature and conditions. Weather from Open-Meteo, off until you enable it. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "weather",
+    "live",
+    "animated",
+    "sound"
+  ],
+  "Version": 1
+}

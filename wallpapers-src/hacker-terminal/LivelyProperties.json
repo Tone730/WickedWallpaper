@@ -1,0 +1,38 @@
+{
+  "speed": {
+    "text": "Typing speed",
+    "type": "slider",
+    "value": 50,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Terminal Green",
+      "Amber CRT",
+      "Ice Blue"
+    ]
+  },
+  "scanlines": {
+    "text": "CRT scanlines",
+    "type": "checkbox",
+    "value": true
+  },
+  "ambientSound": {
+    "text": "Ambient sound",
+    "type": "checkbox",
+    "value": false
+  },
+  "soundVolume": {
+    "text": "Sound volume",
+    "type": "slider",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  }
+}

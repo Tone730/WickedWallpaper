@@ -41,7 +41,7 @@ Last updated 2021-02-10
 
 **Contact Us**
 
-If you have questions about this application, please [fill an issue on GitHub](https://github.com/rocksdanister/lively/issues/new).
+If you have questions about this application, please [fill an issue on GitHub](https://github.com/Tone730/WickedWallpaper/issues/new).
 
 **Footnotes**
 

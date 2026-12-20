@@ -1,0 +1,25 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Neon City Rain",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original anime-style neon city in the rain: layered skyline, glowing signs, a passing elevated train and wet-street reflections, with optional rain ambience. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "anime",
+    "city",
+    "neon",
+    "rain",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}

@@ -106,4 +106,32 @@
     <Compile Remove="Services\WallpaperEffectsEngine.cs" />
   </ItemGroup>
 
+
+  <!-- Wicked Essentials pack 3 is built from wallpapers-src/ (text sources)
+       into Bundle/wallpapers/3.zip. Non-fatal: if PowerShell is unavailable
+       the app still builds, just without the newest pack. -->
+  <Target Name="BuildWallpaperPack3" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -OutDir &quot;$(OutDir)&quot;"
+          ContinueOnError="true" />
+  </Target>
+  <Target Name="BuildWallpaperPack8" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -Number 8 -SrcDir wallpapers8-src -OutDir &quot;$(OutDir)&quot;"
+          ContinueOnError="true" />
+  </Target>
+  <Target Name="BuildDesktopSuitePack7" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -Number 7 -SrcDir desktop-suite-src -OutDir &quot;$(OutDir)&quot;"
+          ContinueOnError="true" />
+  </Target>
+  <Target Name="BuildWallpaperPack6" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -Number 6 -SrcDir wallpapers6-src -OutDir &quot;$(OutDir)&quot;"
+          ContinueOnError="true" />
+  </Target>
+  <Target Name="BuildDesktopSuitePack5" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -Number 5 -SrcDir desktop-suite-src -OutDir &quot;$(OutDir)&quot;"
+          ContinueOnError="true" />
+  </Target>
+  <Target Name="BuildDesktopSuitePack4" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\build_bundle.ps1&quot; -Number 4 -SrcDir desktop-suite-src -OutDir &quot;$(OutDir)&quot;"
+          ContinueOnError="true" />
+  </Target>
 </Project>

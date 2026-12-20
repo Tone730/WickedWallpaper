@@ -1,0 +1,23 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "System Pulse",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Live CPU, GPU, RAM and network gauges over a dark ambient field, fed by the wallpaper system-information API. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "system",
+    "monitor",
+    "dashboard",
+    "animated"
+  ],
+  "Version": 1
+}

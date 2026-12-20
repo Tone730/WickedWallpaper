@@ -46,6 +46,7 @@ namespace Lively.Core.Wallpapers
         private readonly int timeOut;
         private readonly string ipcServerName;
         private bool isVideoStopped;
+        private bool autoFitCorrection = true;
         private static int globalCount;
         private readonly int uniqueId;
         private int? exitCode;
@@ -426,6 +427,14 @@ namespace Lively.Core.Wallpapers
                     case MessageType.lp_slider:
                         {
                             var sl = (LivelySlider)obj;
+                            if (sl.Name == "overscan")
+                            {
+                                // Overscan % -> extra zoom (log scale).
+                                var zoom = Math.Log(1 + sl.Value / 100.0, 2);
+                                msg = GetMpvCommand("set_property", "video-zoom",
+                                    zoom.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture));
+                                break;
+                            }
                             // Mpv is strongly typed; sending decimal value for integer commands fails.
                             var isFraction = (sl.Step % 1) != 0;
                             msg = GetMpvCommand("set_property", sl.Name, isFraction ? sl.Value : Convert.ToInt32(sl.Value));
@@ -434,6 +443,12 @@ namespace Lively.Core.Wallpapers
                     case MessageType.lp_chekbox:
                         {
                             var chk = (LivelyCheckbox)obj;
+                            if (chk.Name == "auto-fit")
+                            {
+                                autoFitCorrection = chk.Value;
+                                UpdateScaler(WallpaperScaler.auto);
+                                break;
+                            }
                             msg = GetMpvCommand("set_property", chk.Name, chk.Value);
                         }
                         break;
@@ -448,7 +463,17 @@ namespace Lively.Core.Wallpapers
                         }
                         break;
                     case MessageType.lp_dropdown:
-                        //todo
+                        {
+                            var dd = (LivelyDropdown)obj;
+                            if (dd.Name == "fit-preset")
+                                ApplyFitPreset(dd.Value);
+                            else if (dd.Name == "scale-quality")
+                            {
+                                var scale = dd.Value == 0 ? "bilinear"
+                                    : dd.Value == 2 ? "ewa_lanczossharp" : "spline36";
+                                msg = GetMpvCommand("set_property", "scale", scale);
+                            }
+                        }
                         break;
                     case MessageType.lp_textbox:
                         //todo
@@ -487,27 +512,89 @@ namespace Lively.Core.Wallpapers
         }
 
         // Ref: https://github.com/rocksdanister/lively/issues/2194
+        // Every mode sets the full scaling state. Previously panscan was only
+        // reset by uniform, so switching uniformFill -> none/fill stayed cropped,
+        // and auto had no case at all (silently did nothing).
+        // Auto means crop-fill (uniformFill) in every player.
         private void UpdateScaler(WallpaperScaler scaler)
         {
             switch (scaler)
             {
                 case WallpaperScaler.none:
+                    // Original size, centered, no scaling or cropping.
+                    SendMessage(GetMpvCommand("set_property", "panscan", "0.0"));
                     SendMessage(GetMpvCommand("set_property", "keepaspect", "yes"));
                     SendMessage(GetMpvCommand("set_property", "video-unscaled", "yes"));
                     break;
                 case WallpaperScaler.fill:
+                    // Stretch to fill the screen; aspect ratio is not kept.
+                    SendMessage(GetMpvCommand("set_property", "panscan", "0.0"));
                     SendMessage(GetMpvCommand("set_property", "video-unscaled", "no"));
                     SendMessage(GetMpvCommand("set_property", "keepaspect", "no"));
                     break;
                 case WallpaperScaler.uniform:
+                    // Fit inside the screen keeping aspect ratio (letterbox).
+                    // Use the align sliders to move the picture within the bars.
                     SendMessage(GetMpvCommand("set_property", "panscan", "0.0"));
                     SendMessage(GetMpvCommand("set_property", "video-unscaled", "no"));
                     SendMessage(GetMpvCommand("set_property", "keepaspect", "yes"));
                     break;
                 case WallpaperScaler.uniformFill:
+                    // Fill the screen keeping aspect ratio; overflow is cropped.
+                    // The crop (panscan) slider fine-tunes how much is cropped.
                     SendMessage(GetMpvCommand("set_property", "video-unscaled", "no"));
                     SendMessage(GetMpvCommand("set_property", "keepaspect", "yes"));
                     SendMessage(GetMpvCommand("set_property", "panscan", "1.0"));
+                    break;
+                case WallpaperScaler.auto:
+                default:
+                    // Auto: fill the FULL screen, no bars, on any screen shape.
+                    // Auto-fit correction centers the crop and clears leftover
+                    // zoom/pan/align so nothing from a previous mode leaves
+                    // gaps or black borders; panscan 1 crops all overflow.
+                    SendMessage(GetMpvCommand("set_property", "video-unscaled", "no"));
+                    SendMessage(GetMpvCommand("set_property", "keepaspect", "yes"));
+                    SendMessage(GetMpvCommand("set_property", "panscan", "1.0"));
+                    if (autoFitCorrection)
+                    {
+                        SendMessage(GetMpvCommand("set_property", "video-zoom", "0.0"));
+                        SendMessage(GetMpvCommand("set_property", "video-pan-x", "0.0"));
+                        SendMessage(GetMpvCommand("set_property", "video-pan-y", "0.0"));
+                        SendMessage(GetMpvCommand("set_property", "video-align-x", "0.0"));
+                        SendMessage(GetMpvCommand("set_property", "video-align-y", "0.0"));
+                    }
+                    break;
+            }
+        }
+
+        // One-tap framing presets (Customize > Fit preset).
+        private void ApplyFitPreset(int preset)
+        {
+            switch (preset)
+            {
+                case 1: // Fill screen (crop overflow)
+                    UpdateScaler(WallpaperScaler.uniformFill);
+                    break;
+                case 2: // Fit whole picture (bars)
+                    UpdateScaler(WallpaperScaler.uniform);
+                    break;
+                case 3: // Stretch to screen
+                    UpdateScaler(WallpaperScaler.fill);
+                    break;
+                case 4: // Original size
+                    UpdateScaler(WallpaperScaler.none);
+                    break;
+                case 5: // Cinematic 21:9 crop: fill + extra zoom, centered
+                    UpdateScaler(WallpaperScaler.uniformFill);
+                    SendMessage(GetMpvCommand("set_property", "video-zoom", "0.32"));
+                    SendMessage(GetMpvCommand("set_property", "video-pan-y", "0.0"));
+                    break;
+                case 6: // Portrait center crop: fill + stronger zoom
+                    UpdateScaler(WallpaperScaler.uniformFill);
+                    SendMessage(GetMpvCommand("set_property", "video-zoom", "0.85"));
+                    SendMessage(GetMpvCommand("set_property", "video-pan-x", "0.0"));
+                    break;
+                default: // Custom: leave current framing alone
                     break;
             }
         }

@@ -37,6 +37,8 @@ namespace Lively.Commandline
         private readonly IPlayback playbackMonitor;
         private readonly IRunnerService runner;
         private readonly ISystray systray;
+        private readonly IWickedSchedulerService scheduler;
+        private readonly IWickedPlaylistService playlist;
 
         private readonly Random rng = new Random();
 
@@ -47,7 +49,9 @@ namespace Lively.Commandline
             IScreensaverService screenSaver,
             IPlayback playbackMonitor,
             IRunnerService runner,
-            ISystray systray)
+            ISystray systray,
+            IWickedSchedulerService scheduler,
+            IWickedPlaylistService playlist)
         {
             this.wallpaperLibraryFactory = wallpaperLibraryFactory;
             this.userSettings = userSettings;
@@ -57,6 +61,8 @@ namespace Lively.Commandline
             this.playbackMonitor = playbackMonitor;
             this.systray = systray;
             this.runner = runner;
+            this.scheduler = scheduler;
+            this.playlist = playlist;
         }
 
         public void ParseArgs(string[] args)
@@ -140,6 +146,93 @@ namespace Lively.Commandline
                     _ => WallpaperArrangement.per,
                 };
                 userSettings.Save<SettingsModel>();
+            }
+
+            if (opts.Scheduler != null && userSettings.Settings.Scheduler != null)
+            {
+                userSettings.Settings.Scheduler.Enabled = (bool)opts.Scheduler;
+                userSettings.Save<SettingsModel>();
+                if ((bool)opts.Scheduler)
+                    await scheduler.EvaluateNowAsync();
+            }
+
+            if (!string.IsNullOrWhiteSpace(opts.Profile))
+            {
+                await scheduler.ApplyProfileAsync(opts.Profile.Trim());
+            }
+
+            if (!string.IsNullOrWhiteSpace(opts.Fps) && userSettings.Settings.Performance != null)
+            {
+                if (string.Equals(opts.Fps.Trim(), "off", StringComparison.OrdinalIgnoreCase))
+                {
+                    userSettings.Settings.Performance.Enabled = false;
+                }
+                else if (int.TryParse(opts.Fps.Trim(), out int fps))
+                {
+                    userSettings.Settings.Performance.Enabled = true;
+                    userSettings.Settings.Performance.FpsCap = Clamp(fps, 10, 120);
+                }
+                userSettings.Save<SettingsModel>();
+            }
+
+            if (opts.Playlist != null && userSettings.Settings.Playlist != null)
+            {
+                userSettings.Settings.Playlist.Enabled = (bool)opts.Playlist;
+                userSettings.Save<SettingsModel>();
+            }
+
+            if (opts.PlaylistInterval != null && userSettings.Settings.Playlist != null)
+            {
+                userSettings.Settings.Playlist.IntervalMinutes =
+                    Clamp((int)opts.PlaylistInterval, 1, 1440);
+                userSettings.Save<SettingsModel>();
+            }
+
+            if (opts.PlaylistNext)
+            {
+                await playlist.NextAsync();
+            }
+
+            if (userSettings.Settings.Playlist != null)
+            {
+                var picked = userSettings.Settings.Playlist.WallpaperTitles
+                    ?? (userSettings.Settings.Playlist.WallpaperTitles =
+                        new System.Collections.Generic.List<string>());
+                if (!string.IsNullOrWhiteSpace(opts.PlaylistAdd))
+                {
+                    foreach (var title in opts.PlaylistAdd.Split(','))
+                    {
+                        var trimmed = title.Trim();
+                        if (trimmed.Length > 0 && !picked.Any(t =>
+                            string.Equals(t, trimmed, StringComparison.OrdinalIgnoreCase)))
+                            picked.Add(trimmed);
+                    }
+                    userSettings.Save<SettingsModel>();
+                }
+                if (!string.IsNullOrWhiteSpace(opts.PlaylistRemove))
+                {
+                    foreach (var title in opts.PlaylistRemove.Split(','))
+                    {
+                        var trimmed = title.Trim();
+                        picked.RemoveAll(t => string.Equals(t, trimmed,
+                            StringComparison.OrdinalIgnoreCase));
+                    }
+                    userSettings.Save<SettingsModel>();
+                }
+                if (opts.PlaylistClear)
+                {
+                    picked.Clear();
+                    userSettings.Save<SettingsModel>();
+                }
+                if (!string.IsNullOrWhiteSpace(opts.PlaylistLoop))
+                {
+                    var mode = opts.PlaylistLoop.Trim().ToLowerInvariant();
+                    if (mode == "loop" || mode == "once" || mode == "pingpong")
+                    {
+                        userSettings.Settings.Playlist.LoopMode = mode;
+                        userSettings.Save<SettingsModel>();
+                    }
+                }
             }
         }
 

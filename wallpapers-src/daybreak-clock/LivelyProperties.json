@@ -1,0 +1,27 @@
+{
+  "format24": {
+    "text": "24-hour clock",
+    "type": "checkbox",
+    "value": false
+  },
+  "showSeconds": {
+    "text": "Show seconds",
+    "type": "checkbox",
+    "value": true
+  },
+  "showDate": {
+    "text": "Show date",
+    "type": "checkbox",
+    "value": true
+  },
+  "skyMode": {
+    "text": "Sky",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Follow my clock",
+      "Always dawn",
+      "Always night"
+    ]
+  }
+}

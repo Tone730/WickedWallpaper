@@ -1,0 +1,25 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Lo-Fi Room",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Original anime-style cozy room at night: rain on the window, a warm lamp, a sleeping cat and steam rising from a mug, with optional lo-fi chord ambience. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/Tone730/WickedWallpaper",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "wicked",
+    "anime",
+    "lofi",
+    "cozy",
+    "rain",
+    "sound",
+    "animated"
+  ],
+  "Version": 1
+}

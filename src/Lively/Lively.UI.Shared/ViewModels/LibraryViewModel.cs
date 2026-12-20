@@ -184,7 +184,7 @@ namespace Lively.UI.Shared.ViewModels
         }
 
         // ===== Playlist/Slideshow Properties =====
-        private Timer slideshowTimer;
+        private System.Timers.Timer slideshowTimer;
         private PlaylistModel currentPlaylist;
         
         [ObservableProperty]
@@ -874,7 +874,7 @@ namespace Lively.UI.Shared.ViewModels
             SelectedPlaylist.RemoveItem(item.WallpaperId);
         }
         
-        [RelayCommand]
+        // Not a RelayCommand: source generator only supports 0/1 parameters.
         private void MovePlaylistItem(PlaylistItemModel item, int newIndex)
         {
             if (item == null || SelectedPlaylist == null) return;
@@ -954,7 +954,7 @@ namespace Lively.UI.Shared.ViewModels
             
             if (CurrentPlaylist == null) return;
             
-            slideshowTimer = new Timer(CurrentPlaylist.Interval.TotalMilliseconds);
+            slideshowTimer = new System.Timers.Timer(CurrentPlaylist.Interval.TotalMilliseconds);
             slideshowTimer.Elapsed += async (s, e) =>
             {
                 await dispatcher.TryEnqueueAsync(async () =>
