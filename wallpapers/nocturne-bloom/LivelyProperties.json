@@ -1,0 +1,40 @@
+{
+  "bloom": {
+    "text": "Bloom pulse",
+    "type": "slider",
+    "value": 1,
+    "min": 0.1,
+    "max": 2.5,
+    "step": 0.05
+  },
+  "glow": {
+    "text": "Luminance",
+    "type": "slider",
+    "value": 64,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "petals": {
+    "text": "Petal count",
+    "type": "slider",
+    "value": 13,
+    "min": 7,
+    "max": 24,
+    "step": 1
+  },
+  "drift": {
+    "text": "Orbit drift",
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": ["Rose Quartz", "Moon Mint", "Solar Amber"]
+  }
+}

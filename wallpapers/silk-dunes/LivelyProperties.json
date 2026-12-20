@@ -1,0 +1,40 @@
+{
+  "layers": {
+    "text": "Dune layers",
+    "type": "slider",
+    "value": 26,
+    "min": 8,
+    "max": 48,
+    "step": 1
+  },
+  "speed": {
+    "text": "Fold speed",
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+  },
+  "amplitude": {
+    "text": "Fold height",
+    "type": "slider",
+    "value": 58,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "glow": {
+    "text": "Crest light",
+    "type": "slider",
+    "value": 54,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": ["Dune Gold", "Rose Sand", "Arctic Silk"]
+  }
+}

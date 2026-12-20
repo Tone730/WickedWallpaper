@@ -1,0 +1,40 @@
+{
+  "drizzle": {
+    "text": "Rain density",
+    "type": "slider",
+    "value": 130,
+    "min": 30,
+    "max": 320,
+    "step": 10
+  },
+  "drift": {
+    "text": "Drop drift",
+    "type": "slider",
+    "value": 46,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "bokeh": {
+    "text": "City lights",
+    "type": "slider",
+    "value": 68,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "glow": {
+    "text": "Streak glow",
+    "type": "slider",
+    "value": 58,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": ["Midnight Teal", "Amber City", "Violet Dusk"]
+  }
+}

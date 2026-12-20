@@ -1,0 +1,17 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Ion Tide",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Luminous interference lines rolling like a slow electronic ocean. Built for Wicked Wallpaper.",
+  "Author": "Wicked Wallpaper",
+  "License": "CC0-1.0",
+  "Contact": "https://github.com/lively-community/lively",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": ["wicked", "waves", "neon", "ambient", "animated"],
+  "Version": 1
+}

@@ -1,0 +1,37 @@
+{
+  "embers": {
+    "text": "Ember density",
+    "type": "slider",
+    "value": 72,
+    "min": 20,
+    "max": 100,
+    "step": 1
+  },
+  "wind": {
+    "text": "Wind",
+    "type": "slider",
+    "value": 28,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "heat": {
+    "text": "Heat",
+    "type": "slider",
+    "value": 58,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": ["Volcanic Ember", "Cold Plasma", "Violet Ash"]
+  },
+  "smoke": {
+    "text": "Atmospheric haze",
+    "type": "checkbox",
+    "value": true
+  }
+}

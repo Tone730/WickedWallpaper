@@ -1,0 +1,40 @@
+{
+  "speed": {
+    "text": "Tide speed",
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+  },
+  "amplitude": {
+    "text": "Wave amplitude",
+    "type": "slider",
+    "value": 58,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "glow": {
+    "text": "Line glow",
+    "type": "slider",
+    "value": 62,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "lines": {
+    "text": "Line count",
+    "type": "slider",
+    "value": 46,
+    "min": 12,
+    "max": 80,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": ["Ion Blue", "Solar Flux", "Verdant Signal"]
+  }
+}

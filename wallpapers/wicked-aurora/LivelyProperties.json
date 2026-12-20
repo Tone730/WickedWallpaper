@@ -1,0 +1,37 @@
+{
+  "speed": {
+    "text": "Drift speed",
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+  },
+  "intensity": {
+    "text": "Aurora intensity",
+    "type": "slider",
+    "value": 68,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "glow": {
+    "text": "Glow",
+    "type": "slider",
+    "value": 62,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "palette": {
+    "text": "Palette",
+    "type": "dropdown",
+    "value": 0,
+    "items": ["Spectral Ice", "Solar Ember", "Deep Verdant"]
+  },
+  "showStars": {
+    "text": "Stars",
+    "type": "checkbox",
+    "value": true
+  }
+}

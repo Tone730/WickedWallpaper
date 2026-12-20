@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "name": "Wicked Essentials",
+  "description": "Original ambient wallpapers built for Wicked Wallpaper.",
+  "license": "CC0-1.0",
+  "wallpapers": [
+    {
+      "id": "wicked-aurora",
+      "title": "Wicked Aurora",
+      "description": "Slow spectral curtains drifting over a quiet polar horizon.",
+      "folder": "wicked-aurora",
+      "tags": ["aurora", "night", "ambient"]
+    },
+    {
+      "id": "nocturne-bloom",
+      "title": "Nocturne Bloom",
+      "description": "A luminous night flower breathing in slow, layered light.",
+      "folder": "nocturne-bloom",
+      "tags": ["flower", "bloom", "ambient"]
+    },
+    {
+      "id": "cinder-drift",
+      "title": "Cinder Drift",
+      "description": "Embers rising through a dark volcanic haze.",
+      "folder": "cinder-drift",
+      "tags": ["embers", "fire", "ambient"]
+    },
+    {
+      "id": "ion-tide",
+      "title": "Ion Tide",
+      "description": "Luminous interference lines rolling like a slow electronic ocean.",
+      "folder": "ion-tide",
+      "tags": ["waves", "neon", "ambient"]
+    },
+    {
+      "id": "glass-rain",
+      "title": "Glass Rain",
+      "description": "Rain sliding down a dark window pane over out-of-focus city lights.",
+      "folder": "glass-rain",
+      "tags": ["rain", "night", "bokeh", "ambient"]
+    },
+    {
+      "id": "silk-dunes",
+      "title": "Silk Dunes",
+      "description": "Layered silk dunes folding through warm dusk light.",
+      "folder": "silk-dunes",
+      "tags": ["dunes", "sunset", "silk", "ambient"]
+    }
+  ]
+}
