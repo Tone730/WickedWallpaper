@@ -167,7 +167,7 @@ namespace Lively.Services
         private List<(LibraryModel Model, string Title)> FindCandidates(
             WickedPlaylistSettingsModel playlist)
         {
-            var result = new List<(LibraryModel, string)>();
+            var result = new List<(LibraryModel Model, string Title)>();
             try
             {
                 var installDir = Path.Combine(userSettings.Settings.WallpaperDir,
