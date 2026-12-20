@@ -53,13 +53,16 @@ Write-Host "Version: $Version" -ForegroundColor Green
 Write-Host "Output: $OutputDir" -ForegroundColor Green
 Write-Host ""
 
-# Check for WiX Toolset
-$wixPath = "C:\Program Files (x86)\WiX Toolset v4.0\bin\wix.exe"
+# Check for WiX Toolset (dotnet global tool or installed)
+$wixPath = "$env:USERPROFILE\.dotnet\tools\wix.exe"
+if (-not (Test-Path $wixPath)) {
+    $wixPath = "C:\Program Files (x86)\WiX Toolset v4.0\bin\wix.exe"
+}
 if (-not (Test-Path $wixPath)) {
     $wixPath = "C:\Program Files\WiX Toolset v4.0\bin\wix.exe"
 }
 if (-not (Test-Path $wixPath)) {
-    Write-Error "WiX Toolset v4.0 not found. Please install WiX Toolset v4.0 from https://wixtoolset.org/"
+    Write-Error "WiX Toolset v4.0 not found. Please install WiX Toolset v4.0 from https://wixtoolset.org/ or run 'dotnet tool install --global wix'"
     exit 1
 }
 Write-Host "Found WiX Toolset at: $wixPath" -ForegroundColor Green

@@ -98,4 +98,12 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <!-- Parked until their Grpc.Client / UI.Shared dependencies are wired into this project -->
+  <ItemGroup>
+    <Compile Remove="Services\MultiMonitorWallpaperManager.cs" />
+    <Compile Remove="Services\PerformanceMonitorService.cs" />
+    <Compile Remove="Services\SlideshowService.cs" />
+    <Compile Remove="Services\WallpaperEffectsEngine.cs" />
+  </ItemGroup>
+
 </Project>

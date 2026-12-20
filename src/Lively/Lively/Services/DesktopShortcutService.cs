@@ -110,7 +110,8 @@ namespace Lively.Services
             try
             {
                 // Use SHGetKnownFolderPath for modern Windows
-                var result = SHGetKnownFolderPath(ref DesktopFolderGuid, 0, IntPtr.Zero, out IntPtr ppszPath);
+                var folderGuid = DesktopFolderGuid;
+                var result = SHGetKnownFolderPath(ref folderGuid, 0, IntPtr.Zero, out IntPtr ppszPath);
                 if (result == 0 && ppszPath != IntPtr.Zero)
                 {
                     var path = Marshal.PtrToStringUni(ppszPath);
