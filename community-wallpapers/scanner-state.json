@@ -1,5 +1,8 @@
 {
-  "cursors": {},
+  "cursors": {
+    "commons-mount-fuji": 3,
+    "openverse-japan-night": 3
+  },
   "seen": {
     "artic:10932": {
       "added": "2026-12-20",
@@ -78,6 +81,17 @@
       "source_id": "18307",
       "status": "added",
       "title": "Shirasuka: Shiomi Slope,no. 33",
+      "width": 3000
+    },
+    "artic:18327": {
+      "added": "2026-12-21",
+      "height": 2001,
+      "license": "CC0-1.0",
+      "slug": "miya-shichiri-ferry-crossing-gate-to-the",
+      "source": "artic",
+      "source_id": "18327",
+      "status": "added",
+      "title": "Miya: Shichiri Ferry Crossing, Gate to the Atsuta Shrine, and Nezame Vill...",
       "width": 3000
     },
     "artic:19037": {
@@ -191,6 +205,17 @@
       "title": "Kanbara: Evening Snow",
       "width": 3000
     },
+    "artic:33412": {
+      "added": "2026-12-21",
+      "height": 1993,
+      "license": "CC0-1.0",
+      "slug": "mount-fuji-in-winter",
+      "source": "artic",
+      "source_id": "33412",
+      "status": "added",
+      "title": "Mount Fuji in Winter",
+      "width": 3000
+    },
     "artic:3652": {
       "added": "2026-12-20",
       "height": 2033,
@@ -278,6 +303,17 @@
       "title": "Aurora borealis over Eielson Air Force Base, Alaska",
       "width": 3008
     },
+    "commons:177190908": {
+      "added": "2026-12-21",
+      "height": 2160,
+      "license": "CC0-1.0",
+      "slug": "fuji-san-sunrise-flickr-romainguy",
+      "source": "commons",
+      "source_id": "177190908",
+      "status": "added",
+      "title": "Fuji-san Sunrise - Flickr - romainguy",
+      "width": 3840
+    },
     "commons:195909469": {
       "added": "2026-12-20",
       "height": 2880,
@@ -338,11 +374,14 @@
     "evening snow at mimeguri eight views of the sumida river": "evening-snow-at-mimeguri-eight-views-of-the",
     "evening view of eight famous sites at kanazawa": "evening-view-of-eight-famous-sites-at",
     "fuji from ommayagashi with twilight over ryogoku bridge": "fuji-from-ommayagashi-with-twilight-over",
+    "fuji san sunrise flickr romainguy": "fuji-san-sunrise-flickr-romainguy",
     "hiroshige a village in the snow": "hiroshige-a-village-in-the-snow",
     "kanbara evening snow": "kanbara-evening-snow",
     "mishima morning mist": "mishima-morning-mist",
+    "miya shichiri ferry crossing gate to the atsuta shrine and nezame vill": "miya-shichiri-ferry-crossing-gate-to-the",
     "mount fuji from hotel mt fuji": "mount-fuji-from-hotel-mt-fuji",
     "mount fuji from lake yamanaka": "mount-fuji-from-lake-yamanaka",
+    "mount fuji in winter": "mount-fuji-in-winter",
     "okabe mount utsu no 22": "okabe-mount-utsu-no-22",
     "shirasuka shiomi slope no 33": "shirasuka-shiomi-slope-no-33",
     "shower below the summit": "shower-below-the-summit",
@@ -354,6 +393,6 @@
     "togetsu bridge at arashiyama in yamashiro province": "togetsu-bridge-at-arashiyama-in-yamashiro",
     "twilight moon at the ryogoku bridge": "twilight-moon-at-the-ryogoku-bridge"
   },
-  "updated": "2026-12-20T22:06:18Z",
+  "updated": "2026-12-21T15:52:41Z",
   "version": 1
 }

@@ -1,0 +1,46 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Mount Fuji in Winter",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Mount Fuji in Winter by Katsushika Hokusai (c. 1814). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Katsushika Hokusai",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/33412",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "snow",
+    "mountain",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art",
+    "woodblock"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Mount Fuji in Winter",
+    "Artist": "Katsushika Hokusai",
+    "Date": "c. 1814",
+    "Id": "33412",
+    "Url": "https://www.artic.edu/artworks/33412",
+    "Image": "https://www.artic.edu/iiif/2/a5b8141c-1684-f903-1e6b-0ccb602020ef/full/!3000,3000/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Hokusai",
+    "Width": 3000,
+    "Height": 1993
+  }
+}

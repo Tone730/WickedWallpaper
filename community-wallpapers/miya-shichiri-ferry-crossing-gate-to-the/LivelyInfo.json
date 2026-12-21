@@ -1,0 +1,46 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Miya: Shichiri Ferry Crossing, Gate to the Atsuta Shrine, and Nezame Vill...",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Miya: Shichiri Ferry Crossing, Gate to the Atsuta Shrine, and Nezame Vill... by Utagawa Hiroshige (c. 1847/52). Real public-domain artwork from Art Institute of Chicago, shared under CC0-1.0.",
+  "Author": "Utagawa Hiroshige",
+  "License": "CC0-1.0",
+  "Contact": "https://www.artic.edu/artworks/18327",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "sea",
+    "shrine",
+    "ukiyo-e",
+    "japan",
+    "print",
+    "museum-art",
+    "woodblock"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Art Institute of Chicago",
+    "Title": "Miya: Shichiri Ferry Crossing, Gate to the Atsuta Shrine, and Nezame Vill...",
+    "Artist": "Utagawa Hiroshige",
+    "Date": "c. 1847/52",
+    "Id": "18327",
+    "Url": "https://www.artic.edu/artworks/18327",
+    "Image": "https://www.artic.edu/iiif/2/1105e4ec-d5ae-fcbe-edf3-6a9e14143170/full/!3000,3000/0/default.jpg",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Hiroshige",
+    "Width": 3000,
+    "Height": 2001
+  }
+}

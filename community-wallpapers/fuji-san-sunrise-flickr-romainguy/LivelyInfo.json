@@ -1,0 +1,44 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Fuji-san Sunrise - Flickr - romainguy",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Fuji-san Sunrise - Flickr - romainguy by Romain Guy from San Francisco, USA (20 March 2025, 06:14). Real public-domain artwork from Wikimedia Commons, shared under CC0-1.0.",
+  "Author": "Romain Guy from San Francisco, USA",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Fuji-san_Sunrise_-_Flickr_-_romainguy.jpg",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "sunset",
+    "mountain",
+    "japan",
+    "photograph",
+    "wikimedia"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-1",
+    "Media": "media.jpg"
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Fuji-san Sunrise - Flickr - romainguy",
+    "Artist": "Romain Guy from San Francisco, USA",
+    "Date": "20 March 2025, 06:14",
+    "Id": "177190908",
+    "Url": "https://commons.wikimedia.org/wiki/File:Fuji-san_Sunrise_-_Flickr_-_romainguy.jpg",
+    "Image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Fuji-san_Sunrise_-_Flickr_-_romainguy.jpg/3840px-Fuji-san_Sunrise_-_Flickr_-_romainguy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "Mount Fuji landscape filetype:bitmap",
+    "Width": 3840,
+    "Height": 2160
+  }
+}
