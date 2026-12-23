@@ -1,0 +1,50 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Timelapse Joshua Tree Clouds and Sunset Near West Entrance",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Timelapse Joshua Tree Clouds and Sunset Near West Entrance by Unknown artist (2021-05-07). Real public-domain live video from Wikimedia Commons, shared under Public Domain. Loops silently (no audible sound track).",
+  "Author": "Unknown artist",
+  "License": "Public Domain",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Timelapse_Joshua_Tree_Clouds_and_Sunset_Near_West_Entrance.webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "sunset",
+    "clouds",
+    "live",
+    "video",
+    "wikimedia",
+    "time-lapse",
+    "silent"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": false
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Timelapse Joshua Tree Clouds and Sunset Near West Entrance",
+    "Artist": "Unknown artist",
+    "Date": "2021-05-07",
+    "Id": "105031175",
+    "Url": "https://commons.wikimedia.org/wiki/File:Timelapse_Joshua_Tree_Clouds_and_Sunset_Near_West_Entrance.webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/Timelapse_Joshua_Tree_Clouds_and_Sunset_Near_West_Entrance.webm/Timelapse_Joshua_Tree_Clouds_and_Sunset_Near_West_Entrance.webm.1080p.vp9.webm",
+    "License": "Public Domain",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "FoundWith": "Category:Videos of sunsets",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 15.1,
+    "Audio": "no"
+  }
+}

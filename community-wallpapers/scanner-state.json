@@ -1,6 +1,8 @@
 {
   "cursors": {
     "commons-mount-fuji": 3,
+    "live-sunsets": 3,
+    "live-waterfalls": 3,
     "openverse-japan-night": 3
   },
   "seen": {
@@ -359,6 +361,20 @@
       "title": "Hiroshige, A village in the snow",
       "width": 2929
     },
+    "live:105031175": {
+      "added": "2026-12-23",
+      "audio": false,
+      "duration": 15.1,
+      "height": 1080,
+      "kind": "video",
+      "license": "Public Domain",
+      "slug": "timelapse-joshua-tree-clouds-and-sunset-near",
+      "source": "live",
+      "source_id": "105031175",
+      "status": "added",
+      "title": "Timelapse Joshua Tree Clouds and Sunset Near West Entrance",
+      "width": 1920
+    },
     "live:164552484": {
       "added": "2026-12-20",
       "audio": false,
@@ -494,10 +510,11 @@
     "the evening bell at miidera": "the-evening-bell-at-miidera",
     "the gion temple in snow": "the-gion-temple-in-snow",
     "time lapse aurora borealis close to berlin on oktober 01 2025": "time-lapse-aurora-borealis-close-to-berlin-on",
+    "timelapse joshua tree clouds and sunset near west entrance": "timelapse-joshua-tree-clouds-and-sunset-near",
     "tofuku ji kyoto": "tofuku-ji-kyoto",
     "togetsu bridge at arashiyama in yamashiro province": "togetsu-bridge-at-arashiyama-in-yamashiro",
     "twilight moon at the ryogoku bridge": "twilight-moon-at-the-ryogoku-bridge"
   },
-  "updated": "2026-12-21T15:52:41Z",
+  "updated": "2026-12-23T03:19:04Z",
   "version": 1
 }

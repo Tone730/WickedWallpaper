@@ -5,7 +5,7 @@ the community workflow refreshes this file after each accepted submission.
 
 Public gallery: https://tone730.github.io/WickedWallpaper/
 
-33 community wallpaper(s):
+34 community wallpaper(s):
 
 | Wallpaper | Type | Author | License | Tags | Original source | Folder | Download |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -39,6 +39,7 @@ Public gallery: https://tone730.github.io/WickedWallpaper/
 | The Evening Bell at Miidera | Picture | Utagawa Hiroshige | CC0-1.0 | community, public-domain, night, sunset, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/25242) | `community-wallpapers/the-evening-bell-at-miidera` | [zip](https://tone730.github.io/WickedWallpaper/packs/the-evening-bell-at-miidera.zip) |
 | The Gion Temple in Snow | Picture | Utagawa Hiroshige | CC0-1.0 | community, public-domain, snow, shrine, ukiyo-e, japan, print, museum-art, woodblock | [Art Institute of Chicago](https://www.artic.edu/artworks/25317) | `community-wallpapers/the-gion-temple-in-snow` | [zip](https://tone730.github.io/WickedWallpaper/packs/the-gion-temple-in-snow.zip) |
 | Time Lapse - Aurora Borealis close to Berlin on Oktober 01, 2025 | Live video, silent | Fritzchens Fritz | CC0-1.0 | community, public-domain, aurora, live, video, wikimedia, silent | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Time_Lapse_-_Aurora_Borealis_close_to_Berlin_on_Oktober_01,_2025.webm) | `community-wallpapers/time-lapse-aurora-borealis-close-to-berlin-on` | [zip](https://tone730.github.io/WickedWallpaper/packs/time-lapse-aurora-borealis-close-to-berlin-on.zip) |
+| Timelapse Joshua Tree Clouds and Sunset Near West Entrance | Live video, silent | Unknown artist | Public Domain | community, public-domain, sunset, clouds, live, video, wikimedia, time-lapse, silent | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Timelapse_Joshua_Tree_Clouds_and_Sunset_Near_West_Entrance.webm) | `community-wallpapers/timelapse-joshua-tree-clouds-and-sunset-near` | [zip](https://tone730.github.io/WickedWallpaper/packs/timelapse-joshua-tree-clouds-and-sunset-near.zip) |
 | Tofuku-ji, Kyoto | Picture | lumoplank | CC0-1.0 | community, public-domain, japan, photograph, wikimedia | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tofuku-ji,_Kyoto_-_Tofukuji6593.jpg) | `community-wallpapers/tofuku-ji-kyoto` | [zip](https://tone730.github.io/WickedWallpaper/packs/tofuku-ji-kyoto.zip) |
 | Togetsu Bridge at Arashiyama in Yamashiro Province | Picture | Katsushika Hokusai | CC0-1.0 | community, public-domain, river, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/3652) | `community-wallpapers/togetsu-bridge-at-arashiyama-in-yamashiro` | [zip](https://tone730.github.io/WickedWallpaper/packs/togetsu-bridge-at-arashiyama-in-yamashiro.zip) |
 | Twilight Moon at the Ryogoku Bridge | Picture | Utagawa Hiroshige | CC0-1.0 | community, public-domain, moon, river, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/25417) | `community-wallpapers/twilight-moon-at-the-ryogoku-bridge` | [zip](https://tone730.github.io/WickedWallpaper/packs/twilight-moon-at-the-ryogoku-bridge.zip) |
