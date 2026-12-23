@@ -19,6 +19,11 @@
   `Videos from the Okanagan`). Non-scenic matches (sports, ceremonies,
   talking-head clips, vehicles, animations, adult content) are filtered out.
   Commons API calls are throttled and retried when CirrusSearch reports busy.
+- 2 more curated live videos with sound from a `--require-audio` scan:
+  Mojave Desert Sunset (letterbox bars cropped, ending fade trimmed, full
+  1920x1080) and Morgenstimmung am Drachenberg 01. 4 non-scenic candidates
+  (suburban street, NASA satellite animation with title card, dark night street
+  with pedestrian, muddy pond macro) were curated out and marked `rejected`.
 - 21 more curated live video wallpapers (20 with real sound, 1 silent):
   Glimpses of Lake Okanagan, Okanagan Lakeshore at Boyce-Gyro Beach, Southern
   view of Rattlesnake Island, Winter Maude Roxby Wetlands, Bigora Waterfall,

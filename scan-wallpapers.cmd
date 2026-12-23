@@ -16,6 +16,8 @@ rem       Add a specific public-domain Wikimedia Commons live video.
 rem   scan-wallpapers.cmd auto --source live --count 2
 rem       Add live videos only.
 rem   scan-wallpapers.cmd auto --source all --count 5
+rem   scan-wallpapers.cmd auto --source live --count 5 --require-audio
+rem       Add live videos that have real sound (silent clips are skipped).
 rem
 rem Requires Python 3.10+, Pillow (pip install pillow) and, for live video
 rem previews/audio checks, ffmpeg/ffprobe on PATH.

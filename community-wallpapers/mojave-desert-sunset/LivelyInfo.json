@@ -1,0 +1,49 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Mojave Desert Sunset",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Mojave Desert Sunset by blmcalifornia (22 May 2018). Real public-domain live video from Wikimedia Commons, shared under Public Domain. Plays with real ambient sound: turn on 'Play sound' in the wallpaper settings (loops silently until then).",
+  "Author": "blmcalifornia",
+  "License": "Public Domain",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Mojave_Desert_Sunset_(40480403760).webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "sunset",
+    "desert",
+    "live",
+    "video",
+    "wikimedia",
+    "with-sound"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": true
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Mojave Desert Sunset",
+    "Artist": "blmcalifornia",
+    "Date": "22 May 2018",
+    "Id": "165903887",
+    "Url": "https://commons.wikimedia.org/wiki/File:Mojave_Desert_Sunset_(40480403760).webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Mojave_Desert_Sunset_%2840480403760%29.webm/Mojave_Desert_Sunset_%2840480403760%29.webm.1080p.vp9.webm",
+    "License": "Public Domain",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "FoundWith": "Category:Videos of deserts",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 10.6,
+    "Audio": "yes"
+  }
+}

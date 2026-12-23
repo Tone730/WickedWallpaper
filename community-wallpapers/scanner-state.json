@@ -1,8 +1,14 @@
 {
   "cursors": {
     "commons-mount-fuji": 3,
-    "live-sunsets": 3,
-    "live-waterfalls": 3,
+    "live-cc0-lake": 3,
+    "live-cc0-sunrise": 3,
+    "live-forests": 3,
+    "live-oceans": 3,
+    "live-snow": 3,
+    "live-sunsets": 5,
+    "live-waterfalls": 5,
+    "live-waters": 3,
     "openverse-japan-night": 3
   },
   "seen": {
@@ -419,6 +425,16 @@
       "title": "Gezeitenstufe",
       "width": 1920
     },
+    "live:136085544": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "136085544",
+      "status": "rejected",
+      "title": "Como Falls in Hokah, Minnesota"
+    },
     "live:145164794": {
       "added": "2026-12-23",
       "audio": true,
@@ -478,6 +494,61 @@
       "title": "20240616 Raindrops roof basilica Panewniki",
       "width": 1920
     },
+    "live:151121256": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "151121256",
+      "status": "rejected",
+      "title": "Clouds 101"
+    },
+    "live:151492279": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "151492279",
+      "status": "rejected",
+      "title": "Forest Health Survey 2020"
+    },
+    "live:151548475": {
+      "added": "2026-12-23",
+      "audio": true,
+      "duration": 60.7,
+      "height": 1080,
+      "kind": "video",
+      "license": "Public Domain",
+      "note": "curated out: NASA satellite animation with title card",
+      "slug": null,
+      "source": "live",
+      "source_id": "151548475",
+      "status": "rejected",
+      "title": "An Ocean in Bloom",
+      "width": 1920
+    },
+    "live:163879119": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "163879119",
+      "status": "rejected",
+      "title": "Polarlichter 16. April 2025"
+    },
+    "live:164168626": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "164168626",
+      "status": "rejected",
+      "title": "Eruptive Activity for Kilauea Into the New Year"
+    },
     "live:164552484": {
       "added": "2026-12-20",
       "audio": false,
@@ -505,6 +576,30 @@
       "status": "added",
       "title": "River Eden Stream At Strathmiglo",
       "width": 1440
+    },
+    "live:165900356": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "165900356",
+      "status": "rejected",
+      "title": "HAVO 20230607 timeplapse LAVA LAKE VIDEO J Wei"
+    },
+    "live:165903887": {
+      "added": "2026-12-23",
+      "audio": true,
+      "duration": 13.4,
+      "height": 1080,
+      "kind": "video",
+      "license": "Public Domain",
+      "slug": "mojave-desert-sunset",
+      "source": "live",
+      "source_id": "165903887",
+      "status": "added",
+      "title": "Mojave Desert Sunset",
+      "width": 1920
     },
     "live:169009875": {
       "added": "2026-12-20",
@@ -548,6 +643,16 @@
       "title": "Time Lapse - Aurora Borealis close to Berlin on Oktober 01, 2025",
       "width": 1920
     },
+    "live:180037874": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "180037874",
+      "status": "rejected",
+      "title": "Snow falling in Charlton MA"
+    },
     "live:180672367": {
       "added": "2026-12-23",
       "audio": true,
@@ -577,6 +682,35 @@
       "title": "Forster breakwater and beach",
       "width": 1920
     },
+    "live:192340766": {
+      "added": "2026-12-23",
+      "audio": true,
+      "duration": 46.6,
+      "height": 1080,
+      "kind": "video",
+      "license": "CC0-1.0",
+      "note": "curated out: suburban street, not scenic",
+      "slug": null,
+      "source": "live",
+      "source_id": "192340766",
+      "status": "rejected",
+      "title": "Storm in Indianapolis - May 2026 - Sarah Stierch",
+      "width": 1920
+    },
+    "live:194543745": {
+      "added": "2026-12-23",
+      "audio": true,
+      "duration": 9.6,
+      "height": 1080,
+      "kind": "video",
+      "license": "CC0-1.0",
+      "slug": "morgenstimmung-am-drachenberg-01",
+      "source": "live",
+      "source_id": "194543745",
+      "status": "added",
+      "title": "Morgenstimmung am Drachenberg 01",
+      "width": 1920
+    },
     "live:195387287": {
       "added": "2026-12-23",
       "audio": true,
@@ -604,6 +738,21 @@
       "source_id": "200080601",
       "status": "added",
       "title": "Kullaojan putous 7",
+      "width": 1920
+    },
+    "live:36479800": {
+      "added": "2026-12-23",
+      "audio": true,
+      "duration": 26.4,
+      "height": 1080,
+      "kind": "video",
+      "license": "CC0-1.0",
+      "note": "curated out: muddy pond macro, not scenic",
+      "slug": null,
+      "source": "live",
+      "source_id": "36479800",
+      "status": "rejected",
+      "title": "Pantala flavescens-Wandering gliders laying eggs",
       "width": 1920
     },
     "live:38075417": {
@@ -718,6 +867,46 @@
       "title": "Blue Hour in Braeloch, overlooking Okanagan Lake toward Gellatly Bay",
       "width": 1440
     },
+    "live:48496112": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "48496112",
+      "status": "rejected",
+      "title": "30s Time lapse of Sunrise at the shore line of Raymer Bay on Okanagan Lak..."
+    },
+    "live:52344390": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "52344390",
+      "status": "rejected",
+      "title": "Dying Light on Okanagan Mountain"
+    },
+    "live:60703599": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "60703599",
+      "status": "rejected",
+      "title": "Timelapse of Clouds over Bellevue Canyon"
+    },
+    "live:64426081": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "64426081",
+      "status": "rejected",
+      "title": "Recovering from the 2003 wildfire in the Okanagan Highlands in Winter, of..."
+    },
     "live:65002322": {
       "added": "2026-12-23",
       "audio": true,
@@ -775,6 +964,16 @@
       "status": "rejected",
       "title": "Rain in Rivne 2",
       "width": 1906
+    },
+    "live:72157773": {
+      "added": "2026-12-23",
+      "kind": "video",
+      "note": "curated out: silent (require-audio)",
+      "slug": null,
+      "source": "live",
+      "source_id": "72157773",
+      "status": "rejected",
+      "title": "Full Path of East Coast Nor'Easter Blizzard Captured by Satellite January..."
     },
     "live:74358550": {
       "added": "2026-12-23",
@@ -931,6 +1130,21 @@
       "status": "rejected",
       "title": "A Wide Dry Desert Wash at Red Rock Canyon NCA",
       "width": 1920
+    },
+    "live:98731006": {
+      "added": "2026-12-23",
+      "audio": true,
+      "duration": 26.1,
+      "height": 1080,
+      "kind": "video",
+      "license": "CC0-1.0",
+      "note": "curated out: dark night street with pedestrian",
+      "slug": null,
+      "source": "live",
+      "source_id": "98731006",
+      "status": "rejected",
+      "title": "Malasaña-snow-03",
+      "width": 1920
     }
   },
   "titles": {
@@ -970,6 +1184,8 @@
     "kullaojan putous 7": "kullaojan-putous-7",
     "mishima morning mist": "mishima-morning-mist",
     "miya shichiri ferry crossing gate to the atsuta shrine and nezame vill": "miya-shichiri-ferry-crossing-gate-to-the",
+    "mojave desert sunset": "mojave-desert-sunset",
+    "morgenstimmung am drachenberg 01": "morgenstimmung-am-drachenberg-01",
     "mount fuji from hotel mt fuji": "mount-fuji-from-hotel-mt-fuji",
     "mount fuji from lake yamanaka": "mount-fuji-from-lake-yamanaka",
     "mount fuji in winter": "mount-fuji-in-winter",
@@ -995,6 +1211,6 @@
     "twilight moon at the ryogoku bridge": "twilight-moon-at-the-ryogoku-bridge",
     "winter maude roxby wetlands": "winter-maude-roxby-wetlands"
   },
-  "updated": "2026-12-23",
+  "updated": "2026-12-23T04:48:33Z",
   "version": 1
 }

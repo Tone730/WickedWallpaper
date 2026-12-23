@@ -5,7 +5,7 @@ the community workflow refreshes this file after each accepted submission.
 
 Public gallery: https://tone730.github.io/WickedWallpaper/
 
-55 community wallpaper(s):
+57 community wallpaper(s):
 
 | Wallpaper | Type | Author | License | Tags | Original source | Folder | Download |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -40,6 +40,8 @@ Public gallery: https://tone730.github.io/WickedWallpaper/
 | Kullaojan putous 7 | Live video, sound | MKFI | Public Domain | community, public-domain, waterfall, live, video, wikimedia, with-sound | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kullaojan_putous_7.webm) | `community-wallpapers/kullaojan-putous-7` | [zip](https://tone730.github.io/WickedWallpaper/packs/kullaojan-putous-7.zip) |
 | Mishima: Morning Mist | Picture | Utagawa Hiroshige | CC0-1.0 | community, public-domain, rain, ukiyo-e, japan, print, museum-art | [Art Institute of Chicago](https://www.artic.edu/artworks/149126) | `community-wallpapers/mishima-morning-mist` | [zip](https://tone730.github.io/WickedWallpaper/packs/mishima-morning-mist.zip) |
 | Miya: Shichiri Ferry Crossing, Gate to the Atsuta Shrine, and Nezame Vill... | Picture | Utagawa Hiroshige | CC0-1.0 | community, public-domain, sea, shrine, ukiyo-e, japan, print, museum-art, woodblock | [Art Institute of Chicago](https://www.artic.edu/artworks/18327) | `community-wallpapers/miya-shichiri-ferry-crossing-gate-to-the` | [zip](https://tone730.github.io/WickedWallpaper/packs/miya-shichiri-ferry-crossing-gate-to-the.zip) |
+| Mojave Desert Sunset | Live video, sound | blmcalifornia | Public Domain | community, public-domain, sunset, desert, live, video, wikimedia, with-sound | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mojave_Desert_Sunset_(40480403760).webm) | `community-wallpapers/mojave-desert-sunset` | [zip](https://tone730.github.io/WickedWallpaper/packs/mojave-desert-sunset.zip) |
+| Morgenstimmung am Drachenberg 01 | Live video, sound | NutzerAusBerlin | CC0-1.0 | community, public-domain, live, video, wikimedia, with-sound | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Morgenstimmung_am_Drachenberg_01.webm) | `community-wallpapers/morgenstimmung-am-drachenberg-01` | [zip](https://tone730.github.io/WickedWallpaper/packs/morgenstimmung-am-drachenberg-01.zip) |
 | Mount Fuji from Hotel Mt Fuji | Picture | Alpsdake | CC0-1.0 | community, public-domain, mountain, japan, photograph, wikimedia | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Hotel_Mt_Fuji_1995-2-7.jpg) | `community-wallpapers/mount-fuji-from-hotel-mt-fuji` | [zip](https://tone730.github.io/WickedWallpaper/packs/mount-fuji-from-hotel-mt-fuji.zip) |
 | Mount Fuji from Lake Yamanaka | Picture | Alpsdake | CC0-1.0 | community, public-domain, mountain, river, japan, photograph, wikimedia | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Yamanaka_1994-12-10.jpg) | `community-wallpapers/mount-fuji-from-lake-yamanaka` | [zip](https://tone730.github.io/WickedWallpaper/packs/mount-fuji-from-lake-yamanaka.zip) |
 | Mount Fuji in Winter | Picture | Katsushika Hokusai | CC0-1.0 | community, public-domain, snow, mountain, ukiyo-e, japan, print, museum-art, woodblock | [Art Institute of Chicago](https://www.artic.edu/artworks/33412) | `community-wallpapers/mount-fuji-in-winter` | [zip](https://tone730.github.io/WickedWallpaper/packs/mount-fuji-in-winter.zip) |
