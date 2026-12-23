@@ -178,6 +178,14 @@ a high share of recent nature videos with real ambient sound. Non-scenic
 matches (sports events, talking-head clips, vehicles, adult content) are
 filtered out automatically.
 
+To add only videos with audible sound, pass `--require-audio` (silent clips
+are detected with a cheap 2.3 MB byte-range audio check and skipped without
+downloading the whole file):
+
+```powershell
+python tools\wallpaper_scanner.py auto --source live --count 5 --require-audio
+```
+
 The scheduled workflow `.github/workflows/scanner.yml` adds up to 3 new
 wallpapers every Monday (round-robin across museum art, Commons photos and
 live videos) and redeploys the gallery. Added folders record their

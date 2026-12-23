@@ -681,6 +681,64 @@ class ScannerLiveTests(unittest.TestCase):
             self.assertEqual(entry["kind"], "video")
             self.assertFalse(entry["has_audio"])
 
+    def test_remote_audio_audible_uses_range_sample(self):
+        with mock.patch.object(scanner.shutil, "which", return_value="ffprobe"), \
+             mock.patch.object(scanner, "http_get", return_value=fake_webm()) as get, \
+             mock.patch.object(lib, "media_has_audible_sound", return_value=True):
+            self.assertTrue(scanner.remote_audio_audible("https://example.test/v.webm"))
+        headers = get.call_args.kwargs["headers"]
+        self.assertTrue(headers["Range"].startswith("bytes=0-"))
+        self.assertEqual(get.call_args.kwargs["max_bytes"], 2_300_000)
+        with mock.patch.object(scanner.shutil, "which", return_value=None):
+            self.assertIsNone(scanner.remote_audio_audible("https://example.test/v.webm"))
+
+    def test_require_audio_skips_silent_before_full_download(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "community-wallpapers"
+            root.mkdir()
+            state = scanner.load_state(root / "scanner-state.json")
+            cand = make_video_candidate(source_id="77", title="Silent Lake")
+            with mock.patch.object(scanner, "remote_audio_audible", return_value=False), \
+                 mock.patch.object(scanner, "http_get") as get, \
+                 mock.patch.object(scanner, "prepare_video") as prep:
+                result = scanner.add_candidate(
+                    cand, root=root, state=state, min_width=1600, min_aspect=1.22,
+                    require_audio=True, log=lambda *a, **k: None)
+            self.assertIsNone(result)
+            get.assert_not_called()
+            prep.assert_not_called()
+            self.assertFalse((root / "silent-lake").exists())
+            entry = state["seen"]["live:77"]
+            self.assertEqual(entry["status"], "rejected")
+            self.assertIn("require-audio", entry["note"])
+            self.assertEqual(lib.community_entries(root), [])
+
+    def test_require_audio_adds_audible_video(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "community-wallpapers"
+            root.mkdir()
+            state = scanner.load_state(root / "scanner-state.json")
+            cand = make_video_candidate(source_id="78", title="Audible River")
+
+            def fake_prepare(data, candidate, dest):
+                dest.write_bytes(data)
+                return {"width": 1920, "height": 1080, "duration": 30.0,
+                        "audio": True, "audio_checked": True, "suffix": ".webm",
+                        "size": len(data)}
+
+            with mock.patch.object(scanner, "remote_audio_audible", return_value=True) as pre, \
+                 mock.patch.object(scanner, "http_get", return_value=fake_webm()), \
+                 mock.patch.object(scanner, "prepare_video", side_effect=fake_prepare), \
+                 mock.patch.object(lib, "make_preview",
+                                   side_effect=lambda s, d, t: d.write_bytes(lib._placeholder_png(t))):
+                result = scanner.add_candidate(
+                    cand, root=root, state=state, min_width=1600, min_aspect=1.22,
+                    require_audio=True, log=lambda *a, **k: None)
+            self.assertIsNotNone(result)
+            self.assertTrue(result["audio"])
+            pre.assert_called_once()
+            self.assertEqual(result["slug"], "audible-river")
+
 
 if __name__ == "__main__":
     unittest.main()

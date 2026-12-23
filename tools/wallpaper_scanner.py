@@ -1163,6 +1163,31 @@ def video_suffix(data: bytes) -> str | None:
     return None
 
 
+def remote_audio_audible(url: str, *, timeout: int = 60,
+                         probe_bytes: int = 2_300_000) -> bool | None:
+    """Check a video URL for audible sound using only a byte-range sample.
+
+    Returns True/False, or None when ffprobe/ffmpeg are unavailable or the
+    sample could not be analysed (caller then falls back to the full check).
+    """
+    if not (shutil.which("ffprobe") and shutil.which("ffmpeg")):
+        return None
+    tmp_dir = Path(tempfile.mkdtemp(prefix="wicked-audio-"))
+    try:
+        try:
+            data = http_get(url, timeout=timeout, max_bytes=probe_bytes,
+                            headers={"Range": f"bytes=0-{probe_bytes - 1}"})
+        except Exception:
+            return None
+        if not data:
+            return None
+        sample = tmp_dir / "sample.webm"
+        sample.write_bytes(data)
+        return lib.media_has_audible_sound(sample)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
 def prepare_video(data: bytes, candidate: Candidate, dest: Path) -> dict:
     """Validate downloaded live-video bytes and write them to *dest*.
 
@@ -1350,7 +1375,8 @@ def _unique_slug(title: str, cand: Candidate, root: Path, state: dict) -> str:
 
 def add_candidate(cand: Candidate, *, root: Path, state: dict,
                   min_width: int, min_aspect: float, dry_run: bool = False,
-                  timeout: int = 90, log=print) -> dict | None:
+                  timeout: int = 90, require_audio: bool = False,
+                  log=print) -> dict | None:
     """Download, validate, wrap and store one candidate. Returns an info dict."""
     key = cand.key
     if key in state.get("seen", {}):
@@ -1371,6 +1397,19 @@ def add_candidate(cand: Candidate, *, root: Path, state: dict,
         log(f"[dry-run] would add {slug}: {cand.title} - {cand.artist} "
             f"({cand.width}x{cand.height}{extra}, {cand.license})")
         return {"slug": slug, "candidate": cand.to_dict(), "dry_run": True}
+
+    if require_audio and cand.is_video:
+        # Cheap byte-range pre-check so silent clips are skipped without
+        # downloading the whole video first.
+        audible = remote_audio_audible(cand.image_url)
+        if audible is False:
+            state["seen"][key] = {"slug": None, "title": cand.title,
+                                  "status": "rejected", "source": cand.source,
+                                  "source_id": cand.source_id, "kind": "video",
+                                  "note": "curated out: silent (require-audio)",
+                                  "added": _now()}
+            log(f"  skipped {cand.title}: no audible sound")
+            return None
 
     if not _has_pillow():
         raise ScanError("Pillow is required to make real wallpaper previews: pip install pillow")
@@ -1567,7 +1606,7 @@ def _fetch_profile_pool(profile: dict, start_page: int, pages: int,
 def discover(profiles: list[dict], *, count: int, root: Path, state: dict,
              min_width: int, min_aspect: float, dry_run: bool = False,
              pages_per_round: int = 2, min_score: float = 0.0,
-             log=print) -> list[dict]:
+             require_audio: bool = False, log=print) -> list[dict]:
     """Add up to *count* unseen wallpapers, round-robin across *profiles*."""
     added: list[dict] = []
     if count <= 0:
@@ -1618,7 +1657,8 @@ def discover(profiles: list[dict], *, count: int, root: Path, state: dict,
             cand = eligible[0]
             used_keys.add(cand.key)
             result = add_candidate(cand, root=root, state=state, min_width=min_width,
-                                   min_aspect=min_aspect, dry_run=dry_run, log=log)
+                                   min_aspect=min_aspect, dry_run=dry_run,
+                                   require_audio=require_audio, log=log)
             if result:
                 added.append(result)
                 progressed = True
@@ -1759,7 +1799,9 @@ def cmd_add(args) -> int:
             for cand in cands:
                 result = add_candidate(cand, root=root, state=state,
                                        min_width=args.min_width, min_aspect=args.min_aspect,
-                                       dry_run=args.dry_run, log=print)
+                                       dry_run=args.dry_run,
+                                       require_audio=bool(is_live and getattr(args, "require_audio", False)),
+                                       log=print)
                 if result:
                     added.append(result)
         if not args.dry_run:
@@ -1770,6 +1812,13 @@ def cmd_add(args) -> int:
             _maybe_refresh_site(args, len(added))
         return 0
     profiles = profiles_for(args.source, args.query)
+    require_audio = bool(getattr(args, "require_audio", False))
+    if require_audio:
+        profiles = [p for p in profiles if p.get("source") == "live"]
+        if not profiles:
+            print("ERROR: --require-audio only applies to live video sources (use --source live).",
+                  file=sys.stderr)
+            return 2
     if args.name:
         profiles = [dict(p, name=args.name) for p in profiles]
     # Explicit add starts from page 1 unless the user asked for a specific page.
@@ -1779,7 +1828,8 @@ def cmd_add(args) -> int:
     print(f"Scanning {', '.join(SOURCE_LABELS[p['source']] for p in profiles)} ...")
     added = discover(profiles, count=args.count, root=root, state=state,
                      min_width=args.min_width, min_aspect=args.min_aspect,
-                     dry_run=args.dry_run, min_score=args.min_score, log=print)
+                     dry_run=args.dry_run, min_score=args.min_score,
+                     require_audio=require_audio, log=print)
     if not args.dry_run:
         save_state(state_path, state)
     print(f"Done: {len(added)} wallpaper(s) "
@@ -1791,6 +1841,13 @@ def cmd_add(args) -> int:
 
 def cmd_auto(args) -> int:
     profiles = profiles_for(args.source, None)
+    require_audio = bool(getattr(args, "require_audio", False))
+    if require_audio:
+        profiles = [p for p in profiles if p.get("source") == "live"]
+        if not profiles:
+            print("ERROR: --require-audio only applies to live video sources (use --source live).",
+                  file=sys.stderr)
+            return 2
     root = Path(args.root)
     root.mkdir(parents=True, exist_ok=True)
     state_path = Path(args.state) if args.state else root / "scanner-state.json"
@@ -1799,7 +1856,8 @@ def cmd_auto(args) -> int:
           f"new public-domain wallpaper(s) ...")
     added = discover(profiles, count=args.count, root=root, state=state,
                      min_width=args.min_width, min_aspect=args.min_aspect,
-                     dry_run=args.dry_run, min_score=args.min_score, log=print)
+                     dry_run=args.dry_run, min_score=args.min_score,
+                     require_audio=require_audio, log=print)
     if not args.dry_run:
         save_state(state_path, state)
     print(f"Done: {len(added)} new wallpaper(s) "
@@ -1865,6 +1923,9 @@ def build_parser() -> argparse.ArgumentParser:
                        help="show what would be added without downloading")
     store.add_argument("--min-score", type=float, default=8.0,
                        help="minimum quality score for automatic picks (default 8; use 0 for any)")
+    store.add_argument("--require-audio", action="store_true",
+                       help="only add live videos with audible sound; silent clips are "
+                            "skipped after a cheap byte-range audio check")
 
     p = sub.add_parser("add", parents=[common, store],
                        help="download and add wallpapers for a query")

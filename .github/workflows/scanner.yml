@@ -19,6 +19,10 @@ on:
         description: 'Source: all, artic, openverse, commons or live (videos)'
         default: 'all'
         required: false
+      require_audio:
+        description: 'Only add live videos with audible sound (true/false)'
+        default: 'false'
+        required: false
 
 permissions:
   contents: write
@@ -57,10 +61,29 @@ jobs:
         env:
           SCAN_SOURCE: ${{ inputs.source || 'all' }}
           SCAN_COUNT: ${{ inputs.count || '3' }}
+          SCAN_REQUIRE_AUDIO: ${{ inputs.require_audio || 'false' }}
         run: |
+          extra=""
+          if [ "$SCAN_REQUIRE_AUDIO" = "true" ]; then
+            extra="--require-audio"
+            if [ "$SCAN_SOURCE" = "all" ]; then
+              SCAN_SOURCE="live"
+            fi
+          fi
           python tools/wallpaper_scanner.py auto \
             --source "$SCAN_SOURCE" \
             --count "$SCAN_COUNT" \
+            $extra \
+            --out _site \
+            --markdown docs/COMMUNITY.md
+
+      - name: Also add a live video with sound (scheduled runs)
+        if: github.event_name == 'schedule'
+        run: |
+          python tools/wallpaper_scanner.py auto \
+            --source live \
+            --count 1 \
+            --require-audio \
             --out _site \
             --markdown docs/COMMUNITY.md
 

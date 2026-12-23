@@ -159,6 +159,8 @@ one go:
 ```powershell
 python tools\wallpaper_scanner.py auto --source live --count 10
 python tools\wallpaper_scanner.py scan --source live --limit 30
+# only videos with audible sound (skips silent clips via a byte-range check):
+python tools\wallpaper_scanner.py auto --source live --count 5 --require-audio
 ```
 
 ### Run it yourself

@@ -3,6 +3,12 @@
 ## Unreleased
 
 ### Added
+- Scanner `--require-audio` flag (for `auto`/`add` with live videos): checks a
+  video's audio track from a 2.3 MB byte-range sample (`remote_audio_audible`)
+  and skips silent clips without downloading them fully; silent candidates are
+  recorded as `rejected` with a `require-audio` note. `--source all` narrows to
+  live profiles when the flag is set. The scanner workflow accepts a
+  `require_audio` input and scheduled runs also add one live video with sound.
 - Bulk CC0 live-video pool: the `live` scanner source now searches Wikimedia
   Commons structured data for CC0 videos (`haswbstatement:P275=Q6938433`) across
   25 scenic keywords (sunset, sunrise, waterfall, rain, snow, forest, clouds,
