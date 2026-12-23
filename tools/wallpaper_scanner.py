@@ -163,12 +163,74 @@ LIVE_CATEGORIES = [
     ("live-cloud-timelapse", "Time-lapse videos of clouds"),
     ("live-mountains", "Videos of mountains"),
     ("live-seas", "Videos of seas"),
+    ("live-lightning", "Videos of lightning"),
+    ("live-sunset-timelapse", "Time-lapse videos of sunsets"),
+    ("live-night", "Videos of night"),
+    ("live-bodies-water", "Videos of bodies of water"),
+    ("live-featured-timelapse", "Featured media of time-lapse videos"),
+    ("live-kelowna", "Videos from Kelowna"),
+    ("live-okanagan", "Videos from the Okanagan"),
 ]
 
-LIVE_PROFILES = [
-    {"name": name, "source": "live", "category": category, "min_score": LIVE_MIN_SCORE}
-    for name, category in LIVE_CATEGORIES
+# Bulk CC0 pool: Wikimedia Commons videos whose structured-data copyright
+# licence is CC0 (P275 = Q6938433). Combined with scenic keywords this searches
+# thousands of CC0 videos at once, and many recent nature clips include real
+# ambient sound. Public-domain (non-CC0) clips are still covered by the
+# category profiles above and by the scanner's license check.
+CC0_VIDEO_FILTER = "haswbstatement:P275=Q6938433"
+LIVE_SEARCHES = [
+    ("live-cc0-sunset", "sunset"),
+    ("live-cc0-sunrise", "sunrise"),
+    ("live-cc0-waterfall", "waterfall"),
+    ("live-cc0-rain", "rain"),
+    ("live-cc0-snow", "snow"),
+    ("live-cc0-forest", "forest"),
+    ("live-cc0-clouds", "clouds timelapse"),
+    ("live-cc0-storm", "storm"),
+    ("live-cc0-aurora", "aurora"),
+    ("live-cc0-night", "night sky"),
+    ("live-cc0-lake", "lake"),
+    ("live-cc0-ocean", "ocean"),
+    ("live-cc0-beach", "beach"),
+    ("live-cc0-river", "river"),
+    ("live-cc0-stream", "stream"),
+    ("live-cc0-creek", "creek"),
+    ("live-cc0-fog", "fog"),
+    ("live-cc0-mountain", "mountain"),
+    ("live-cc0-desert", "desert"),
+    ("live-cc0-volcano", "volcano"),
+    ("live-cc0-canyon", "canyon"),
+    ("live-cc0-aerial", "aerial"),
+    ("live-cc0-flowers", "flowers"),
+    ("live-cc0-moon", "moon"),
+    ("live-cc0-wind", "wind"),
 ]
+
+
+def _live_profiles() -> list[dict]:
+    categories = [
+        {"name": name, "source": "live", "category": category,
+         "min_score": LIVE_MIN_SCORE}
+        for name, category in LIVE_CATEGORIES
+    ]
+    searches = [
+        {"name": name, "source": "live",
+         "query": f"{CC0_VIDEO_FILTER} {keywords}",
+         "min_score": LIVE_MIN_SCORE}
+        for name, keywords in LIVE_SEARCHES
+    ]
+    # Interleave the vetted categories with the bulk CC0 searches so automatic
+    # runs draw from both the curated categories and the much larger CC0 pool.
+    profiles: list[dict] = []
+    for index in range(max(len(categories), len(searches))):
+        if index < len(categories):
+            profiles.append(categories[index])
+        if index < len(searches):
+            profiles.append(searches[index])
+    return profiles
+
+
+LIVE_PROFILES = _live_profiles()
 
 SOURCE_PROFILES = {
     "artic": ARTIC_PROFILES,
@@ -310,8 +372,25 @@ BAD_WORDS = {
     "still life": 15, "vase": 10, "textile": 15, "teapot": 10,
     "doll": 15, "toys": 10, "game": 10, "cartoon": 10, "advertisement": 15,
     "logo": 20, "poster": 10, "map": 20, "diagram": 20, "nude": 40,
+    "masturbation": 40, "orgasm": 40, "nipple": 40, "porn": 40, "porno": 40,
     "byobu": 40, "byōbu": 40, "folding screen": 40, "hanging scroll": 40,
     "handscroll": 40, "calligraphy": 40,
+}
+
+# Subjects that are not scenic wallpapers even though a keyword search matched
+# them (sports events, talking-head explainers, vehicles, adult content, ...).
+VIDEO_BAD_WORDS = {
+    "fifa", "soccer", "football", "basketball", "baseball", "tennis", "hockey",
+    "olympics", "world cup", "ceremony", "victory", "parade", "protest",
+    "rally", "racing", "motorsport", "nascar", "locomotive", "steam locomotive",
+    "airport", "airplane", "aircraft", "ambulance", "hospital", "police",
+    "fire truck", "press conference", "conference", "interview", "speech",
+    "lecture", "presentation", "meeting", "wedding", "concert", "music video",
+    "tutorial", "explainer", "animation", "animated", "simulation", "gameplay",
+    "video game", "minecraft", "software", "codec test", "screencast",
+    "screen recording", "webcam", "dashcam", "masturbation", "nipple",
+    "orgasm", "porn", "porno", "xxx", "atv", "speedboat", "truck", "bus",
+    "train", "subway", "tram",
 }
 
 # Words that are only mildly negative (a small penalty rather than rejection).
@@ -383,6 +462,9 @@ def _video_ok(cand: Candidate, *, min_aspect: float = DEFAULT_MIN_ASPECT) -> boo
     if not cand.duration or cand.duration < MIN_VIDEO_DURATION or cand.duration > MAX_VIDEO_DURATION:
         return False
     if is_excluded(cand):
+        return False
+    text = _text_of(cand)
+    if any(_has_word(text, word) for word in VIDEO_BAD_WORDS):
         return False
     return True
 
@@ -691,18 +773,28 @@ def _openverse_search(profile: dict, page: int, limit: int = 20) -> list[Candida
 _PD_LICENSE_RE = re.compile(r"(public domain|\bcc0\b|\bpd\b|pd-|pdm)", re.I)
 
 
+_COMMONS_MIN_INTERVAL = 0.4
+_commons_last_call = 0.0
+
+
 def _commons_api(params: dict) -> list[dict]:
     """Call the Commons action API and return ``query.pages``, retrying errors."""
+    global _commons_last_call
     base = {"action": "query", "format": "json", "formatversion": "2"}
     url = COMMONS_API + "?" + urllib.parse.urlencode({**base, **params})
     last_error = "unknown error"
-    for attempt in range(3):
+    for attempt in range(4):
+        # Space calls out a little so CirrusSearch does not answer "too busy".
+        wait = _COMMONS_MIN_INTERVAL - (time.monotonic() - _commons_last_call)
+        if wait > 0:
+            time.sleep(wait)
         data = http_json(url)
+        _commons_last_call = time.monotonic()
         if isinstance(data, dict) and data.get("error"):
             err = data["error"]
             last_error = str(err.get("info") or err.get("code") or "API error")
             if "too busy" in last_error.lower() or "rate" in last_error.lower():
-                time.sleep(2.0 * (attempt + 1))
+                time.sleep(2.5 * (attempt + 1))
                 continue
             raise ScanError(f"Wikimedia Commons API error: {last_error}")
         return (data.get("query") or {}).get("pages") or []

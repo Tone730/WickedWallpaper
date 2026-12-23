@@ -26,10 +26,13 @@ on first run.
 - **Wallpaper scanner:** [`tools/wallpaper_scanner.py`](tools/wallpaper_scanner.py)
   (and `scan-wallpapers.cmd`) automatically finds and adds real public-domain
   art, CC0 photos and **live video wallpapers** from the Art Institute of
-  Chicago, Wikimedia Commons and Openverse. Live videos include ones **with
-  real ambient sound** (plus silent ones) and loop in the app with a
-  **Play sound** toggle that defaults to off. The gallery was seeded with
-  curated prints, photographs and live videos and keeps growing every week via
+  Chicago, Wikimedia Commons and Openverse. Live videos come from a growing
+  list of scenic Commons categories **plus a bulk CC0 pool** (Commons
+  structured-data `CC0` licence search across sunsets, waterfalls, rain, snow,
+  oceans, forests and more), and include ones **with real ambient sound** (plus
+  silent ones). They loop in the app with a **Play sound** toggle that defaults
+  to off. The gallery was seeded with curated prints, photographs and live
+  videos and keeps growing every week via
   [`.github/workflows/scanner.yml`](.github/workflows/scanner.yml).
 - **Gallery downloader:** [`tools/get_wallpapers.py`](tools/get_wallpapers.py)
   (and `download-wallpapers.cmd`) lists, searches and downloads gallery
@@ -155,7 +158,7 @@ snowfall - several with real ambient sound.
 scan-wallpapers.cmd
 # or:
 python tools\wallpaper_scanner.py auto --source all --count 3
-python tools\wallpaper_scanner.py auto --source live --count 3
+python tools\wallpaper_scanner.py auto --source live --count 10
 ```
 
 Live videos are downloaded as browser-friendly 1080p VP9 WebM derivatives
@@ -163,6 +166,17 @@ Live videos are downloaded as browser-friendly 1080p VP9 WebM derivatives
 whether they have audible sound, and wrapped with a **Play sound** checkbox
 (default off) and volume slider. Silent videos are marked "Silent"; videos
 with sound are marked "With sound".
+
+The `live` source searches both vetted Commons categories (waterfalls, storms,
+aurora, rain, snow, `Videos from Kelowna` / `Videos from the Okanagan` and
+more) and a **bulk CC0 pool**: Commons files whose structured-data licence is
+CC0 (`haswbstatement:P275=Q6938433`) combined with scenic keywords (sunset,
+sunrise, waterfall, rain, snow, forest, clouds, storm, aurora, night sky,
+lake, ocean, beach, river, stream, creek, fog, mountain, desert, volcano,
+canyon, aerial, flowers, moon, wind). That pool has thousands of CC0 clips and
+a high share of recent nature videos with real ambient sound. Non-scenic
+matches (sports events, talking-head clips, vehicles, adult content) are
+filtered out automatically.
 
 The scheduled workflow `.github/workflows/scanner.yml` adds up to 3 new
 wallpapers every Monday (round-robin across museum art, Commons photos and

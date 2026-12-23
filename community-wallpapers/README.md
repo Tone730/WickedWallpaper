@@ -47,6 +47,13 @@ Openverse) and public-domain/CC0 live videos (Wikimedia Commons, via the
 `docs/COMMUNITY.md`, then redeploys the gallery. Scanned wallpapers carry a
 `Source` block in `LivelyInfo.json` with the original artwork URL and license.
 
+The `live` source combines vetted scenic Commons categories with a **bulk CC0
+pool**: Commons structured-data searches for CC0 files (`haswbstatement:P275=Q6938433`)
+combined with scenic keywords (sunset, sunrise, waterfall, rain, snow, forest,
+clouds, storm, aurora, night sky, lake, ocean, beach, river, stream, creek,
+fog, mountain, desert, volcano, canyon, aerial, flowers, moon, wind). Pull a
+batch at once with `python tools/wallpaper_scanner.py auto --source live --count 10`.
+
 Live videos are limited to 1280x720+, wallpaper-shaped, 4-90 second VP9 WebM
 derivatives under 20 MB. Ones with an audible audio track are wrapped with a
 **Play sound** checkbox (default off) and volume slider and marked

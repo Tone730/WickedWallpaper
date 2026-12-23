@@ -3,11 +3,34 @@
 ## Unreleased
 
 ### Added
+- Bulk CC0 live-video pool: the `live` scanner source now searches Wikimedia
+  Commons structured data for CC0 videos (`haswbstatement:P275=Q6938433`) across
+  25 scenic keywords (sunset, sunrise, waterfall, rain, snow, forest, clouds,
+  storm, aurora, night sky, lake, ocean, beach, river, stream, creek, fog,
+  mountain, desert, volcano, canyon, aerial, flowers, moon, wind), interleaved
+  with 31 vetted scenic categories (including `Videos of lightning`,
+  `Time-lapse videos of sunsets`, `Videos of night`, `Videos from Kelowna` and
+  `Videos from the Okanagan`). Non-scenic matches (sports, ceremonies,
+  talking-head clips, vehicles, animations, adult content) are filtered out.
+  Commons API calls are throttled and retried when CirrusSearch reports busy.
+- 21 more curated live video wallpapers (20 with real sound, 1 silent):
+  Glimpses of Lake Okanagan, Okanagan Lakeshore at Boyce-Gyro Beach, Southern
+  view of Rattlesnake Island, Winter Maude Roxby Wetlands, Bigora Waterfall,
+  Ocean in Sommaroy, Fern Canyon, River Eden Stream, Red Rock Canyon NCA,
+  KLO Creek, Snow falls on evergreens, Fresh Powder at Gallagher's Canyon,
+  Autumn Cattails at Sunset, Mule Deer foraging, Gulls on Sandbar, Dublin snow
+  at Sean Heuston Bridge, Aerial freezing fog in the Okanagan Highlands,
+  Okanagan Wila in freezing fog, Aerial Lake Okanagan snowfall, Cocoa Beach
+  and Pier, and Blue Hour in Braeloch (silent). Fern Canyon's 3-second title
+  card was trimmed. 11 non-scenic candidates (title-card intros, pillarboxed
+  clip, crowded beaches, selfie framing, urban traffic, muddy creek) were
+  curated out and recorded as `rejected` in `scanner-state.json`.
 - Live video wallpapers (animated, with sound where available):
   `tools/wallpaper_scanner.py` gained a `live` source that finds public-domain /
-  CC0 Wikimedia Commons videos in 24 scenic categories (waterfalls, sunsets,
+  CC0 Wikimedia Commons videos in 31 scenic categories (waterfalls, sunsets,
   storms, clouds, oceans, snow, forests, deserts, volcanoes, rain, beaches,
-  rivers, lakes, fog, glaciers, mountains, seas), picks browser-friendly 1080p
+  rivers, lakes, fog, glaciers, mountains, seas, lightning, night, Kelowna and
+  the Okanagan), picks browser-friendly 1080p
   VP9 WebM derivatives under 20 MB, and verifies size/duration plus audible
   sound with ffprobe + ffmpeg `volumedetect`. Videos with sound are tagged
   `with-sound` and wrapped with a **Play sound** checkbox (default off) and
@@ -32,7 +55,8 @@
 - Tests: wrapper v2 sound defaults/tamper rejection, legacy v1 trust, video
   gallery badges/filter, `--kind` filtering, scanner live suitability,
   derivative selection, Commons video metadata, audio detection and wrapped
-  video add; full suite 104 passed, 7 subtests passed.
+  video add, bulk CC0 live profiles interleaving, non-scenic video
+  rejection, Commons busy retry; full suite 107 passed, 7 subtests passed.
 - Gallery downloader: `tools/get_wallpapers.py` + `download-wallpapers.cmd`
   list/search the gallery catalog, download `.zip` downloads, validate and
   install wallpapers straight into `%LOCALAPPDATA%\Wicked Wallpaper\Library\wallpapers`

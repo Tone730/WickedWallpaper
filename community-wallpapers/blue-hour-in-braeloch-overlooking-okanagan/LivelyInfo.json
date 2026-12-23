@@ -1,0 +1,50 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Blue Hour in Braeloch, overlooking Okanagan Lake toward Gellatly Bay",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Blue Hour in Braeloch, overlooking Okanagan Lake toward Gellatly Bay by Extemporalist (2016-04-27). Real public-domain live video from Wikimedia Commons, shared under CC0-1.0. Loops silently (no audible sound track).",
+  "Author": "Extemporalist",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Blue_Hour_(time-lapse)_in_Braeloch,_overlooking_Okanagan_Lake_toward_Gellatly_Bay.webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "sea",
+    "river",
+    "live",
+    "video",
+    "wikimedia",
+    "time-lapse",
+    "silent"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": false
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Blue Hour in Braeloch, overlooking Okanagan Lake toward Gellatly Bay",
+    "Artist": "Extemporalist",
+    "Date": "2016-04-27",
+    "Id": "48413260",
+    "Url": "https://commons.wikimedia.org/wiki/File:Blue_Hour_(time-lapse)_in_Braeloch,_overlooking_Okanagan_Lake_toward_Gellatly_Bay.webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/30/Blue_Hour_%28time-lapse%29_in_Braeloch%2C_overlooking_Okanagan_Lake_toward_Gellatly_Bay.webm/Blue_Hour_%28time-lapse%29_in_Braeloch%2C_overlooking_Okanagan_Lake_toward_Gellatly_Bay.webm.1080p.vp9.webm",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-video-id",
+    "Width": 1440,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 30.0,
+    "Audio": "no"
+  }
+}

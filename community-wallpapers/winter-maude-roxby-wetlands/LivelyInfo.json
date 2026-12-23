@@ -1,0 +1,48 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Winter Maude Roxby Wetlands",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Winter Maude Roxby Wetlands by Extemporalist (2015-01-27). Real public-domain live video from Wikimedia Commons, shared under CC0-1.0. Plays with real ambient sound: turn on 'Play sound' in the wallpaper settings (loops silently until then).",
+  "Author": "Extemporalist",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Winter_Maude_Roxby_Wetlands.webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "snow",
+    "live",
+    "video",
+    "wikimedia",
+    "with-sound"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": true
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Winter Maude Roxby Wetlands",
+    "Artist": "Extemporalist",
+    "Date": "2015-01-27",
+    "Id": "38075417",
+    "Url": "https://commons.wikimedia.org/wiki/File:Winter_Maude_Roxby_Wetlands.webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8c/Winter_Maude_Roxby_Wetlands.webm/Winter_Maude_Roxby_Wetlands.webm.1080p.vp9.webm",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-video-id",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 30.5,
+    "Audio": "yes"
+  }
+}

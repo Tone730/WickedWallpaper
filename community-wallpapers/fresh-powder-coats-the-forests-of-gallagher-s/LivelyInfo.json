@@ -1,0 +1,48 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Fresh Powder coats the forests of Gallagher's Canyon, British Columbia",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Fresh Powder coats the forests of Gallagher's Canyon, British Columbia by Extemporalist (2017-12-30). Real public-domain live video from Wikimedia Commons, shared under CC0-1.0. Plays with real ambient sound: turn on 'Play sound' in the wallpaper settings (loops silently until then).",
+  "Author": "Extemporalist",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Fresh_Powder_coats_the_forests_of_Gallagher%27s_Canyon,_British_Columbia.webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "garden",
+    "live",
+    "video",
+    "wikimedia",
+    "with-sound"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": true
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Fresh Powder coats the forests of Gallagher's Canyon, British Columbia",
+    "Artist": "Extemporalist",
+    "Date": "2017-12-30",
+    "Id": "65172396",
+    "Url": "https://commons.wikimedia.org/wiki/File:Fresh_Powder_coats_the_forests_of_Gallagher%27s_Canyon,_British_Columbia.webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Fresh_Powder_coats_the_forests_of_Gallagher%27s_Canyon%2C_British_Columbia.webm/Fresh_Powder_coats_the_forests_of_Gallagher%27s_Canyon%2C_British_Columbia.webm.1080p.vp9.webm",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-video-id",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 30.1,
+    "Audio": "yes"
+  }
+}

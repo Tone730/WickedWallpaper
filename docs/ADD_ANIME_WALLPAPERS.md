@@ -124,7 +124,7 @@ Supported sources (free, no API key needed):
 | --- | --- | --- |
 | `artic` | Art Institute of Chicago open-access collection: Hiroshige / Hokusai woodblock prints, landscapes | CC0-1.0 |
 | `commons` | Wikimedia Commons public-domain / CC0 photographs and prints (Kyoto temples, Mount Fuji, aurora, ...) | Public Domain / CC0-1.0 |
-| `live` | Wikimedia Commons public-domain / CC0 **live videos**: waterfalls, sunsets, storms, clouds, oceans, snow, forests, deserts, volcanoes, rain, beaches, rivers, lakes, fog, glaciers, mountains, seas. Includes videos **with real sound** and silent ones | Public Domain / CC0-1.0 |
+| `live` | Wikimedia Commons public-domain / CC0 **live videos**: vetted scenic categories (waterfalls, sunsets, storms, clouds, oceans, snow, forests, deserts, volcanoes, rain, beaches, rivers, lakes, fog, glaciers, mountains, seas, lightning, night, Kelowna/Okanagan) **plus a bulk CC0 pool** (`haswbstatement:P275=Q6938433` + scenic keywords: sunset, sunrise, waterfall, rain, snow, forest, clouds, storm, aurora, night sky, lake, ocean, beach, river, stream, creek, fog, mountain, desert, volcano, canyon, aerial, flowers, moon, wind). Includes videos **with real sound** and silent ones | Public Domain / CC0-1.0 |
 | `openverse` | Openverse CC0 / Public Domain Mark images (optional, anonymous API rate-limits) | CC0-1.0 / Public Domain |
 
 The scanner filters out non-wallpaper shapes, low-resolution images, figure
@@ -143,7 +143,23 @@ and with ffmpeg's `volumedetect` for an audible (non-silent) audio track.
 Videos with audible sound are tagged `with-sound`; the rest are `silent`.
 Both kinds loop in the app. Videos with sound show a **Play sound** checkbox
 in the wallpaper settings (off by default) plus a volume slider; silent
-videos just loop.
+videos just loop. Non-scenic matches (sports, ceremonies, talking-head
+explainers, vehicles, animations, adult content) are rejected by the video
+filters even when a keyword search returns them.
+
+### Bulk CC0 pool (lots of live videos at once)
+
+Besides the vetted categories, `live` runs 25 **bulk CC0 searches** against
+Wikimedia Commons structured data: `haswbstatement:P275=Q6938433` (copyright
+licence = CC0) plus a scenic keyword. This taps thousands of CC0 clips at
+once and many recent nature uploads (especially Kelowna/Okanagan winter
+scenes, rain, creeks and auroras) carry real ambient sound. To pull a batch in
+one go:
+
+```powershell
+python tools\wallpaper_scanner.py auto --source live --count 10
+python tools\wallpaper_scanner.py scan --source live --limit 30
+```
 
 ### Run it yourself
 
@@ -177,8 +193,9 @@ validates the new wallpapers, commits them with the updated scanner state and
 Sources are round-robined, so live videos appear automatically alongside
 museum prints and CC0 photos. The gallery was seeded with curated real
 wallpapers: Hiroshige and Hokusai prints, CC0 photos of Kyoto, Mount Fuji and
-an aurora, and live videos (waterfalls, golden sunset, beach, snowfall,
-aurora, volcano) - most with sound.
+an aurora, and live videos (waterfalls, golden sunset, beaches, snowfall,
+aurora, volcano, lake, creek, fern canyon, deer, gulls, desert canyon, ocean
+and wetlands) - most with sound.
 
 ### Download a scanned wallpaper and add it to the app
 

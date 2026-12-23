@@ -400,6 +400,40 @@ class ScannerLiveTests(unittest.TestCase):
         self.assertGreater(scanner.score_candidate(silent),
                            scanner.score_candidate(same_picture))
 
+    def test_live_profiles_include_cc0_bulk_searches_interleaved_with_categories(self):
+        profiles = scanner.LIVE_PROFILES
+        cats = [p for p in profiles if p.get("category")]
+        searches = [p for p in profiles if p.get("query")]
+        self.assertGreaterEqual(len(cats), 28)
+        self.assertGreaterEqual(len(searches), 20)
+        for profile in searches:
+            self.assertTrue(profile["query"].startswith("haswbstatement:P275=Q6938433 "))
+            self.assertEqual(profile["min_score"], scanner.LIVE_MIN_SCORE)
+        self.assertIn("category", profiles[0])
+        self.assertIn("query", profiles[1])
+        self.assertTrue(any(p.get("category") == "Videos from Kelowna" for p in cats))
+        self.assertTrue(any(p.get("name") == "live-cc0-snow" for p in searches))
+
+    def test_video_suitability_rejects_non_scenic_matches(self):
+        for title in ("FIFA Beach Soccer World Cup - Victory Ceremony",
+                      "240SX Rally car at the 2026 Southern Ohio Forest Rally",
+                      "Male masturbation in nature", "Moon 360 animation",
+                      "Wa-Tor-Simulation 20221116"):
+            self.assertFalse(scanner.is_suitable(make_video_candidate(title=title)),
+                             title)
+        self.assertTrue(scanner.is_suitable(make_video_candidate(
+            title="Aerial View of Crags of Kelowna Mountain in Early Winter")))
+
+    def test_commons_api_retries_busy_errors(self):
+        busy = {"error": {"code": "cirrussearch-too-busy-error",
+                          "info": "Search is currently too busy."}}
+        ok = {"query": {"pages": [{"pageid": 1}]}}
+        with mock.patch.object(scanner, "http_json", side_effect=[busy, busy, ok]) as get, \
+             mock.patch.object(scanner.time, "sleep"):
+            pages = scanner._commons_api({"generator": "search"})
+        self.assertEqual(pages, [{"pageid": 1}])
+        self.assertEqual(get.call_count, 3)
+
     def test_pick_video_derivative_prefers_1080p_and_respects_size_cap(self):
         def d(key, width, height, bandwidth, typ='video/webm; codecs="vp9"'):
             return {"src": f"https://upload.wikimedia.org/{key}", "transcodekey": key,

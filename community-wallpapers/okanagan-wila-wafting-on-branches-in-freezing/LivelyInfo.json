@@ -1,0 +1,47 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Okanagan Wila wafting on branches in freezing fog",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Okanagan Wila wafting on branches in freezing fog by Extemporalist (2019-01-26). Real public-domain live video from Wikimedia Commons, shared under CC0-1.0. Plays with real ambient sound: turn on 'Play sound' in the wallpaper settings (loops silently until then).",
+  "Author": "Extemporalist",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Okanagan_Wila_wafting_on_branches_in_freezing_fog.webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "live",
+    "video",
+    "wikimedia",
+    "with-sound"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": true
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Okanagan Wila wafting on branches in freezing fog",
+    "Artist": "Extemporalist",
+    "Date": "2019-01-26",
+    "Id": "76138323",
+    "Url": "https://commons.wikimedia.org/wiki/File:Okanagan_Wila_wafting_on_branches_in_freezing_fog.webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/41/Okanagan_Wila_wafting_on_branches_in_freezing_fog.webm/Okanagan_Wila_wafting_on_branches_in_freezing_fog.webm.1080p.vp9.webm",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-video-id",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 20.0,
+    "Audio": "yes"
+  }
+}

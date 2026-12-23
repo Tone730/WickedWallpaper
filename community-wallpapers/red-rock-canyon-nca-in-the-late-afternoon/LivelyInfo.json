@@ -1,0 +1,47 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Red Rock Canyon NCA In The Late Afternoon",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Red Rock Canyon NCA In The Late Afternoon by Thomas Farley (2020-05-08). Real public-domain live video from Wikimedia Commons, shared under CC0-1.0. Plays with real ambient sound: turn on 'Play sound' in the wallpaper settings (loops silently until then).",
+  "Author": "Thomas Farley",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Red_Rock_Canyon_NCA_In_The_Late_Afternoon.webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "live",
+    "video",
+    "wikimedia",
+    "with-sound"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": true
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Red Rock Canyon NCA In The Late Afternoon",
+    "Artist": "Thomas Farley",
+    "Date": "2020-05-08",
+    "Id": "90020624",
+    "Url": "https://commons.wikimedia.org/wiki/File:Red_Rock_Canyon_NCA_In_The_Late_Afternoon.webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/Red_Rock_Canyon_NCA_In_The_Late_Afternoon.webm/Red_Rock_Canyon_NCA_In_The_Late_Afternoon.webm.1080p.vp9.webm",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-video-id",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 23.1,
+    "Audio": "yes"
+  }
+}
