@@ -3,6 +3,36 @@
 ## Unreleased
 
 ### Added
+- Live video wallpapers (animated, with sound where available):
+  `tools/wallpaper_scanner.py` gained a `live` source that finds public-domain /
+  CC0 Wikimedia Commons videos in 24 scenic categories (waterfalls, sunsets,
+  storms, clouds, oceans, snow, forests, deserts, volcanoes, rain, beaches,
+  rivers, lakes, fog, glaciers, mountains, seas), picks browser-friendly 1080p
+  VP9 WebM derivatives under 20 MB, and verifies size/duration plus audible
+  sound with ffprobe + ffmpeg `volumedetect`. Videos with sound are tagged
+  `with-sound` and wrapped with a **Play sound** checkbox (default off) and
+  volume slider; silent ones are tagged `silent`. Added 7 vetted live
+  wallpapers: Athirapally Falls, Golden Sunset, Forster Breakwater and Beach,
+  Fluffy Snowfall by Fence and Kullaojan Putous 7 (with sound), plus Aurora
+  Borealis over Berlin and Mauna Loa Eruption time-lapse (silent).
+- Wrapper v2 (`wicked-media-wrapper-2`) in `tools/community_lib.py`: canvas
+  renderer now plays looping `<video>` wallpapers with optional sound
+  (muted by default, unlocks sound on first click if autoplay is blocked).
+  Legacy v1 picture folders remain trusted. Validator checks `sound` defaults
+  to false and `volume` stays within 0-100. `community_entries` / `gallery.json`
+  now include `kind` (`image`/`video`), `media` and `has_audio`.
+- Community gallery: **Live video** / **With sound** / **Silent** badges,
+  type filter (Pictures / Live video / Live video with sound), and a Type
+  column in `docs/COMMUNITY.md`. Gallery downloader (`tools/get_wallpapers.py`)
+  gained `--kind picture|video|video-sound` and live labels in `list`.
+- Scanner workflow installs ffmpeg and accepts `source=live`.
+  `scan-wallpapers.cmd`, `download-wallpapers.cmd`, `README.md`,
+  `docs/ADD_ANIME_WALLPAPERS.md` and `community-wallpapers/README.md`
+  document live video wallpapers and sound.
+- Tests: wrapper v2 sound defaults/tamper rejection, legacy v1 trust, video
+  gallery badges/filter, `--kind` filtering, scanner live suitability,
+  derivative selection, Commons video metadata, audio detection and wrapped
+  video add; full suite 104 passed, 7 subtests passed.
 - Gallery downloader: `tools/get_wallpapers.py` + `download-wallpapers.cmd`
   list/search the gallery catalog, download `.zip` downloads, validate and
   install wallpapers straight into `%LOCALAPPDATA%\Wicked Wallpaper\Library\wallpapers`

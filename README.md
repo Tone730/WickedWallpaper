@@ -25,15 +25,18 @@ on first run.
   (see [`docs/COMMUNITY.md`](docs/COMMUNITY.md)).
 - **Wallpaper scanner:** [`tools/wallpaper_scanner.py`](tools/wallpaper_scanner.py)
   (and `scan-wallpapers.cmd`) automatically finds and adds real public-domain
-  art and CC0 photos from the Art Institute of Chicago, Wikimedia Commons and
-  Openverse. The gallery was seeded with 22 curated prints and photographs and
-  keeps growing every week via
+  art, CC0 photos and **live video wallpapers** from the Art Institute of
+  Chicago, Wikimedia Commons and Openverse. Live videos include ones **with
+  real ambient sound** (plus silent ones) and loop in the app with a
+  **Play sound** toggle that defaults to off. The gallery was seeded with
+  curated prints, photographs and live videos and keeps growing every week via
   [`.github/workflows/scanner.yml`](.github/workflows/scanner.yml).
 - **Gallery downloader:** [`tools/get_wallpapers.py`](tools/get_wallpapers.py)
   (and `download-wallpapers.cmd`) lists, searches and downloads gallery
   wallpapers as `.zip`, and with `--install` drops them straight into the app
-  library. The gallery page also has a source filter and a random wallpaper
-  button.
+  library. Use `--kind picture|video|video-sound` to pick live wallpapers
+  (with or without sound). The gallery page has a type filter, a source
+  filter and a random wallpaper button.
 
 ## Download (no Visual Studio needed)
 
@@ -142,32 +145,44 @@ wallpapers) are in [`docs/ADD_ANIME_WALLPAPERS.md`](docs/ADD_ANIME_WALLPAPERS.md
 
 ### Automatic wallpaper scanner
 
-The library also grows itself with real public-domain artwork and CC0 photos
-(no AI images): the gallery already includes 22 curated Hiroshige/Hokusai
-museum prints and photographs of Kyoto, Mount Fuji and aurora skies.
+The library also grows itself with real public-domain artwork, CC0 photos and
+public-domain **live video wallpapers** (no AI images): the gallery includes
+Hiroshige/Hokusai museum prints, photographs of Kyoto, Mount Fuji and aurora
+skies, plus looping live videos such as waterfalls, sunsets, beaches and
+snowfall - several with real ambient sound.
 
 ```powershell
 scan-wallpapers.cmd
 # or:
 python tools\wallpaper_scanner.py auto --source all --count 3
+python tools\wallpaper_scanner.py auto --source live --count 3
 ```
 
+Live videos are downloaded as browser-friendly 1080p VP9 WebM derivatives
+(max 20 MB each), probed with ffprobe/ffmpeg to confirm size, duration and
+whether they have audible sound, and wrapped with a **Play sound** checkbox
+(default off) and volume slider. Silent videos are marked "Silent"; videos
+with sound are marked "With sound".
+
 The scheduled workflow `.github/workflows/scanner.yml` adds up to 3 new
-wallpapers every Monday and redeploys the gallery. Added folders record their
-museum/photo source in `LivelyInfo.json` and each gallery card links to the
-original artwork. See the scanner section of
+wallpapers every Monday (round-robin across museum art, Commons photos and
+live videos) and redeploys the gallery. Added folders record their
+museum/photo/video source in `LivelyInfo.json` and each gallery card links to
+the original artwork. See the scanner section of
 [`docs/ADD_ANIME_WALLPAPERS.md`](docs/ADD_ANIME_WALLPAPERS.md) for commands,
 sources and curation rules.
 
 ### Download wallpapers into your library
 
 The gallery at [tone730.github.io/WickedWallpaper](https://tone730.github.io/WickedWallpaper/)
-now has a source filter (museum / photo collection) and a **Random wallpaper**
-button. To pull a batch into the app in one command:
+now has a type filter (Pictures / Live video / Live video with sound), a
+source filter (museum / photo collection) and a **Random wallpaper** button.
+To pull a batch into the app in one command:
 
 ```powershell
 download-wallpapers.cmd list
 download-wallpapers.cmd get --search "snow" --limit 5 --install
+download-wallpapers.cmd get --kind video-sound --install
 download-wallpapers.cmd get --all --install
 # or:
 python tools\get_wallpapers.py get --provider "Wikimedia Commons" --install

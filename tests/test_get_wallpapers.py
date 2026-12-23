@@ -57,6 +57,27 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual([e["slug"] for e in gw.filter_entries(entries, limit=2)],
                          ["snow-temple", "wave-print"])
 
+    def test_filter_entries_by_kind_and_live_audio_markers(self):
+        entries = [
+            {"slug": "pic", "title": "Pic", "tags": [], "kind": "image"},
+            {"slug": "live-sound", "title": "Live Sound", "tags": ["live"],
+             "kind": "video", "has_audio": True},
+            {"slug": "live-silent", "title": "Live Silent", "tags": ["live"],
+             "kind": "video", "has_audio": False},
+            {"slug": "legacy-video", "title": "Legacy Live", "tags": ["live"],
+             "source": {"Audio": "yes"}},
+        ]
+        self.assertEqual([e["slug"] for e in gw.filter_entries(entries, kind="video")],
+                         ["live-sound", "live-silent", "legacy-video"])
+        self.assertEqual([e["slug"] for e in gw.filter_entries(entries, kind="video-sound")],
+                         ["live-sound", "legacy-video"])
+        self.assertEqual([e["slug"] for e in gw.filter_entries(entries, kind="picture")],
+                         ["pic"])
+        self.assertEqual(gw.entry_kind_key(entries[1]), "video-sound")
+        self.assertEqual(gw.entry_kind_key(entries[2]), "video")
+        self.assertEqual(gw.entry_kind_key(entries[3]), "video-sound")
+        self.assertEqual(gw.entry_kind_key(entries[0]), "picture")
+
     def test_fetch_catalog_adds_zip_urls(self):
         class Resp(io.BytesIO):
             def __enter__(self):

@@ -5,6 +5,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -184,6 +185,116 @@ class CommunityLibTests(unittest.TestCase):
             self.assertTrue(dest.is_dir())
             self.assertEqual(lib.validate_folder(dest), [])
             self.assertFalse(lib.is_trusted_media_submission(dest))
+
+    def test_video_wrapper_v2_has_sound_off_by_default_and_validates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            video = root / "waves.webm"
+            video.write_bytes(b"\x1a\x45\xdf\xa3" + b"\0" * 4096)
+            with mock.patch.object(lib, "make_preview",
+                                   side_effect=lambda s, d, t: d.write_bytes(lib._placeholder_png(t))):
+                dest = lib.wrap_media(
+                    video, root / "community" / "waves",
+                    title="Waves", author="Tester", desc="Live video wallpaper.",
+                    tags=["community", "live", "video"], has_audio=True)
+            self.assertEqual(lib.validate_folder(dest), [])
+            self.assertTrue(lib.is_trusted_media_submission(dest))
+            info = lib.read_info(dest)
+            self.assertEqual(info["Community"]["Generator"], lib.WRAPPER_VERSION)
+            self.assertEqual(info["Community"]["Media"], "media.webm")
+            self.assertIs(info["Community"]["Audio"], True)
+            props = json.loads((dest / "LivelyProperties.json").read_text(encoding="utf-8"))
+            self.assertEqual(props["sound"]["type"], "checkbox")
+            self.assertIs(props["sound"]["value"], False)
+            self.assertEqual(props["volume"]["type"], "slider")
+            self.assertEqual((props["volume"]["min"], props["volume"]["max"]), (0, 100))
+            self.assertTrue(0 <= props["volume"]["value"] <= 100)
+            js = (dest / "app.js").read_text(encoding="utf-8")
+            self.assertIn("IS_VIDEO", js)
+            self.assertIn("unlockSound", js)
+            entry = lib.community_entries(root / "community")[0]
+            self.assertEqual(entry["kind"], "video")
+            self.assertTrue(entry["has_audio"])
+            self.assertEqual(entry["media"], "media.webm")
+
+            # The sound default must stay off and code must match the wrapper exactly.
+            props["sound"]["value"] = True
+            (dest / "LivelyProperties.json").write_text(json.dumps(props), encoding="utf-8")
+            problems = lib.validate_folder(dest)
+            self.assertTrue(any("sound must default to false" in p for p in problems))
+            self.assertFalse(lib.is_trusted_media_submission(dest))
+            props["sound"]["value"] = False
+            (dest / "LivelyProperties.json").write_text(json.dumps(props), encoding="utf-8")
+            (dest / "app.js").write_text(js + "\nfetch('https://evil.example');", encoding="utf-8")
+            self.assertFalse(lib.is_trusted_media_submission(dest))
+
+    def test_image_wrapper_has_no_sound_controls_and_v1_folders_stay_trusted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            image = make_media_file(root / "night.png")
+            dest = lib.wrap_media(image, root / "community" / "night-scene",
+                                  title="Night Scene", author="Tester", desc="Picture.")
+            props = json.loads((dest / "LivelyProperties.json").read_text(encoding="utf-8"))
+            self.assertNotIn("sound", props)
+            self.assertNotIn("volume", props)
+            self.assertTrue(lib.is_trusted_media_submission(dest))
+            # Simulate a legacy v1 folder written by the old wrapper.
+            info = lib.read_info(dest)
+            info["Community"]["Generator"] = lib.WRAPPER_VERSION_V1
+            (dest / "LivelyInfo.json").write_text(json.dumps(info, indent=2) + "\n",
+                                                  encoding="utf-8")
+            (dest / "app.js").write_text(lib.WRAPPER_JS_V1, encoding="utf-8")
+            (dest / "LivelyProperties.json").write_text(
+                json.dumps(lib._wrapper_props_v1(), indent=2) + "\n", encoding="utf-8")
+            self.assertEqual(lib.validate_folder(dest), [])
+            self.assertTrue(lib.is_trusted_media_submission(dest))
+            # Mixing v1 metadata with the v2 script is rejected.
+            (dest / "app.js").write_text(lib.WRAPPER_JS, encoding="utf-8")
+            self.assertFalse(lib.is_trusted_media_submission(dest))
+
+    def test_gallery_marks_live_videos_with_sound_and_kind_filter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            community_root = root / "community-wallpapers"
+            picture = make_media_file(root / "night.png")
+            video = root / "waves.webm"
+            video.write_bytes(b"\x1a\x45\xdf\xa3" + b"\0" * 4096)
+            with mock.patch.object(lib, "make_preview",
+                                   side_effect=lambda s, d, t: d.write_bytes(lib._placeholder_png(t))):
+                lib.wrap_media(picture, community_root / "night-scene",
+                               title="Night Scene", author="Tester", desc="Picture.",
+                               tags=["community", "night"])
+                lib.wrap_media(video, community_root / "waves-sound",
+                               title="Waves With Sound", author="Tester", desc="Live.",
+                               tags=["community", "live", "video"], has_audio=True)
+                lib.wrap_media(video, community_root / "waves-silent",
+                               title="Waves Silent", author="Tester", desc="Live.",
+                               tags=["community", "live", "video"], has_audio=False)
+            site = root / "site"
+            md = root / "COMMUNITY.md"
+            summary = community.build_site(community_root, site, markdown=md)
+            self.assertEqual(len(summary["entries"]), 3)
+            html_text = (site / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="kind"', html_text)
+            self.assertIn('data-kind="video-sound"', html_text)
+            self.assertIn('data-kind="video"', html_text)
+            self.assertIn('data-kind="picture"', html_text)
+            self.assertIn("Live video", html_text)
+            self.assertIn("With sound", html_text)
+            self.assertIn("Silent", html_text)
+            self.assertIn('<option value="video-sound">Live video with sound</option>', html_text)
+            gallery = json.loads((site / "gallery.json").read_text(encoding="utf-8"))
+            by_slug = {e["slug"]: e for e in gallery["entries"]}
+            self.assertEqual(by_slug["waves-sound"]["kind"], "video")
+            self.assertTrue(by_slug["waves-sound"]["has_audio"])
+            self.assertEqual(by_slug["waves-sound"]["media"], "media.webm")
+            self.assertEqual(by_slug["waves-silent"]["kind"], "video")
+            self.assertFalse(by_slug["waves-silent"]["has_audio"])
+            self.assertEqual(by_slug["night-scene"]["kind"], "image")
+            markdown = md.read_text(encoding="utf-8")
+            self.assertIn("Live video, sound", markdown)
+            self.assertIn("Live video, silent", markdown)
+            self.assertIn("| Picture |", markdown)
 
 
 if __name__ == "__main__":

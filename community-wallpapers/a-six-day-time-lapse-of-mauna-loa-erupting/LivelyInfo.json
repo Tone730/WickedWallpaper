@@ -1,0 +1,49 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "A Six Day Time-lapse of Mauna Loa Erupting",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "A Six Day Time-lapse of Mauna Loa Erupting by GOES imagery: CSU/CIRA & NOAA (4 December 2022). Real public-domain live video from Wikimedia Commons, shared under Public Domain. Loops silently (no audible sound track).",
+  "Author": "GOES imagery: CSU/CIRA & NOAA",
+  "License": "Public Domain",
+  "Contact": "https://commons.wikimedia.org/wiki/File:A_Six_Day_Time-lapse_of_Mauna_Loa_Erupting_(CIRA_2022-12-04_-_nolabels-1).webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "volcano",
+    "live",
+    "video",
+    "wikimedia",
+    "time-lapse",
+    "silent"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": false
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "A Six Day Time-lapse of Mauna Loa Erupting",
+    "Artist": "GOES imagery: CSU/CIRA & NOAA",
+    "Date": "4 December 2022",
+    "Id": "164552484",
+    "Url": "https://commons.wikimedia.org/wiki/File:A_Six_Day_Time-lapse_of_Mauna_Loa_Erupting_(CIRA_2022-12-04_-_nolabels-1).webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/A_Six_Day_Time-lapse_of_Mauna_Loa_Erupting_%28CIRA_2022-12-04_-_nolabels-1%29.webm/A_Six_Day_Time-lapse_of_Mauna_Loa_Erupting_%28CIRA_2022-12-04_-_nolabels-1%29.webm.1080p.vp9.webm",
+    "License": "Public Domain",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "FoundWith": "commons-video-title",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 17.1,
+    "Audio": "no"
+  }
+}

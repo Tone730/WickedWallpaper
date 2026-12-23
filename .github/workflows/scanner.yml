@@ -1,8 +1,9 @@
 name: Wallpaper scanner (auto-add public-domain art)
 
 # Grows the community gallery with real, public-domain artwork and CC0 photos
-# from open museum / media APIs. Everything added is wrapped by the trusted
-# media wrapper, validated and published to GitHub Pages in this same run.
+# from open museum / media APIs, plus public-domain live videos (with sound
+# where available) from Wikimedia Commons. Everything added is wrapped by the
+# trusted media wrapper, validated and published to GitHub Pages in this run.
 # Runs weekly and can be triggered by hand with custom count/source.
 
 on:
@@ -15,7 +16,7 @@ on:
         default: '3'
         required: false
       source:
-        description: 'Source: all, artic, openverse or commons'
+        description: 'Source: all, artic, openverse, commons or live (videos)'
         default: 'all'
         required: false
 
@@ -46,8 +47,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Pillow
-        run: python -m pip install --disable-pip-version-check pillow
+      - name: Install Pillow and ffmpeg
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
 
       - name: Scan and add wallpapers
         env:

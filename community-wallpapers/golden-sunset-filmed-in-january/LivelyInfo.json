@@ -1,0 +1,48 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Golden sunset filmed in January",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Golden sunset filmed in January by Vicky Ponce (2016-01-30). Real public-domain live video from Wikimedia Commons, shared under CC0-1.0. Plays with real ambient sound: turn on 'Play sound' in the wallpaper settings (loops silently until then).",
+  "Author": "Vicky Ponce",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Golden_sunset_filmed_in_January.webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "sunset",
+    "live",
+    "video",
+    "wikimedia",
+    "with-sound"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": true
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Golden sunset filmed in January",
+    "Artist": "Vicky Ponce",
+    "Date": "2016-01-30",
+    "Id": "47088486",
+    "Url": "https://commons.wikimedia.org/wiki/File:Golden_sunset_filmed_in_January.webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Golden_sunset_filmed_in_January.webm/Golden_sunset_filmed_in_January.webm.1080p.vp9.webm",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-video-title",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 37.1,
+    "Audio": "yes"
+  }
+}

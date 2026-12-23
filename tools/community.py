@@ -122,6 +122,13 @@ SITE_TEMPLATE = """<!doctype html>
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #152046;
       border: 1px solid #24366e; color: #b9c8f5; cursor: pointer; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; font-weight: 600;
+      padding: 3px 8px; border-radius: 999px; border: 1px solid #24366e; background: #101731;
+      color: #b9c8f5; }
+    .badge.live { color: #7dd3fc; border-color: #1d4e6e; background: #0b2233; }
+    .badge.sound { color: #86efac; border-color: #14532d; background: #052e16; }
+    .badge.silent { color: #cbd5e1; border-color: #334155; background: #0f172a; }
     .actions { display: flex; gap: 8px; margin-top: 4px; }
     .empty { border: 1px dashed var(--line); border-radius: 18px; padding: 42px 24px;
       text-align: center; color: var(--muted); }
@@ -134,12 +141,14 @@ SITE_TEMPLATE = """<!doctype html>
   <header>
     <h1>Wicked Wallpaper - Community Gallery</h1>
     <p class="sub">Original wallpapers shared by the Wicked Wallpaper community, plus real
-      public-domain artwork and CC0 photographs found by the wallpaper scanner. Download a
-      <code>.zip</code> and add it in the app with <b>Add Wallpaper -&gt; Browse</b>, or pull a whole
-      batch straight into your library with <code>python tools/get_wallpapers.py get --all --install</code>.
+      public-domain artwork, CC0 photographs and public-domain live videos found by the
+      wallpaper scanner. Download a <code>.zip</code> and add it in the app with
+      <b>Add Wallpaper -&gt; Browse</b>, or pull a whole batch straight into your library with
+      <code>python tools/get_wallpapers.py get --all --install</code>.
       Want yours here? Submit a picture, video or wallpaper folder - validated uploads merge automatically.</p>
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search title, author, tag..." aria-label="Search community wallpapers">
+      <select id="kind" aria-label="Filter by type">__KIND_OPTIONS__</select>
       <select id="source" aria-label="Filter by source">__SOURCE_OPTIONS__</select>
       <button id="random" type="button" class="btn">Random wallpaper</button>
       <span class="count" id="count">__COUNT__ wallpaper(s)</span>
@@ -162,6 +171,7 @@ __CARDS__
   (() => {
     const input = document.getElementById('search');
     const source = document.getElementById('source');
+    const kind = document.getElementById('kind');
     const random = document.getElementById('random');
     const cards = Array.from(document.querySelectorAll('.card'));
     const count = document.getElementById('count');
@@ -171,10 +181,12 @@ __CARDS__
     function apply() {
       const q = (input.value || '').trim().toLowerCase();
       const provider = source ? source.value : '';
+      const kindValue = kind ? kind.value : '';
       let shown = 0;
       for (const card of cards) {
         const match = (!q || card.dataset.search.includes(q)) &&
-          (!provider || card.dataset.provider === provider);
+          (!provider || card.dataset.provider === provider) &&
+          (!kindValue || card.dataset.kind === kindValue);
         card.classList.toggle('hidden', !match);
         if (match) shown++;
       }
@@ -183,9 +195,11 @@ __CARDS__
     }
     input.addEventListener('input', apply);
     if (source) source.addEventListener('change', apply);
+    if (kind) kind.addEventListener('change', apply);
     document.querySelectorAll('.tag').forEach(tag => {
       tag.addEventListener('click', () => {
         if (source) source.value = '';
+        if (kind) kind.value = '';
         input.value = tag.dataset.tag || tag.textContent;
         apply();
       });
@@ -226,9 +240,19 @@ def _card_html(entry: dict, repo: str, branch: str) -> str:
     if origin.startswith("https://"):
         origin_link = (f'\n            <a class="btn" href="{e(origin)}" '
                        f'rel="noopener noreferrer">Original artwork</a>')
-    return f"""      <article class="card" data-search="{e(search)}" data-provider="{e(provider)}">
+    is_video = entry.get("kind") == "video"
+    has_audio = bool(entry.get("has_audio"))
+    kind_key = ("video-sound" if has_audio else "video") if is_video else "picture"
+    badges = ""
+    if is_video:
+        badges = '<div class="badges"><span class="badge live">Live video</span>'
+        badges += ('<span class="badge sound">With sound</span>'
+                   if has_audio else '<span class="badge silent">Silent</span>')
+        badges += "</div>"
+    return f"""      <article class="card" data-search="{e(search)}" data-provider="{e(provider)}" data-kind="{kind_key}">
         <img class="thumb" src="previews/{e(entry['slug'])}.png" alt="Preview of {e(entry['title'])}" loading="lazy">
         <div class="body">
+          {badges}
           <h2 class="title">{e(entry['title'])}</h2>
           <div class="by">by {e(entry['author'])} &middot; {e(entry['license'] or 'See source')}{by_extra}</div>
           <p class="desc">{e(entry['desc'])}</p>
@@ -272,9 +296,14 @@ def build_site(root: Path, out: Path, *, repo: str = DEFAULT_REPO,
     providers = sorted({str((e.get("source") or {}).get("Provider") or "") for e in entries} - {""})
     options = '<option value="">All sources</option>' + "".join(
         f'<option value="{lib.escape(p)}">{lib.escape(p)}</option>' for p in providers)
+    kind_options = ('<option value="">All wallpapers</option>'
+                    '<option value="picture">Pictures</option>'
+                    '<option value="video">Live video</option>'
+                    '<option value="video-sound">Live video with sound</option>')
     repo_url = f"https://github.com/{repo}"
     html_text = (SITE_TEMPLATE
                  .replace("__CARDS__", cards)
+                 .replace("__KIND_OPTIONS__", kind_options)
                  .replace("__SOURCE_OPTIONS__", options)
                  .replace("__COUNT__", f"{len(entries)} wallpaper" + ("" if len(entries) == 1 else "s"))
                  .replace("__REPO_URL__", repo_url)
@@ -304,19 +333,23 @@ def build_site(root: Path, out: Path, *, repo: str = DEFAULT_REPO,
                 lines += [
                     f"{len(entries)} community wallpaper(s):",
                     "",
-                    "| Wallpaper | Author | License | Tags | Original source | Folder | Download |",
-                    "| --- | --- | --- | --- | --- | --- | --- |",
+                    "| Wallpaper | Type | Author | License | Tags | Original source | Folder | Download |",
+                    "| --- | --- | --- | --- | --- | --- | --- | --- |",
                 ]
             else:
                 lines += [
                     f"{len(entries)} community wallpaper(s):",
                     "",
-                    "| Wallpaper | Author | License | Tags | Folder | Download |",
-                    "| --- | --- | --- | --- | --- | --- |",
+                    "| Wallpaper | Type | Author | License | Tags | Folder | Download |",
+                    "| --- | --- | --- | --- | --- | --- | --- |",
                 ]
             for e in entries:
                 slug = e["slug"]
                 dl = f"{DEFAULT_SITE_URL}packs/{slug}.zip"
+                if e.get("kind") == "video":
+                    kind_cell = "Live video, sound" if e.get("has_audio") else "Live video, silent"
+                else:
+                    kind_cell = "Picture"
                 if has_source:
                     src = e.get("source") or {}
                     origin = src.get("Url") or ""
@@ -326,12 +359,12 @@ def build_site(root: Path, out: Path, *, repo: str = DEFAULT_REPO,
                     else:
                         origin_cell = _md_cell(provider or "-")
                     lines.append(
-                        f"| {_md_cell(e['title'])} | {_md_cell(e['author'])} | "
+                        f"| {_md_cell(e['title'])} | {kind_cell} | {_md_cell(e['author'])} | "
                         f"{_md_cell(e['license'])} | {_md_cell(', '.join(e['tags']))} | "
                         f"{origin_cell} | `community-wallpapers/{slug}` | [zip]({dl}) |")
                 else:
                     lines.append(
-                        f"| {_md_cell(e['title'])} | {_md_cell(e['author'])} | "
+                        f"| {_md_cell(e['title'])} | {kind_cell} | {_md_cell(e['author'])} | "
                         f"{_md_cell(e['license'])} | {_md_cell(', '.join(e['tags']))} | "
                         f"`community-wallpapers/{slug}` | [zip]({dl}) |")
         else:

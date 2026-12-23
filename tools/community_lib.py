@@ -19,6 +19,7 @@ from __future__ import annotations
 import base64
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -217,12 +218,22 @@ def validate_folder(folder: Path, *, run_safety: bool = True) -> list[str]:
         if props is not None and not isinstance(props, dict):
             problems.append(f"{slug}/LivelyProperties.json: root must be an object")
         elif isinstance(props, dict):
-            sound = props.get("ambientSound")
-            if isinstance(sound, dict):
-                if sound.get("type") != "checkbox":
-                    problems.append(f"{slug}/LivelyProperties.json: ambientSound must be a checkbox")
-                elif sound.get("value") is not False:
-                    problems.append(f"{slug}/LivelyProperties.json: ambientSound must default to false")
+            for sound_key in ("ambientSound", "sound"):
+                sound = props.get(sound_key)
+                if isinstance(sound, dict):
+                    if sound.get("type") != "checkbox":
+                        problems.append(
+                            f"{slug}/LivelyProperties.json: {sound_key} must be a checkbox")
+                    elif sound.get("value") is not False:
+                        problems.append(
+                            f"{slug}/LivelyProperties.json: {sound_key} must default to false")
+            volume = props.get("volume")
+            if isinstance(volume, dict):
+                if volume.get("type") != "slider":
+                    problems.append(f"{slug}/LivelyProperties.json: volume must be a slider")
+                elif not (0 <= float(volume.get("min", 0)) <= float(volume.get("value", 0))
+                          <= float(volume.get("max", 100)) <= 100):
+                    problems.append(f"{slug}/LivelyProperties.json: volume must stay between 0 and 100")
 
     preview = _preview_bytes(folder)
     if preview is None:
@@ -327,7 +338,8 @@ def extract_zip_safely(zip_path: Path, dest: Path) -> None:
                 shutil.copyfileobj(src, out)
 
 
-WRAPPER_VERSION = "wicked-media-wrapper-1"
+WRAPPER_VERSION = "wicked-media-wrapper-2"
+WRAPPER_VERSION_V1 = "wicked-media-wrapper-1"
 WRAPPER_MEDIA_SUFFIXES = IMAGE_SUFFIXES | VIDEO_SUFFIXES
 
 # ---------------------------------------------------------------------------
@@ -366,7 +378,10 @@ WRAPPER_HTML = """<!doctype html>
 </html>
 """
 
-WRAPPER_JS = r"""(() => {
+# Legacy version 1 wrapper script. Kept verbatim so wallpapers wrapped before
+# sound support was added stay recognised as trusted media by the auto-merge
+# check. New wallpapers use WRAPPER_JS below.
+WRAPPER_JS_V1 = r"""(() => {
   'use strict';
 
   const canvas = document.getElementById('scene');
@@ -571,7 +586,274 @@ WRAPPER_JS = r"""(() => {
 """
 
 
-def _wrapper_props() -> dict:
+# Version 2 wrapper: same pan/zoom canvas renderer, plus optional sound for
+# live video wallpapers. Sound always defaults to off; when enabled, the
+# wrapper tries to unmute and falls back to muted playback if the browser
+# blocks audible autoplay, then unlocks the sound on the next click/tap.
+WRAPPER_JS = r"""(() => {
+  'use strict';
+
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MEDIA = document.body.getAttribute('data-media') || '';
+  const IS_VIDEO = /\.(mp4|webm)$/i.test(MEDIA);
+  const settings = { fit: 0, zoom: 100, panX: 0, panY: 0, rotate: 0, sound: false, volume: 60 };
+  let W = 0, H = 0, dpr = 1, media = null, ready = false, paused = false;
+  let needsDraw = true, last = performance.now();
+  let drag = null;
+  let soundBlocked = false;
+
+  function resize() {
+    W = Math.max(320, window.innerWidth);
+    H = Math.max(240, window.innerHeight);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    needsDraw = true;
+  }
+
+  function clampVolume(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : settings.volume;
+  }
+
+  function playVideo() {
+    if (!IS_VIDEO || !media || paused) return;
+    const wantsSound = settings.sound && !soundBlocked;
+    media.volume = clampVolume(settings.volume) / 100;
+    media.muted = !wantsSound;
+    const attempt = media.play();
+    if (!attempt || typeof attempt.catch !== 'function') return;
+    attempt.catch(() => {
+      if (!wantsSound) return;
+      // Browser blocked audible autoplay: keep moving silently and let the
+      // first click/tap unlock the sound again.
+      soundBlocked = true;
+      media.muted = true;
+      const silent = media.play();
+      if (silent && typeof silent.catch === 'function') silent.catch(() => {});
+    });
+  }
+
+  function applyAudio() {
+    if (!IS_VIDEO || !media) return;
+    media.volume = clampVolume(settings.volume) / 100;
+    if (!settings.sound) {
+      soundBlocked = false;
+      media.muted = true;
+      return;
+    }
+    if (soundBlocked) return;
+    media.muted = false;
+    if (media.paused && !paused) playVideo();
+  }
+
+  function unlockSound() {
+    if (!IS_VIDEO || !media || !settings.sound || !soundBlocked) return;
+    media.volume = clampVolume(settings.volume) / 100;
+    media.muted = false;
+    const attempt = media.play();
+    if (attempt && typeof attempt.then === 'function') {
+      attempt.then(() => { soundBlocked = false; }).catch(() => { media.muted = true; });
+    } else {
+      soundBlocked = false;
+    }
+  }
+
+  function loadMedia() {
+    if (!MEDIA) return;
+    if (IS_VIDEO) {
+      const video = document.createElement('video');
+      video.src = MEDIA;
+      video.loop = true;
+      video.muted = !settings.sound;
+      video.volume = clampVolume(settings.volume) / 100;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.preload = 'auto';
+      video.addEventListener('loadeddata', () => {
+        media = video;
+        ready = true;
+        needsDraw = true;
+        if (!paused) playVideo();
+      });
+      video.addEventListener('error', () => { ready = false; needsDraw = true; });
+      video.load();
+    } else {
+      const image = new Image();
+      image.decoding = 'async';
+      image.addEventListener('load', () => {
+        media = image;
+        ready = true;
+        needsDraw = true;
+      });
+      image.addEventListener('error', () => { ready = false; needsDraw = true; });
+      image.src = MEDIA;
+    }
+  }
+
+  function mediaSize() {
+    if (!media) return [1, 1];
+    if (IS_VIDEO) return [media.videoWidth || 1, media.videoHeight || 1];
+    return [media.naturalWidth || 1, media.naturalHeight || 1];
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#05060c');
+    bg.addColorStop(0.55, '#0b1020');
+    bg.addColorStop(1, '#05060c');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    if (!ready || !media) {
+      ctx.fillStyle = 'rgba(220, 232, 255, .55)';
+      ctx.font = '600 14px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Loading wallpaper...', W / 2, H / 2);
+      return;
+    }
+
+    const [nw, nh] = mediaSize();
+    const rad = (settings.rotate * 90) * Math.PI / 180;
+    const cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+    const rw = cos * nw + sin * nh;
+    const rh = sin * nw + cos * nh;
+    const zoom = Math.max(0.25, settings.zoom / 100);
+    let sx, sy;
+    if (settings.fit === 1) {          // Fit whole picture
+      sx = sy = Math.min(W / rw, H / rh) * zoom;
+    } else if (settings.fit === 2) {   // Stretch
+      sx = (W / rw) * zoom;
+      sy = (H / rh) * zoom;
+    } else if (settings.fit === 3) {   // Original size
+      sx = sy = zoom;
+    } else {                           // Auto / fill screen
+      sx = sy = Math.max(W / rw, H / rh) * zoom;
+    }
+
+    // Bounds after rotation + scale, used to clamp panning so the picture
+    // can never be lost completely off-screen.
+    const corners = [
+      [-nw / 2, -nh / 2], [nw / 2, -nh / 2], [nw / 2, nh / 2], [-nw / 2, nh / 2]
+    ].map(([x, y]) => [
+      (x * Math.cos(rad) - y * Math.sin(rad)) * sx,
+      (x * Math.sin(rad) + y * Math.cos(rad)) * sy
+    ]);
+    const minX = Math.min(...corners.map(c => c[0]));
+    const maxX = Math.max(...corners.map(c => c[0]));
+    const minY = Math.min(...corners.map(c => c[1]));
+    const maxY = Math.max(...corners.map(c => c[1]));
+    const contentW = maxX - minX, contentH = maxY - minY;
+    const limitX = Math.abs(W - contentW) / 2;
+    const limitY = Math.abs(H - contentH) / 2;
+    const offX = Math.max(-limitX, Math.min(limitX, settings.panX / 100 * W));
+    const offY = Math.max(-limitY, Math.min(limitY, settings.panY / 100 * H));
+
+    ctx.save();
+    ctx.translate(W / 2 + offX, H / 2 + offY);
+    ctx.rotate(rad);
+    ctx.scale(sx, sy);
+    ctx.drawImage(media, -nw / 2, -nh / 2, nw, nh);
+    ctx.restore();
+
+    // A gentle vignette keeps the scene feeling like a wallpaper.
+    const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35,
+                                       W / 2, H / 2, Math.max(W, H) * 0.72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!paused) {
+      if (IS_VIDEO && media && media.paused && ready) playVideo();
+      if (IS_VIDEO || needsDraw) {
+        draw();
+        needsDraw = false;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function apply(name, value) {
+    if (name === 'fit') settings.fit = Math.max(0, Math.min(3, Number(value) || 0));
+    else if (name === 'zoom') settings.zoom = Math.max(25, Math.min(400, Number(value) || 100));
+    else if (name === 'panX') settings.panX = Math.max(-50, Math.min(50, Number(value) || 0));
+    else if (name === 'panY') settings.panY = Math.max(-50, Math.min(50, Number(value) || 0));
+    else if (name === 'rotate') settings.rotate = Math.max(0, Math.min(3, Number(value) || 0));
+    else if (name === 'sound') {
+      settings.sound = value === true || value === 'true' || value === 1 || value === '1';
+      applyAudio();
+    } else if (name === 'volume') {
+      settings.volume = clampVolume(value);
+      applyAudio();
+    } else return;
+    needsDraw = true;
+  }
+
+  window.livelyPropertyListener = (name, value) => apply(name, value);
+
+  window.livelyWallpaperPlaybackChanged = data => {
+    try {
+      paused = !!(typeof data === 'string' ? JSON.parse(data) : data).IsPaused;
+    } catch (e) { /* ignore */ }
+    if (media && IS_VIDEO) {
+      if (paused) media.pause();
+      else playVideo();
+    }
+    last = performance.now();
+    needsDraw = true;
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    paused = document.hidden;
+    if (media && IS_VIDEO) {
+      if (paused) media.pause();
+      else playVideo();
+    }
+    last = performance.now();
+  });
+
+  canvas.addEventListener('pointerdown', event => {
+    unlockSound();
+    drag = { x: event.clientX, y: event.clientY, panX: settings.panX, panY: settings.panY };
+    document.body.classList.add('dragging');
+    canvas.setPointerCapture(event.pointerId);
+  });
+  window.addEventListener('keydown', unlockSound);
+  canvas.addEventListener('pointermove', event => {
+    if (!drag) return;
+    settings.panX = Math.max(-50, Math.min(50, drag.panX + (event.clientX - drag.x) / W * 100));
+    settings.panY = Math.max(-50, Math.min(50, drag.panY + (event.clientY - drag.y) / H * 100));
+    needsDraw = true;
+  });
+  const endDrag = () => { drag = null; document.body.classList.remove('dragging'); };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('wheel', event => {
+    event.preventDefault();
+    settings.zoom = Math.max(100, Math.min(400, settings.zoom + (event.deltaY < 0 ? 10 : -10)));
+    needsDraw = true;
+  }, { passive: false });
+
+  window.addEventListener('resize', resize);
+  resize();
+  loadMedia();
+  requestAnimationFrame(frame);
+})();
+"""
+
+
+def _wrapper_base_props() -> dict:
     return {
         "fit": {"text": "Choose a fit", "type": "dropdown", "value": 0,
                 "items": ["Auto (fill screen)", "Fit whole picture", "Stretch", "Original size"]},
@@ -584,6 +866,19 @@ def _wrapper_props() -> dict:
         "rotate": {"text": "Rotate", "type": "dropdown", "value": 0,
                    "items": ["0 degrees", "90 degrees", "180 degrees", "270 degrees"]},
     }
+
+
+def _wrapper_props(*, video: bool = False) -> dict:
+    props = _wrapper_base_props()
+    if video:
+        props["sound"] = {"text": "Play sound", "type": "checkbox", "value": False}
+        props["volume"] = {"text": "Volume %", "type": "slider", "value": 60,
+                           "min": 0, "max": 100, "step": 5}
+    return props
+
+
+def _wrapper_props_v1() -> dict:
+    return _wrapper_base_props()
 
 
 def _placeholder_png(title: str, width: int = 640, height: int = 360) -> bytes:
@@ -625,31 +920,111 @@ def make_preview(source: Path, dest: Path, title: str) -> None:
         except Exception:
             pass
     if suffix in VIDEO_SUFFIXES and shutil.which("ffmpeg"):
-        try:
-            subprocess.run(
-                ["ffmpeg", "-y", "-loglevel", "error", "-ss", "00:00:01",
-                 "-i", str(source), "-frames:v", "1",
-                 "-vf", "scale=640:360:force_original_aspect_ratio=increase,crop=640:360",
-                 str(dest)],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            if dest.is_file() and _is_png(dest.read_bytes()):
-                return
-        except Exception:
-            pass
+        for offset in ("00:00:02", "00:00:00.5", "00:00:00"):
+            try:
+                subprocess.run(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-ss", offset,
+                     "-i", str(source), "-frames:v", "1",
+                     "-vf", "scale=640:360:force_original_aspect_ratio=increase,crop=640:360",
+                     str(dest)],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if dest.is_file() and _is_png(dest.read_bytes()):
+                    return
+            except Exception:
+                continue
     dest.write_bytes(_placeholder_png(title))
+
+
+def probe_media(source: Path) -> dict | None:
+    """Inspect a video with ffprobe. Returns None when ffprobe is unavailable."""
+    source = Path(source)
+    if not shutil.which("ffprobe"):
+        return None
+    try:
+        result = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries",
+             "stream=codec_type,codec_name,width,height,channels:format=duration,size",
+             "-of", "json", str(source)],
+            capture_output=True, text=True, timeout=90)
+        if result.returncode != 0:
+            return None
+        data = json.loads(result.stdout or "{}")
+    except Exception:
+        return None
+    streams = data.get("streams") or []
+    video = next((s for s in streams if s.get("codec_type") == "video"), {})
+    audio = next((s for s in streams if s.get("codec_type") == "audio"), {})
+    fmt = data.get("format") or {}
+    try:
+        duration = float(fmt.get("duration") or 0)
+    except (TypeError, ValueError):
+        duration = 0.0
+    try:
+        size = int(fmt.get("size") or 0)
+    except (TypeError, ValueError):
+        size = 0
+    return {
+        "width": int(video.get("width") or 0),
+        "height": int(video.get("height") or 0),
+        "video_codec": str(video.get("codec_name") or ""),
+        "audio_codec": str(audio.get("codec_name") or ""),
+        "has_audio": bool(audio),
+        "channels": int(audio.get("channels") or 0),
+        "duration": duration,
+        "size": size,
+    }
+
+
+def audio_volumes(source: Path) -> tuple[float | None, float | None]:
+    """Return (mean_dB, max_dB) for a video's audio track, or (None, None)."""
+    if not shutil.which("ffmpeg"):
+        return None, None
+    try:
+        result = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-nostats", "-i", str(source),
+             "-af", "volumedetect", "-vn", "-f", "null", os.devnull],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=120)
+    except Exception:
+        return None, None
+    text = (result.stderr or "") + (result.stdout or "")
+    mean = re.search(r"mean_volume:\s*(-?[\d.]+)\s*dB", text)
+    peak = re.search(r"max_volume:\s*(-?[\d.]+)\s*dB", text)
+    return (float(mean.group(1)) if mean else None,
+            float(peak.group(1)) if peak else None)
+
+
+def media_has_audible_sound(source: Path) -> bool | None:
+    """True when a video has an audio track with audible (not silent) sound.
+
+    Returns None when ffprobe is not available to inspect the video.
+    """
+    info = probe_media(source)
+    if info is None:
+        return None
+    if not info.get("has_audio"):
+        return False
+    mean, peak = audio_volumes(source)
+    if mean is None and peak is None:
+        return True  # audio stream exists but levels could not be measured
+    level_peak = peak if peak is not None else mean
+    level_mean = mean if mean is not None else peak
+    return bool(level_peak > -45.0 and level_mean > -65.0)
 
 
 def wrap_media(source: Path, dest: Path, *, title: str, author: str, desc: str,
                tags: list[str] | None = None, license: str = "CC0-1.0",
                contact: str = "https://github.com/Tone730/WickedWallpaper",
                preview_source: Path | None = None,
-               extra_info: dict | None = None) -> Path:
+               extra_info: dict | None = None,
+               has_audio: bool | None = None) -> Path:
     """Turn one picture/video into a complete Lively web wallpaper folder."""
     source = Path(source)
     dest = Path(dest)
     suffix = source.suffix.lower()
     if suffix not in IMAGE_SUFFIXES | VIDEO_SUFFIXES:
         raise ValueError(f"{source}: expected an image or video file")
+    is_video = suffix in VIDEO_SUFFIXES
     dest.mkdir(parents=True, exist_ok=True)
     media_name = "media" + suffix
     shutil.copy2(source, dest / media_name)
@@ -657,7 +1032,16 @@ def wrap_media(source: Path, dest: Path, *, title: str, author: str, desc: str,
         WRAPPER_HTML.format(title=html.escape(title), media=media_name), encoding="utf-8")
     (dest / "app.js").write_text(WRAPPER_JS, encoding="utf-8")
     (dest / "LivelyProperties.json").write_text(
-        json.dumps(_wrapper_props(), indent=2) + "\n", encoding="utf-8")
+        json.dumps(_wrapper_props(video=is_video), indent=2) + "\n", encoding="utf-8")
+    marker = {
+        "Kind": "media",
+        "Generator": WRAPPER_VERSION,
+        "Media": media_name,
+    }
+    if is_video:
+        if has_audio is None:
+            has_audio = media_has_audible_sound(source)
+        marker["Audio"] = bool(has_audio) if has_audio is not None else False
     info = {
         "AppVersion": "2.2.1.5",
         "Title": title,
@@ -672,15 +1056,11 @@ def wrap_media(source: Path, dest: Path, *, title: str, author: str, desc: str,
         "Arguments": None,
         "IsAbsolutePath": False,
         "Id": None,
-        "Tags": (tags or ["community", "picture" if suffix in IMAGE_SUFFIXES else "video"]),
+        "Tags": (tags or ["community", "live" if is_video else "picture"]),
         "Version": 1,
         # Marker used by the auto-merge workflow to recognise media wrapped by
         # this trusted helper (as opposed to hand-written wallpaper code).
-        "Community": {
-            "Kind": "media",
-            "Generator": WRAPPER_VERSION,
-            "Media": media_name,
-        },
+        "Community": marker,
     }
     if extra_info:
         # Optional attribution metadata (for example {"Source": {...}} from the
@@ -712,7 +1092,8 @@ def is_trusted_media_submission(folder: Path) -> bool:
     marker = info.get("Community")
     if not isinstance(marker, dict):
         return False
-    if marker.get("Kind") != "media" or marker.get("Generator") != WRAPPER_VERSION:
+    generator = marker.get("Generator")
+    if marker.get("Kind") != "media" or generator not in (WRAPPER_VERSION, WRAPPER_VERSION_V1):
         return False
     media_name = marker.get("Media")
     if not isinstance(media_name, str):
@@ -735,10 +1116,17 @@ def is_trusted_media_submission(folder: Path) -> bool:
     actual_html = (folder / "index.html").read_text(encoding="utf-8", errors="replace")
     if actual_html.replace("\r\n", "\n") != expected_html.replace("\r\n", "\n"):
         return False
+    is_video = Path(media_name).suffix.lower() in VIDEO_SUFFIXES
+    if generator == WRAPPER_VERSION:
+        expected_js = WRAPPER_JS
+        expected_props = _wrapper_props(video=is_video)
+    else:
+        expected_js = WRAPPER_JS_V1
+        expected_props = _wrapper_props_v1()
     actual_js = (folder / "app.js").read_text(encoding="utf-8", errors="replace")
-    if actual_js.replace("\r\n", "\n") != WRAPPER_JS.replace("\r\n", "\n"):
+    if actual_js.replace("\r\n", "\n") != expected_js.replace("\r\n", "\n"):
         return False
-    if props != _wrapper_props():
+    if props != expected_props:
         return False
     preview = _preview_bytes(folder)
     if preview is None or not _is_png(preview) or len(preview) > 4 * 1024 * 1024:
@@ -777,6 +1165,15 @@ def community_entries(root: Path = COMMUNITY_DIR) -> list[dict]:
         else:
             source = {str(k): v for k, v in source.items()
                       if isinstance(v, (str, int, float))}
+        marker = info.get("Community")
+        if not isinstance(marker, dict):
+            marker = {}
+        media = str(marker.get("Media") or "")
+        kind = "video" if Path(media).suffix.lower() in VIDEO_SUFFIXES else "image"
+        has_audio = bool(marker.get("Audio")) if kind == "video" else False
+        if kind == "video" and not has_audio:
+            audio_value = source.get("Audio")
+            has_audio = audio_value in (True, 1, "yes", "true", "True")
         entries.append({
             "slug": folder.name,
             "title": str(info.get("Title") or folder.name),
@@ -785,6 +1182,9 @@ def community_entries(root: Path = COMMUNITY_DIR) -> list[dict]:
             "tags": [str(t) for t in info.get("Tags", []) if isinstance(t, str)][:12],
             "license": str(info.get("License") or ""),
             "source": source,
+            "kind": kind,
+            "media": media,
+            "has_audio": has_audio,
             "folder": f"community-wallpapers/{folder.name}",
             "preview": f"previews/{folder.name}.png",
             "download": f"packs/{folder.name}.zip",

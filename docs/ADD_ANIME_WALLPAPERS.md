@@ -114,9 +114,9 @@ the app window.
 ## Grow the library automatically (wallpaper scanner)
 
 Wicked Wallpaper includes a scanner that finds **real, public-domain and CC0
-artwork** online (not AI-generated), downloads it, wraps it in the trusted
-wallpaper wrapper and adds it to the community gallery with a link back to
-the original source.
+artwork, photos and live videos** online (not AI-generated), downloads them,
+wraps them in the trusted wallpaper wrapper and adds them to the community
+gallery with a link back to the original source.
 
 Supported sources (free, no API key needed):
 
@@ -124,6 +124,7 @@ Supported sources (free, no API key needed):
 | --- | --- | --- |
 | `artic` | Art Institute of Chicago open-access collection: Hiroshige / Hokusai woodblock prints, landscapes | CC0-1.0 |
 | `commons` | Wikimedia Commons public-domain / CC0 photographs and prints (Kyoto temples, Mount Fuji, aurora, ...) | Public Domain / CC0-1.0 |
+| `live` | Wikimedia Commons public-domain / CC0 **live videos**: waterfalls, sunsets, storms, clouds, oceans, snow, forests, deserts, volcanoes, rain, beaches, rivers, lakes, fog, glaciers, mountains, seas. Includes videos **with real sound** and silent ones | Public Domain / CC0-1.0 |
 | `openverse` | Openverse CC0 / Public Domain Mark images (optional, anonymous API rate-limits) | CC0-1.0 / Public Domain |
 
 The scanner filters out non-wallpaper shapes, low-resolution images, figure
@@ -134,44 +135,73 @@ Added folders carry a `Source` block in `LivelyInfo.json` (provider, artist,
 date, original URL, license) and the public gallery card shows an
 **Original artwork** link.
 
+Live video rules: at least 1280x720, landscape wallpaper shape (width/height
+1.2-3.2), 4-90 seconds long, and only browser-friendly VP9 WebM derivatives
+that fit under 20 MB (Commons originals are often 70-250 MB and are never
+downloaded). Each video is checked with ffprobe for real dimensions/duration
+and with ffmpeg's `volumedetect` for an audible (non-silent) audio track.
+Videos with audible sound are tagged `with-sound`; the rest are `silent`.
+Both kinds loop in the app. Videos with sound show a **Play sound** checkbox
+in the wallpaper settings (off by default) plus a volume slider; silent
+videos just loop.
+
 ### Run it yourself
 
 ```powershell
 python tools\wallpaper_scanner.py sources
 python tools\wallpaper_scanner.py scan --source artic --query Hiroshige
+python tools\wallpaper_scanner.py scan --source live
 python tools\wallpaper_scanner.py add --source artic --query "Hiroshige" --count 3
 python tools\wallpaper_scanner.py add --source commons --id 195974685
+python tools\wallpaper_scanner.py add --source live --id "Golden sunset filmed in January.webm"
+python tools\wallpaper_scanner.py auto --source live --count 2
 python tools\wallpaper_scanner.py auto --source all --count 3
 ```
 
 or simply double-click / run `scan-wallpapers.cmd` (adds up to 3 new
 wallpapers automatically). Add `--dry-run` to preview picks without
 downloading, or `--no-site` to skip rebuilding `_site`/`docs/COMMUNITY.md`.
-The scanner needs Python 3.10+ and Pillow (`pip install pillow`).
+The scanner needs Python 3.10+ and Pillow (`pip install pillow`). Live video
+support also needs `ffmpeg` and `ffprobe` on PATH (for previews, size/duration
+checks and audio detection); without them videos still wrap but are marked
+silent and get a placeholder preview.
 
 ### Automatic weekly growth
 
 `.github/workflows/scanner.yml` runs `auto --source all --count 3` every
 Monday at 06:23 UTC (and can be started by hand from the **Actions** tab with
-a custom `count` / `source`). It validates the new wallpapers, commits them
-with the updated scanner state and `docs/COMMUNITY.md`, and redeploys the
-gallery to [tone730.github.io/WickedWallpaper](https://tone730.github.io/WickedWallpaper/).
-The gallery was seeded with 22 curated real wallpapers (Hiroshige and Hokusai
-prints plus CC0 photos of Kyoto, Mount Fuji and an aurora).
+a custom `count` / `source`, e.g. `live`). It installs Pillow + ffmpeg,
+validates the new wallpapers, commits them with the updated scanner state and
+`docs/COMMUNITY.md`, and redeploys the gallery to
+[tone730.github.io/WickedWallpaper](https://tone730.github.io/WickedWallpaper/).
+Sources are round-robined, so live videos appear automatically alongside
+museum prints and CC0 photos. The gallery was seeded with curated real
+wallpapers: Hiroshige and Hokusai prints, CC0 photos of Kyoto, Mount Fuji and
+an aurora, and live videos (waterfalls, golden sunset, beach, snowfall,
+aurora, volcano) - most with sound.
 
 ### Download a scanned wallpaper and add it to the app
 
 1. Open **https://tone730.github.io/WickedWallpaper/**.
 2. Click **Download .zip** on any wallpaper card (use **Original artwork** to
-   see the museum/photo source). Use the **All sources** dropdown to filter by
-   museum or photo collection and **Random wallpaper** to pick one for you.
+   see the museum/photo/video source). Use the **All wallpapers** dropdown to
+   filter Pictures / Live video / Live video with sound, the **All sources**
+   dropdown to filter by museum or photo collection, and **Random wallpaper**
+   to pick one for you.
 3. In Wicked Wallpaper choose **Add Wallpaper -> Browse** and pick the
    downloaded `.zip` - that's it. No extraction needed.
 
+Live video cards carry **Live video** and **With sound** (or **Silent**)
+badges. After adding a live video in the app, open its settings and tick
+**Play sound** to hear its ambient audio (sound is off by default so a
+wallpaper never starts blaring uninvited). If the browser blocks audible
+autoplay, the video keeps playing muted until you click the wallpaper.
+
 If you prefer to extract it yourself, the `.zip` contains one folder
 (`<slug>/` with `index.html`, `app.js`, `LivelyInfo.json`,
-`LivelyProperties.json`, `preview.png` and the picture). Unzip it anywhere and
-pick the folder's `index.html` (or the folder) with **Add Wallpaper -> Browse**.
+`LivelyProperties.json`, `preview.png` and the picture or `media.webm`). Unzip
+it anywhere and pick the folder's `index.html` (or the folder) with
+**Add Wallpaper -> Browse**.
 
 ### Pull wallpapers straight into your library (one command)
 
@@ -180,13 +210,18 @@ public gallery and can install directly into the app library:
 
 ```powershell
 python tools\get_wallpapers.py list
+python tools\get_wallpapers.py list --kind video
 python tools\get_wallpapers.py list --search snow
 python tools\get_wallpapers.py get --slug kanbara-evening-snow --install
 python tools\get_wallpapers.py get --search "Hiroshige" --limit 5 --install
 python tools\get_wallpapers.py get --provider "Wikimedia Commons" --install
+python tools\get_wallpapers.py get --kind video-sound --install
 python tools\get_wallpapers.py get --all --install
 ```
 
+- `--kind picture` gets only still pictures; `--kind video` gets every live
+  video (with sound and silent); `--kind video-sound` gets only live videos
+  with audible sound.
 - `.zip` files are saved to `Downloads\WickedWallpapers` (override with
   `--out`), and `--extract` also unpacks them there.
 - `--install` validates each wallpaper and copies it into

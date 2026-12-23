@@ -1,0 +1,48 @@
+{
+  "AppVersion": "2.2.1.5",
+  "Title": "Time Lapse - Aurora Borealis close to Berlin on Oktober 01, 2025",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Time Lapse - Aurora Borealis close to Berlin on Oktober 01, 2025 by Fritzchens Fritz (2025-10-02). Real public-domain live video from Wikimedia Commons, shared under CC0-1.0. Loops silently (no audible sound track).",
+  "Author": "Fritzchens Fritz",
+  "License": "CC0-1.0",
+  "Contact": "https://commons.wikimedia.org/wiki/File:Time_Lapse_-_Aurora_Borealis_close_to_Berlin_on_Oktober_01,_2025.webm",
+  "Type": "web",
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "community",
+    "public-domain",
+    "aurora",
+    "live",
+    "video",
+    "wikimedia",
+    "silent"
+  ],
+  "Version": 1,
+  "Community": {
+    "Kind": "media",
+    "Generator": "wicked-media-wrapper-2",
+    "Media": "media.webm",
+    "Audio": false
+  },
+  "Source": {
+    "Provider": "Wikimedia Commons",
+    "Title": "Time Lapse - Aurora Borealis close to Berlin on Oktober 01, 2025",
+    "Artist": "Fritzchens Fritz",
+    "Date": "2025-10-02",
+    "Id": "176008419",
+    "Url": "https://commons.wikimedia.org/wiki/File:Time_Lapse_-_Aurora_Borealis_close_to_Berlin_on_Oktober_01,_2025.webm",
+    "Image": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/Time_Lapse_-_Aurora_Borealis_close_to_Berlin_on_Oktober_01%2C_2025.webm/Time_Lapse_-_Aurora_Borealis_close_to_Berlin_on_Oktober_01%2C_2025.webm.1080p.vp9.webm",
+    "License": "CC0-1.0",
+    "LicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "FoundWith": "commons-video-title",
+    "Width": 1920,
+    "Height": 1080,
+    "Kind": "video",
+    "Duration": 21.6,
+    "Audio": "no"
+  }
+}

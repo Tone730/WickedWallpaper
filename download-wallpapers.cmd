@@ -11,6 +11,9 @@ rem   download-wallpapers.cmd get --all --install
 rem       Download every gallery wallpaper and install them in the app.
 rem   download-wallpapers.cmd get --slug kanbara-evening-snow --install
 rem       Install one specific wallpaper.
+rem   download-wallpapers.cmd get --kind video-sound --install
+rem       Install only live video wallpapers that have sound (use --kind video
+rem       for all live videos, --kind picture for still pictures only).
 rem
 rem Requires Python 3.10+ (no extra packages needed).
 setlocal

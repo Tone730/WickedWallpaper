@@ -5,9 +5,11 @@ them straight into the app's library.
 Examples:
     python tools/get_wallpapers.py list
     python tools/get_wallpapers.py list --search snow
+    python tools/get_wallpapers.py list --kind video
     python tools/get_wallpapers.py get --slug kanbara-evening-snow
     python tools/get_wallpapers.py get --search "Hiroshige" --limit 5
     python tools/get_wallpapers.py get --provider "Wikimedia Commons" --install
+    python tools/get_wallpapers.py get --kind video-sound --install
     python tools/get_wallpapers.py get --all --install
 """
 from __future__ import annotations
@@ -97,9 +99,26 @@ def load_catalog(*, offline: bool = False, root: Path | None = None,
         return load_local_catalog(root), "local"
 
 
+def entry_kind_key(entry: dict) -> str:
+    """Return 'picture', 'video' (silent live video) or 'video-sound'."""
+    kind = str(entry.get("kind") or "").lower()
+    if not kind:
+        media = str(entry.get("media") or "").lower()
+        tags = [str(t).lower() for t in (entry.get("tags") or [])]
+        kind = "video" if media.endswith((".webm", ".mp4")) or "live" in tags else "image"
+    if kind == "video":
+        has_audio = entry.get("has_audio")
+        if has_audio is None:
+            src = entry.get("source") or {}
+            has_audio = str(src.get("Audio") or "").lower() in ("yes", "true", "1")
+        return "video-sound" if has_audio else "video"
+    return "picture"
+
+
 def filter_entries(entries: list[dict], *, slugs: list[str] | None = None,
                    search: str | None = None, tags: list[str] | None = None,
-                   provider: str | None = None, limit: int | None = None) -> list[dict]:
+                   provider: str | None = None, kind: str | None = None,
+                   limit: int | None = None) -> list[dict]:
     if slugs:
         wanted = []
         by_slug = {e["slug"]: e for e in entries}
@@ -125,6 +144,14 @@ def filter_entries(entries: list[dict], *, slugs: list[str] | None = None,
         p = provider.strip().lower()
         chosen = [e for e in chosen
                   if str((e.get("source") or {}).get("Provider") or "").lower() == p]
+    if kind:
+        k = kind.strip().lower()
+        if k in ("video", "live"):
+            chosen = [e for e in chosen if entry_kind_key(e) in ("video", "video-sound")]
+        elif k in ("video-sound", "with-sound", "sound"):
+            chosen = [e for e in chosen if entry_kind_key(e) == "video-sound"]
+        elif k in ("picture", "image"):
+            chosen = [e for e in chosen if entry_kind_key(e) == "picture"]
     if tags:
         for tag in tags:
             t = tag.strip().lower()
@@ -229,30 +256,36 @@ def download_entry(entry: dict, *, origin: str, out_dir: Path, library: Path | N
 def cmd_list(args) -> int:
     entries, origin = load_catalog(offline=args.offline, source=args.catalog,
                                    log=lambda m: print(m, file=sys.stderr))
-    if args.slug or args.search or args.tag or args.provider:
+    if args.slug or args.search or args.tag or args.provider or args.kind:
         chosen = filter_entries(entries, slugs=args.slug or None, search=args.search,
-                                tags=args.tag or None, provider=args.provider, limit=args.limit)
+                                tags=args.tag or None, provider=args.provider,
+                                kind=args.kind, limit=args.limit)
     else:
         chosen = entries[:args.limit] if args.limit else entries
     print(f"{len(chosen)} of {len(entries)} wallpaper(s) ({origin} catalog):")
+    labels = {"video-sound": "live+sound", "video": "live", "picture": "picture"}
     for e in chosen:
         src = e.get("source") or {}
         provider = src.get("Provider") or "community"
         tags = ", ".join(e.get("tags") or [])
-        print(f"  {e['slug']:<48} {e.get('title', '')[:44]:<46} {provider[:24]:<26} {tags[:40]}")
+        label = labels[entry_kind_key(e)]
+        print(f"  {e['slug']:<48} {label:<10} {e.get('title', '')[:40]:<42} "
+              f"{provider[:22]:<24} {tags[:36]}")
     return 0
 
 
 def cmd_get(args) -> int:
     entries, origin = load_catalog(offline=args.offline, source=args.catalog,
                                    log=lambda m: print(m, file=sys.stderr))
-    has_filter = bool(args.slug or args.search or args.tag or args.provider)
+    has_filter = bool(args.slug or args.search or args.tag or args.provider or args.kind)
     if not has_filter and not args.all:
-        print("Nothing selected. Use --all, --slug SLUG, --search TEXT, --tag TAG or "
-              "--provider NAME (see: python tools/get_wallpapers.py list).", file=sys.stderr)
+        print("Nothing selected. Use --all, --slug SLUG, --search TEXT, --tag TAG, "
+              "--kind picture|video|video-sound or --provider NAME "
+              "(see: python tools/get_wallpapers.py list).", file=sys.stderr)
         return 2
     chosen = filter_entries(entries, slugs=args.slug or None, search=args.search,
-                            tags=args.tag or None, provider=args.provider, limit=args.limit)
+                            tags=args.tag or None, provider=args.provider,
+                            kind=args.kind, limit=args.limit)
     if args.slug:
         found = {e["slug"] for e in chosen}
         for slug in args.slug:
@@ -312,6 +345,8 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--search", default=None, help="match words in title/tags/author/provider")
         sp.add_argument("--tag", action="append", default=None, help="only wallpapers with this tag")
         sp.add_argument("--provider", default=None, help='source provider, e.g. "Wikimedia Commons"')
+        sp.add_argument("--kind", default=None, choices=["picture", "video", "video-sound"],
+                        help="filter by type: picture, live video (video) or live video with sound")
         sp.add_argument("--limit", type=int, default=None, help="maximum number to show/download")
 
     ls = sub.add_parser("list", help="list wallpapers available in the gallery")
